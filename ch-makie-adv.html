@@ -36,7 +36,7 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.55"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.55"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.57"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.57"></script><!--** eBookCongig is necessary to configure interactive       **-->
 <!--** Runestone components to run locally in reader's browser **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
@@ -58,15 +58,14 @@ eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
 eBookConfig.build_info = "";
 eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.3.6';
+eBookConfig.runestone_version = '8.4.5';
 eBookConfig.jobehost = '';
 eBookConfig.proxyuri_runs = '';
 eBookConfig.proxyuri_files = '';
 eBookConfig.enable_chatcodes =  false;
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.4beca1fdeed766a2.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.ebd33f6a21eed414.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.9963089870a016c8.css">
+<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -462,7 +461,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#sect-surface-plots-makie" class="internal"><span class="codenumber">14.8</span> <span class="title">Surface Plots</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#sect-contour-plots-makie" class="internal"><span class="codenumber">14.9</span> <span class="title">Contour Plots</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#ch-plotting-makie-12" class="internal"><span class="codenumber">14.10</span> <span class="title">Vector Field and Stream plots</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#ch-plotting-makie-13" class="internal"><span class="codenumber">14.11</span> <span class="title">Updating axis elements in a shorthand manner</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#sec-makie-interactive-3d" class="internal"><span class="codenumber">14.11</span> <span class="title">Interactive 3D plots</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plotting-makie.html#ch-plotting-makie-14" class="internal"><span class="codenumber">14.12</span> <span class="title">Backends for Makie</span></a></div></li>
 </ul>
 </li>
@@ -482,10 +481,7 @@ eBookConfig.enable_chatcodes =  false;
 </li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-plots-package.html#ch-plots-package-5" class="internal"><span class="codenumber">15.3</span> <span class="title">Plotting Data</span></a></div>
-<ul id="ptx-toc-group-ch-plots-package-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-plots-package.html#ch-plots-package-5-3" class="internal"><span class="codenumber">15.3.1</span> <span class="title">Bar plots</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-plots-package.html#ch-plots-package-5-4" class="internal"><span class="codenumber">15.3.2</span> <span class="title">Animation</span></a></div></li>
-</ul>
+<ul id="ptx-toc-group-ch-plots-package-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-plots-package.html#ch-plots-package-5-3" class="internal"><span class="codenumber">15.3.1</span> <span class="title">Bar plots</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-plots-package.html#ch-plots-package-6" class="internal"><span class="codenumber">15.4</span> <span class="title">Other Plots and subplots</span></a></div></li>
 <li class="toc-item toc-section">
@@ -505,6 +501,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-animations.html#subsec-values-of-observables" class="internal"><span class="codenumber">16.2.2</span> <span class="title">Finding Values of Observables</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-animations.html#subsect-chaining-observables" class="internal"><span class="codenumber">16.2.3</span> <span class="title">Chaining Observables</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-animations.html#subsect-revisit-animations" class="internal"><span class="codenumber">16.2.4</span> <span class="title">Revisiting Animations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-animations.html#subsec-interactive-graphs" class="internal"><span class="codenumber">16.2.5</span> <span class="title">Building Interactive Plots</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -514,7 +511,13 @@ eBookConfig.enable_chatcodes =  false;
 <ul class="structural toc-item-list active" id="ptx-toc-group-ch-makie-adv">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-makie-adv.html#ch-makie-adv-3" class="internal"><span class="codenumber">17.1</span> <span class="title">Creating a Type Recipe for the Polynomial using Makie</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-makie-adv.html#ch-makie-adv-4" class="internal"><span class="codenumber">17.2</span> <span class="title">Another Type Recipe</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-makie-adv.html#ch-makie-adv-5" class="internal"><span class="codenumber">17.3</span> <span class="title">Plot Recipes</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-makie-adv.html#ch-makie-adv-5" class="internal"><span class="codenumber">17.3</span> <span class="title">Producing a Riemann Sum Plotting function</span></a></div>
+<ul id="ptx-toc-group-ch-makie-adv-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-riemann-plot" class="internal"><span class="codenumber">17.3.1</span> <span class="title">Defining a RiemannSum type</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-" class="internal"><span class="codenumber">17.3.2</span> <span class="title">Defining a Plot Recipe</span></a></div></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -801,7 +804,13 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-ch-command-line-tool" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-command-line-tool.html#sec-arg-parse" class="internal"><span class="codenumber">31.1</span> <span class="title">The <code class="code-inline tex2jax_ignore">ArgParse</code> package</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-command-line-tool.html#sec-arg-parse-table" class="internal"><span class="codenumber">31.2</span> <span class="title">Parsing the Arguments and the Argument Table</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-command-line-tool.html#sec-parse-nba-data" class="internal"><span class="codenumber">31.3</span> <span class="title">Parsing NBA data</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-command-line-tool.html#sec-parse-nba-data" class="internal"><span class="codenumber">31.3</span> <span class="title">Parsing NBA data</span></a></div>
+<ul id="ptx-toc-group-sec-parse-nba-data" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-command-line-tool.html#subsec-downloading-nba" class="internal"><span class="codenumber">31.3.1</span> <span class="title">Downloading the data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-command-line-tool.html#subsec-parsing-nba" class="internal"><span class="codenumber">31.3.2</span> <span class="title">Parsing the NBA data</span></a></div></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -974,44 +983,51 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-census.html" class="internal"><span class="codenumber">43</span> <span class="title">Analyzing Census Data</span></a></div>
+<div class="toc-title-box"><a href="ch-scraping-the-web.html" class="internal"><span class="codenumber">43</span> <span class="title">Scraping Web pages for Data</span></a></div>
+<ul id="ptx-toc-group-ch-scraping-the-web" class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-scraping-the-web.html#sec-downloading-webpages" class="internal"><span class="codenumber">43.1</span> <span class="title">Downloading Web Pages</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-scraping-the-web.html#sec-parsing-html" class="internal"><span class="codenumber">43.2</span> <span class="title">Parsing an HTML file</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-census.html" class="internal"><span class="codenumber">44</span> <span class="title">Analyzing Census Data</span></a></div>
 <ul id="ptx-toc-group-ch-census" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-census.html#ch-census-3" class="internal"><span class="codenumber">43.1</span> <span class="title">Loading Packages and the Dataset</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-census.html#ch-census-3" class="internal"><span class="codenumber">44.1</span> <span class="title">Loading Packages and the Dataset</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-census.html#ch-census-4" class="internal"><span class="codenumber">43.2</span> <span class="title">Answering Census Questions</span></a></div>
+<div class="toc-title-box"><a href="ch-census.html#ch-census-4" class="internal"><span class="codenumber">44.2</span> <span class="title">Answering Census Questions</span></a></div>
 <ul id="ptx-toc-group-ch-census-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-3" class="internal"><span class="codenumber">43.2.1</span> <span class="title">Data Analysis of Census Data</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-4" class="internal"><span class="codenumber">43.2.2</span> <span class="title">What is the total population of all areas?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-5" class="internal"><span class="codenumber">43.2.3</span> <span class="title">What are the top 10 areas in population?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-6" class="internal"><span class="codenumber">43.2.4</span> <span class="title">Find the total population of the areas west of 120 degrees longitude?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-7" class="internal"><span class="codenumber">43.2.5</span> <span class="title">Give a histogram plot in terms of population?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-8" class="internal"><span class="codenumber">43.2.6</span> <span class="title">What the top 10 area in housing density?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-9" class="internal"><span class="codenumber">43.2.7</span> <span class="title">What is the total number of housing units?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-10" class="internal"><span class="codenumber">43.2.8</span> <span class="title">What are the top 10 areas in land size?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-11" class="internal"><span class="codenumber">43.2.9</span> <span class="title">What are the top 10 areas in water size?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-12" class="internal"><span class="codenumber">43.2.10</span> <span class="title">List the top 5 Massachusetts areas by population.</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-13" class="internal"><span class="codenumber">43.2.11</span> <span class="title">What is the average population, median and standard deviation of all Massachusetts areas?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-3" class="internal"><span class="codenumber">44.2.1</span> <span class="title">Data Analysis of Census Data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-4" class="internal"><span class="codenumber">44.2.2</span> <span class="title">What is the total population of all areas?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-5" class="internal"><span class="codenumber">44.2.3</span> <span class="title">What are the top 10 areas in population?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-6" class="internal"><span class="codenumber">44.2.4</span> <span class="title">Find the total population of the areas west of 120 degrees longitude?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-7" class="internal"><span class="codenumber">44.2.5</span> <span class="title">Give a histogram plot in terms of population?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-8" class="internal"><span class="codenumber">44.2.6</span> <span class="title">What the top 10 area in housing density?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-9" class="internal"><span class="codenumber">44.2.7</span> <span class="title">What is the total number of housing units?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-10" class="internal"><span class="codenumber">44.2.8</span> <span class="title">What are the top 10 areas in land size?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-11" class="internal"><span class="codenumber">44.2.9</span> <span class="title">What are the top 10 areas in water size?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-12" class="internal"><span class="codenumber">44.2.10</span> <span class="title">List the top 5 Massachusetts areas by population.</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-census.html#ch-census-4-13" class="internal"><span class="codenumber">44.2.11</span> <span class="title">What is the average population, median and standard deviation of all Massachusetts areas?</span></a></div></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-olympics.html" class="internal"><span class="codenumber">44</span> <span class="title">Olympic Medals</span></a></div>
+<div class="toc-title-box"><a href="ch-olympics.html" class="internal"><span class="codenumber">45</span> <span class="title">Olympic Medals</span></a></div>
 <ul id="ptx-toc-group-ch-olympics" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-3" class="internal"><span class="codenumber">44.1</span> <span class="title">Downloading the Data and Loading the Packages</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-4" class="internal"><span class="codenumber">44.2</span> <span class="title">Loading the file</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-3" class="internal"><span class="codenumber">45.1</span> <span class="title">Downloading the Data and Loading the Packages</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-4" class="internal"><span class="codenumber">45.2</span> <span class="title">Loading the file</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5" class="internal"><span class="codenumber">44.3</span> <span class="title">Answering the Questions</span></a></div>
+<div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5" class="internal"><span class="codenumber">45.3</span> <span class="title">Answering the Questions</span></a></div>
 <ul id="ptx-toc-group-ch-olympics-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-2" class="internal"><span class="codenumber">44.3.1</span> <span class="title">What is the total number of medals given in all Olympics in the dataset?</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-3" class="internal"><span class="codenumber">44.3.2</span> <span class="title">Collectively taking each summer Olympics, give the top 10 athletes by number of medals</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-4" class="internal"><span class="codenumber">44.3.3</span> <span class="title">List the top 10 countries by medals in only winter Olympics.</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-5" class="internal"><span class="codenumber">44.3.4</span> <span class="title">Produce a line plot the average weight for male and female in each year over the entire span of the Olympic games.</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-6" class="internal"><span class="codenumber">44.3.5</span> <span class="title">Plot the number of medals that the U.S. collected over each olympic year.</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-7" class="internal"><span class="codenumber">44.3.6</span> <span class="title">What are the top 5 sports (not events) by total medals given for winter olympics between 1950 and 1970?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-2" class="internal"><span class="codenumber">45.3.1</span> <span class="title">What is the total number of medals given in all Olympics in the dataset?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-3" class="internal"><span class="codenumber">45.3.2</span> <span class="title">Collectively taking each summer Olympics, give the top 10 athletes by number of medals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-4" class="internal"><span class="codenumber">45.3.3</span> <span class="title">List the top 10 countries by medals in only winter Olympics.</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-5" class="internal"><span class="codenumber">45.3.4</span> <span class="title">Produce a line plot the average weight for male and female in each year over the entire span of the Olympic games.</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-6" class="internal"><span class="codenumber">45.3.5</span> <span class="title">Plot the number of medals that the U.S. collected over each olympic year.</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-5-7" class="internal"><span class="codenumber">45.3.6</span> <span class="title">What are the top 5 sports (not events) by total medals given for winter olympics between 1950 and 1970?</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-6" class="internal"><span class="codenumber">44.4</span> <span class="title">Exercise</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-olympics.html#ch-olympics-6" class="internal"><span class="codenumber">45.4</span> <span class="title">Exercise</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1020,46 +1036,46 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="part-linear-algebra.html" class="internal"><span class="codenumber">VIII</span> <span class="title">Linear Algebra</span></a></div>
 <ul id="ptx-toc-group-part-linear-algebra" class="structural toc-item-list">
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-lin-alg-intro.html" class="internal"><span class="codenumber">45</span> <span class="title">Introduction to Linear Algebra</span></a></div>
+<div class="toc-title-box"><a href="ch-lin-alg-intro.html" class="internal"><span class="codenumber">46</span> <span class="title">Introduction to Linear Algebra</span></a></div>
 <ul id="ptx-toc-group-ch-lin-alg-intro" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3" class="internal"><span class="codenumber">45.1</span> <span class="title">Vectors and Matrices</span></a></div>
+<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3" class="internal"><span class="codenumber">46.1</span> <span class="title">Vectors and Matrices</span></a></div>
 <ul id="ptx-toc-group-ch-lin-alg-intro-3" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-3" class="internal"><span class="codenumber">45.1.1</span> <span class="title">Addition and Subtraction of Vectors and Matrices</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-4" class="internal"><span class="codenumber">45.1.2</span> <span class="title">scalar multiplication</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-5" class="internal"><span class="codenumber">45.1.3</span> <span class="title">Matrix-vector products</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-6" class="internal"><span class="codenumber">45.1.4</span> <span class="title">Matrix Transpose</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-7" class="internal"><span class="codenumber">45.1.5</span> <span class="title">Trace and Determinant of a Matrix</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-8" class="internal"><span class="codenumber">45.1.6</span> <span class="title">Identity Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-3" class="internal"><span class="codenumber">46.1.1</span> <span class="title">Addition and Subtraction of Vectors and Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-4" class="internal"><span class="codenumber">46.1.2</span> <span class="title">scalar multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-5" class="internal"><span class="codenumber">46.1.3</span> <span class="title">Matrix-vector products</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-6" class="internal"><span class="codenumber">46.1.4</span> <span class="title">Matrix Transpose</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-7" class="internal"><span class="codenumber">46.1.5</span> <span class="title">Trace and Determinant of a Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-3-8" class="internal"><span class="codenumber">46.1.6</span> <span class="title">Identity Matrix</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-4" class="internal"><span class="codenumber">45.2</span> <span class="title">Matrix Inverse</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#sect-solve-linear-systems" class="internal"><span class="codenumber">45.3</span> <span class="title">Solving Linear Systems</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-6" class="internal"><span class="codenumber">45.4</span> <span class="title">Eigenvalues and Eigenvectors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-4" class="internal"><span class="codenumber">46.2</span> <span class="title">Matrix Inverse</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#sect-solve-linear-systems" class="internal"><span class="codenumber">46.3</span> <span class="title">Solving Linear Systems</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-6" class="internal"><span class="codenumber">46.4</span> <span class="title">Eigenvalues and Eigenvectors</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7" class="internal"><span class="codenumber">45.5</span> <span class="title">Special Matrices</span></a></div>
+<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7" class="internal"><span class="codenumber">46.5</span> <span class="title">Special Matrices</span></a></div>
 <ul id="ptx-toc-group-ch-lin-alg-intro-7" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7-3" class="internal"><span class="codenumber">45.5.1</span> <span class="title">Diagonal Matrices</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7-4" class="internal"><span class="codenumber">45.5.2</span> <span class="title">Tridiagonal Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7-3" class="internal"><span class="codenumber">46.5.1</span> <span class="title">Diagonal Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-7-4" class="internal"><span class="codenumber">46.5.2</span> <span class="title">Tridiagonal Matrices</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-8" class="internal"><span class="codenumber">45.6</span> <span class="title">Abstract Matrices</span></a></div>
-<ul id="ptx-toc-group-ch-lin-alg-intro-8" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-8-3" class="internal"><span class="codenumber">45.6.1</span> <span class="title">Solving with Matrices/Division</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-8" class="internal"><span class="codenumber">46.6</span> <span class="title">Abstract Matrices</span></a></div>
+<ul id="ptx-toc-group-ch-lin-alg-intro-8" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-lin-alg-intro.html#ch-lin-alg-intro-8-3" class="internal"><span class="codenumber">46.6.1</span> <span class="title">Solving with Matrices/Division</span></a></div></li></ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-adv-lin-alg.html" class="internal"><span class="codenumber">46</span> <span class="title">Advanced Topics in Linear Algebra</span></a></div>
+<div class="toc-title-box"><a href="ch-adv-lin-alg.html" class="internal"><span class="codenumber">47</span> <span class="title">Advanced Topics in Linear Algebra</span></a></div>
 <ul id="ptx-toc-group-ch-adv-lin-alg" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d" class="internal"><span class="codenumber">46.1</span> <span class="title">Newton’s method for more than one variable</span></a></div>
+<div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d" class="internal"><span class="codenumber">47.1</span> <span class="title">Newton’s method for more than one variable</span></a></div>
 <ul id="ptx-toc-group-sect-newton-2d" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d-3" class="internal"><span class="codenumber">46.1.1</span> <span class="title">Implementing Newton’s Method for Multidimensions</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d-4" class="internal"><span class="codenumber">46.1.2</span> <span class="title">Problems that can occur for Newton’s method</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d-3" class="internal"><span class="codenumber">47.1.1</span> <span class="title">Implementing Newton’s Method for Multidimensions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-newton-2d-4" class="internal"><span class="codenumber">47.1.2</span> <span class="title">Problems that can occur for Newton’s method</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-sparse-matrices" class="internal"><span class="codenumber">46.2</span> <span class="title">Sparse Matrices</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-adv-lin-alg.html#sect-sparse-matrices" class="internal"><span class="codenumber">47.2</span> <span class="title">Sparse Matrices</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1068,86 +1084,86 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="part-calc-diff-eqns.html" class="internal"><span class="codenumber">IX</span> <span class="title">Calculus and Differential Equations</span></a></div>
 <ul id="ptx-toc-group-part-calc-diff-eqns" class="structural toc-item-list">
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-num-int.html" class="internal"><span class="codenumber">47</span> <span class="title">Numerical Integration</span></a></div>
+<div class="toc-title-box"><a href="ch-num-int.html" class="internal"><span class="codenumber">48</span> <span class="title">Numerical Integration</span></a></div>
 <ul id="ptx-toc-group-ch-num-int" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-3" class="internal"><span class="codenumber">47.1</span> <span class="title">Trapezoid Rule</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-3" class="internal"><span class="codenumber">48.1</span> <span class="title">Trapezoid Rule</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-4" class="internal"><span class="codenumber">47.2</span> <span class="title">Simpson’s Rule</span></a></div>
-<ul id="ptx-toc-group-ch-num-int-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-4-3" class="internal"><span class="codenumber">47.2.1</span> <span class="title">Plotting the Error Function</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-4" class="internal"><span class="codenumber">48.2</span> <span class="title">Simpson’s Rule</span></a></div>
+<ul id="ptx-toc-group-ch-num-int-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-4-3" class="internal"><span class="codenumber">48.2.1</span> <span class="title">Plotting the Error Function</span></a></div></li></ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-5" class="internal"><span class="codenumber">47.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">NumericalIntegration package</code></span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-num-int.html#ch-num-int-5" class="internal"><span class="codenumber">48.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">NumericalIntegration package</code></span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-diffeq.html" class="internal"><span class="codenumber">48</span> <span class="title">Differential Equations</span></a></div>
+<div class="toc-title-box"><a href="ch-diffeq.html" class="internal"><span class="codenumber">49</span> <span class="title">Differential Equations</span></a></div>
 <ul id="ptx-toc-group-ch-diffeq" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3" class="internal"><span class="codenumber">48.1</span> <span class="title">Euler’s Method</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3-3" class="internal"><span class="codenumber">48.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Euler’s Method</span></a></div>
+<ul id="ptx-toc-group-ch-diffeq-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3-3" class="internal"><span class="codenumber">49.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4" class="internal"><span class="codenumber">48.2</span> <span class="title">Runge Kutta methods</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4-3" class="internal"><span class="codenumber">48.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Runge Kutta methods</span></a></div>
+<ul id="ptx-toc-group-ch-diffeq-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5" class="internal"><span class="codenumber">48.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5-3" class="internal"><span class="codenumber">48.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
+<ul id="ptx-toc-group-ch-diffeq-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6" class="internal"><span class="codenumber">48.4</span> <span class="title">Example of a system of differential equations</span></a></div>
+<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Example of a system of differential equations</span></a></div>
 <ul id="ptx-toc-group-ch-diffeq-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-3" class="internal"><span class="codenumber">48.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-4" class="internal"><span class="codenumber">48.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-4" class="internal"><span class="codenumber">49.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-optimization.html" class="internal"><span class="codenumber">49</span> <span class="title">Optimization</span></a></div>
+<div class="toc-title-box"><a href="ch-optimization.html" class="internal"><span class="codenumber">50</span> <span class="title">Optimization</span></a></div>
 <ul id="ptx-toc-group-ch-optimization" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Newton’s Method</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-3" class="internal"><span class="codenumber">50.1</span> <span class="title">Newton’s Method</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Gradient Descent</span></a></div>
+<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4" class="internal"><span class="codenumber">50.2</span> <span class="title">Gradient Descent</span></a></div>
 <ul id="ptx-toc-group-ch-optimization-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">Gradient Descent using Julia</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4-4" class="internal"><span class="codenumber">49.2.2</span> <span class="title">The Barzilai–Borwein method</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4-3" class="internal"><span class="codenumber">50.2.1</span> <span class="title">Gradient Descent using Julia</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-4-4" class="internal"><span class="codenumber">50.2.2</span> <span class="title">The Barzilai–Borwein method</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Fitting Data to a Line -- Linear Regression</span></a></div>
-<ul id="ptx-toc-group-ch-optimization-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">Fitting Data to Polynomial</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-5" class="internal"><span class="codenumber">50.3</span> <span class="title">Fitting Data to a Line -- Linear Regression</span></a></div>
+<ul id="ptx-toc-group-ch-optimization-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-5-3" class="internal"><span class="codenumber">50.3.1</span> <span class="title">Fitting Data to Polynomial</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">JuMP</code> package</span></a></div>
-<ul id="ptx-toc-group-ch-optimization-6" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">Linear Regression with JuMP</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-6" class="internal"><span class="codenumber">50.4</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">JuMP</code> package</span></a></div>
+<ul id="ptx-toc-group-ch-optimization-6" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-optimization.html#ch-optimization-6-3" class="internal"><span class="codenumber">50.4.1</span> <span class="title">Linear Regression with JuMP</span></a></div></li></ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-complex.html" class="internal"><span class="codenumber">50</span> <span class="title">Complex Numbers and Analysis</span></a></div>
+<div class="toc-title-box"><a href="ch-complex.html" class="internal"><span class="codenumber">51</span> <span class="title">Complex Numbers and Analysis</span></a></div>
 <ul id="ptx-toc-group-ch-complex" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-complex.html#ch-complex-3" class="internal"><span class="codenumber">50.1</span> <span class="title">Complex Numbers</span></a></div>
+<div class="toc-title-box"><a href="ch-complex.html#ch-complex-3" class="internal"><span class="codenumber">51.1</span> <span class="title">Complex Numbers</span></a></div>
 <ul id="ptx-toc-group-ch-complex-3" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-3-3" class="internal"><span class="codenumber">50.1.1</span> <span class="title">Functions of Complex Numbers</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-3-4" class="internal"><span class="codenumber">50.1.2</span> <span class="title">Functions with Special Meaning for Complex Numbers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-3-3" class="internal"><span class="codenumber">51.1.1</span> <span class="title">Functions of Complex Numbers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-3-4" class="internal"><span class="codenumber">51.1.2</span> <span class="title">Functions with Special Meaning for Complex Numbers</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-4" class="internal"><span class="codenumber">50.2</span> <span class="title">Linear Algebra with Complex Numbers</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-4" class="internal"><span class="codenumber">51.2</span> <span class="title">Linear Algebra with Complex Numbers</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-complex.html#ch-complex-5" class="internal"><span class="codenumber">50.3</span> <span class="title">Discrete Fourier Transforms</span></a></div>
-<ul id="ptx-toc-group-ch-complex-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-5-3" class="internal"><span class="codenumber">50.3.1</span> <span class="title">Fast Fourier Transform</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-complex.html#ch-complex-5" class="internal"><span class="codenumber">51.3</span> <span class="title">Discrete Fourier Transforms</span></a></div>
+<ul id="ptx-toc-group-ch-complex-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-complex.html#ch-complex-5-3" class="internal"><span class="codenumber">51.3.1</span> <span class="title">Fast Fourier Transform</span></a></div></li></ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-linear-optimization.html" class="internal"><span class="codenumber">51</span> <span class="title">Linear Optimization</span></a></div>
+<div class="toc-title-box"><a href="ch-linear-optimization.html" class="internal"><span class="codenumber">52</span> <span class="title">Linear Optimization</span></a></div>
 <ul id="ptx-toc-group-ch-linear-optimization" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-3" class="internal"><span class="codenumber">51.1</span> <span class="title">Simplex Method</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-4" class="internal"><span class="codenumber">51.2</span> <span class="title">Using JuMP to solve Linear Optimization Problems</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-5" class="internal"><span class="codenumber">51.3</span> <span class="title">Integer Problems</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-6" class="internal"><span class="codenumber">51.4</span> <span class="title">Binary Variables</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-7" class="internal"><span class="codenumber">51.5</span> <span class="title">Infeasible Problems</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-3" class="internal"><span class="codenumber">52.1</span> <span class="title">Simplex Method</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-4" class="internal"><span class="codenumber">52.2</span> <span class="title">Using JuMP to solve Linear Optimization Problems</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-5" class="internal"><span class="codenumber">52.3</span> <span class="title">Integer Problems</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-6" class="internal"><span class="codenumber">52.4</span> <span class="title">Binary Variables</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-linear-optimization.html#ch-linear-optimization-7" class="internal"><span class="codenumber">52.5</span> <span class="title">Infeasible Problems</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1156,50 +1172,50 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="part-projects.html" class="internal"><span class="codenumber">X</span> <span class="title">Scientific Computing Projects</span></a></div>
 <ul id="ptx-toc-group-part-projects" class="structural toc-item-list">
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">52</span> <span class="title">Creating a Polynomial Module</span></a></div>
+<div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">53</span> <span class="title">Creating a Polynomial Module</span></a></div>
 <ul id="ptx-toc-group-ch-polynomial" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">52.1</span> <span class="title">Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">52.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">52.3</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">52.4</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">52.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">52.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">52.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">53.1</span> <span class="title">Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">53.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-calc-pi.html" class="internal"><span class="codenumber">53</span> <span class="title">Calculating the digits of <span class="process-math">\(\pi\)</span></span></a></div>
+<div class="toc-title-box"><a href="ch-calc-pi.html" class="internal"><span class="codenumber">54</span> <span class="title">Calculating the digits of <span class="process-math">\(\pi\)</span></span></a></div>
 <ul id="ptx-toc-group-ch-calc-pi" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-3" class="internal"><span class="codenumber">53.1</span> <span class="title">Power Series of Arctangent</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-4" class="internal"><span class="codenumber">53.2</span> <span class="title">Euler Improves this</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#sec-1000-digit-pi" class="internal"><span class="codenumber">53.3</span> <span class="title"><span class="process-math">\(\pi\)</span> to 1000 digits</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Speed of the arctangent series</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-7" class="internal"><span class="codenumber">53.5</span> <span class="title">If I had a million <del class="delete">dollars</del> digits</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-3" class="internal"><span class="codenumber">54.1</span> <span class="title">Power Series of Arctangent</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-4" class="internal"><span class="codenumber">54.2</span> <span class="title">Euler Improves this</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#sec-1000-digit-pi" class="internal"><span class="codenumber">54.3</span> <span class="title"><span class="process-math">\(\pi\)</span> to 1000 digits</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-6" class="internal"><span class="codenumber">54.4</span> <span class="title">Speed of the arctangent series</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-7" class="internal"><span class="codenumber">54.5</span> <span class="title">If I had a million <del class="delete">dollars</del> digits</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Machin’s Formula and related Formulas</span></a></div>
-<ul id="ptx-toc-group-ch-calc-pi-8" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-8-3" class="internal"><span class="codenumber">53.6.1</span> <span class="title">Using Machin’s Formulas to Calculate <span class="process-math">\(\pi\)</span></span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-8" class="internal"><span class="codenumber">54.6</span> <span class="title">Machin’s Formula and related Formulas</span></a></div>
+<ul id="ptx-toc-group-ch-calc-pi-8" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-8-3" class="internal"><span class="codenumber">54.6.1</span> <span class="title">Using Machin’s Formulas to Calculate <span class="process-math">\(\pi\)</span></span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-9" class="internal"><span class="codenumber">53.7</span> <span class="title">The Chudnovsky Brothers and Ramanujan</span></a></div>
+<div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-9" class="internal"><span class="codenumber">54.7</span> <span class="title">The Chudnovsky Brothers and Ramanujan</span></a></div>
 <ul id="ptx-toc-group-ch-calc-pi-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#subsec-binary-splitting-chud" class="internal"><span class="codenumber">53.7.1</span> <span class="title">Using Binary Splitting with Chudnovsky</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-9-4" class="internal"><span class="codenumber">53.7.2</span> <span class="title">A parallel version of the Chudnovsky Algorithm</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#subsec-binary-splitting-chud" class="internal"><span class="codenumber">54.7.1</span> <span class="title">Using Binary Splitting with Chudnovsky</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-calc-pi.html#ch-calc-pi-9-4" class="internal"><span class="codenumber">54.7.2</span> <span class="title">A parallel version of the Chudnovsky Algorithm</span></a></div></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-api.html" class="internal"><span class="codenumber">54</span> <span class="title">Working with a weather web API and JSON strings</span></a></div>
+<div class="toc-title-box"><a href="ch-api.html" class="internal"><span class="codenumber">55</span> <span class="title">Working with a weather web API and JSON strings</span></a></div>
 <ul id="ptx-toc-group-ch-api" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#sec-json" class="internal"><span class="codenumber">54.1</span> <span class="title">JSON Strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#ch-api-4" class="internal"><span class="codenumber">54.2</span> <span class="title">Handling Files</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#sec-geocoding" class="internal"><span class="codenumber">54.3</span> <span class="title">Querying a Geocoding Service</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#ch-api-6" class="internal"><span class="codenumber">54.4</span> <span class="title">Accessing API Weather Data</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#sec-json" class="internal"><span class="codenumber">55.1</span> <span class="title">JSON Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#ch-api-4" class="internal"><span class="codenumber">55.2</span> <span class="title">Handling Files</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#sec-geocoding" class="internal"><span class="codenumber">55.3</span> <span class="title">Querying a Geocoding Service</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-api.html#ch-api-6" class="internal"><span class="codenumber">55.4</span> <span class="title">Accessing API Weather Data</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-sports-database.html" class="internal"><span class="codenumber">55</span> <span class="title">Storing and extracting sports scores in a database</span></a></div>
-<ul id="ptx-toc-group-ch-sports-database" class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-sports-database.html#sec-parsing-files-db" class="internal"><span class="codenumber">55.1</span> <span class="title">Parsing a File for a database</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-sports-database.html" class="internal"><span class="codenumber">56</span> <span class="title">Storing and extracting sports scores in a database</span></a></div>
+<ul id="ptx-toc-group-ch-sports-database" class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-sports-database.html#sec-parsing-files-db" class="internal"><span class="codenumber">56.1</span> <span class="title">Parsing a File for a database</span></a></div></li></ul>
 </li>
 </ul>
 </li>
@@ -1292,47 +1308,55 @@ eBookConfig.enable_chatcodes =  false;
 <span class="type">Chapter</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Advanced Plotting in Makie</span>
 </h1>
 <section class="introduction" id="ch-makie-adv-2">
-<div class="para" id="ch-makie-adv-2-1">There are a few advanced plotting techniques to discuss.  This includes how to create a Plot Recipe to easily plot new objects.  In this chapter we will show how to plot the Polynomial object that we created in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-2-1">There are a few advanced plotting techniques to discuss. This includes how to create a Plot Recipe to easily plot new objects. In this chapter we will show how to plot the Polynomial object that we created in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-makie-adv-2-2">To begin, we will look at two different plot recipes. The first is relatively simple and is used to be able to plot a new data type (one usually user-defined) with the existing plot functions (lines, scatter, ...). The second is more complicated but is helpful for defining a new plot type, which is often needed for combining simpler plot types. There are example of both.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="section" id="ch-makie-adv-3">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Creating a Type Recipe for the Polynomial using Makie</span>
 </h2>
-<div class="para" id="ch-makie-adv-3-2">Recall that we created a Polynomial in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>.  The following defines the Polynomial<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-2">Recall that we created a Polynomial in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>. The following defines the Polynomial, the <code class="code-inline tex2jax_ignore">Base.show</code> method and the evaluation:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-makie-adv-3-3">
-<pre class="code-display tex2jax_ignore clipboardable">struct Polynomial{T &lt;: Number}
-  coeffs::Vector{T}
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">struct Polynomial{T&lt;:Number}
+    coeffs::Vector{T}
 end
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+
+function (p::Polynomial)(x::Number)
+    reduce((val,c) -&gt; x*val+c, reverse(p.coeffs))
+end
+
+Base.show(io::IO, p::Polynomial) = print(io, 
+  mapreduce(n -&gt; "$(p.coeffs[n]) x^$(n-1)", (str, term) -&gt; "$str $term",
+    1:length(p.coeffs)))
+</code></pre></div>
+<div class="para" id="ch-makie-adv-3-4">We’ll make a simple polynomial <code class="code-inline tex2jax_ignore">p = Polynomial([1,2,3])</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-4">and we will use the following <code class="code-inline tex2jax_ignore">Base.show</code> to improve the appearance:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-5">If we want to be able to use an existing plotting function, like <code class="code-inline tex2jax_ignore">lines</code>, then we need to define a way to convert the Polynomial to a format that can be plotted. This is done with the <code class="code-inline tex2jax_ignore">convert_arguments</code> method as in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-makie-adv-3-5">
-<pre class="code-display tex2jax_ignore clipboardable">Base.show(io::IO, p::Polynomial) = print(io, mapreduce(n -&gt; "$(p.coeffs[n]) x^$(n-1)", (str, term) -&gt; "$str $term", 1:length(p.coeffs)))
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none"># Support `lines(-3..3, p)`, `scatter(-3..3, p)`, etc.
+function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
+    return Makie.convert_arguments(P, domain, x -&gt; p(x))
+end
+
+# Tell Makie that `plot(a..b, p)` should default to `Lines`
+Makie.plottype(::Makie.Interval, ::Polynomial) = Lines
+</code></pre></div>
+<div class="para" id="ch-makie-adv-3-7">Let’s try this out now. If we run <code class="code-inline tex2jax_ignore">lines(-3..3,p)</code>, we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-6">And lastly, we’ll make a simple polynomial <code class="code-inline tex2jax_ignore">p = Polynomial([1,2,3])</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-7">We will also benefit from the <code class="code-inline tex2jax_ignore">eval</code> method that evaluations the polynomial.  This one uses Horner’s method<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-makie-adv-3-8">
-<pre class="code-display tex2jax_ignore clipboardable">eval(poly::Polynomial, x::Number) = reduce((val,c) -&gt; x*val+c, reverse(poly.coeffs))
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-9">In this section we will make a <dfn class="terminology">type recipe</dfn> which is a way to plot a particular type (usually a user-defined one) using an existing plotting function (line <code class="code-inline tex2jax_ignore">lines</code>).  To determine which Makie function that we will use, the <code class="code-inline tex2jax_ignore">Plottype</code> function is used.  For example:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<figure class="figure figure-like" id="adv-makie-poly01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/poly01.png" class="contained" alt="Screenshot of an Interactive Plot with a simple slider."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Screenshot of an Interactive Plot with a simple slider<div class="autopermalink" aria-hidden="true" data-description="Figure 17.1"><a tabindex="-1" href="#adv-makie-poly01" title="Copy heading and permalink for Figure 17.1" aria-label="Copy heading and permalink for Figure 17.1">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="ch-makie-adv-3-9">In this section we will make a <dfn class="terminology">type recipe</dfn> which is a way to plot a particular type (usually a user-defined one) using an existing plotting function (line <code class="code-inline tex2jax_ignore">lines</code>). To determine which Makie function that we will use, the <code class="code-inline tex2jax_ignore">Plottype</code> function is used. For example:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-makie-adv-3-10">
 <pre class="code-display tex2jax_ignore clipboardable">Makie.plottype(::Polynomial) = Makie.Lines
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-11">where the only argument of <code class="code-inline tex2jax_ignore">plottype</code> is the type.  Note that since the argument is not explicitly used, we only give the type with <code class="code-inline tex2jax_ignore">::</code> followed by the type.  The plottype is then set to an existing Makie type (note that capitalization).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-11">where the only argument of <code class="code-inline tex2jax_ignore">plottype</code> is the type. Note that since the argument is not explicitly used, we only give the type with <code class="code-inline tex2jax_ignore">::</code> followed by the type. The plottype is then set to an existing Makie type (note that capitalization).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-12">The conversion of the user-defined type to a type of (in this case) lines is also needed.  For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <span class="process-math">\(x\)</span>- and <span class="process-math">\(y\)</span>-points on the curve.  The following is a simple way to do this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-12">The conversion of the user-defined type to a type of (in this case) lines is also needed. For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <span class="process-math">\(x\)</span>- and <span class="process-math">\(y\)</span>-points on the curve. The following is a simple way to do this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-makie-adv-3-13">
 <pre class="code-display tex2jax_ignore clipboardable">Makie.convert_arguments(S::Type{&lt;:Lines}, p::Polynomial, domain = -5..5) = Makie.convert_arguments(S, domain, x-&gt;eval(p,x))
@@ -1344,7 +1368,7 @@ end
 <div class="para logical" id="ch-makie-adv-3-15">
 <ul class="disc" id="ch-makie-adv-3-15-1">
 <li id="ch-makie-adv-3-15-1-1">
-<div class="para" id="ch-makie-adv-3-15-1-1-1">The first argument is the type of the conversion.  The argument <code class="code-inline tex2jax_ignore">S</code> is a <code class="code-inline tex2jax_ignore">Type</code>, we haven’t seen this before and the type must be of type <code class="code-inline tex2jax_ignore">Lines</code>.  This is how Makie know when the <code class="code-inline tex2jax_ignore">lines</code> method is called to use this function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-15-1-1-1">The first argument is the type of the conversion. The argument <code class="code-inline tex2jax_ignore">S</code> is a <code class="code-inline tex2jax_ignore">Type</code>, we haven’t seen this before and the type must be of type <code class="code-inline tex2jax_ignore">Lines</code>. This is how Makie know when the <code class="code-inline tex2jax_ignore">lines</code> method is called to use this function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -1359,7 +1383,7 @@ end
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="ch-makie-adv-3-15-1-4">
-<div class="para" id="p-derived-ch-makie-adv-3-15-1-4">The right hand side is the conversion process.  The first argument of this is the type, <code class="code-inline tex2jax_ignore">S</code> and then the other two arguments are what is passed to the <code class="code-inline tex2jax_ignore">lines</code> method.  Although there are a number of ways to do this for <code class="code-inline tex2jax_ignore">lines</code>, since a polynomial is a mathematical function, the easiest way to accomplish this is the plotting domain and a function.  The domain is the argument passed in and the function is the <code class="code-inline tex2jax_ignore">eval</code>.</div>
+<div class="para" id="p-derived-ch-makie-adv-3-15-1-4">The right hand side is the conversion process. The first argument of this is the type, <code class="code-inline tex2jax_ignore">S</code> and then the other two arguments are what is passed to the <code class="code-inline tex2jax_ignore">lines</code> method. Although there are a number of ways to do this for <code class="code-inline tex2jax_ignore">lines</code>, since a polynomial is a mathematical function, the easiest way to accomplish this is the plotting domain and a function. The domain is the argument passed in and the function is the <code class="code-inline tex2jax_ignore">eval</code>.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 </ul>
@@ -1375,7 +1399,7 @@ end
 <div class="para" id="ch-makie-adv-3-18">and the result is the following plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-recipe1"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/plot-recipe1.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.1"><a tabindex="-1" href="#fig-poly-recipe1" title="Copy heading and permalink for Figure 17.1" aria-label="Copy heading and permalink for Figure 17.1">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.2"><a tabindex="-1" href="#fig-poly-recipe1" title="Copy heading and permalink for Figure 17.2" aria-label="Copy heading and permalink for Figure 17.2">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="ch-makie-adv-3-20">This gives the expected plot of the polynomial on the domain <span class="process-math">\([-3,3]\text{.}\)</span> Since we added a default plotting domain, if we also can plot with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1387,7 +1411,7 @@ end
 <div class="para" id="ch-makie-adv-3-22">resulting in the following plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-recipe2"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/plot-recipe2.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.2"><a tabindex="-1" href="#fig-poly-recipe2" title="Copy heading and permalink for Figure 17.2" aria-label="Copy heading and permalink for Figure 17.2">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.3"><a tabindex="-1" href="#fig-poly-recipe2" title="Copy heading and permalink for Figure 17.3" aria-label="Copy heading and permalink for Figure 17.3">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="ch-makie-adv-3-24">and notice that we didn’t put in the plotting domain, however the default one of <code class="code-inline tex2jax_ignore">-5..5</code> was used.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1408,7 +1432,7 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-4-4">This will create a triangle using 3 tuples (of size 2).  There are better ways to do this in general, but this will illustrate another way to build a type recipe.   The main problem is that when creating the Triangle, all numbers within the tuples have to be the same type and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-4-4">This will create a triangle using 3 tuples (of size 2). There are better ways to do this in general, but this will illustrate another way to build a type recipe. The main problem is that when creating the Triangle, all numbers within the tuples have to be the same type and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-makie-adv-4-5">We will also use the following <code class="code-inline tex2jax_ignore">Base.show</code> to help the printed version of the triangle:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1417,14 +1441,14 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-4-7">And now we can make a Triangle with <code class="code-inline tex2jax_ignore">tri = Triangle((0,0),(0,3),(4,0))</code> as an example.  The result is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-4-7">And now we can make a Triangle with <code class="code-inline tex2jax_ignore">tri = Triangle((0,0),(0,3),(4,0))</code> as an example. The result is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-makie-adv-4-8">
 <pre class="code-display tex2jax_ignore clipboardable">Δ[(0, 0), (0,3), (4, 0)]
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-4-9">In this section we wish to show how to create a type recipe for a Triangle.  First, we need to define the <code class="code-inline tex2jax_ignore">plottype</code> which will allow Makie to use one it’s existing plotting routines to plot a <code class="code-inline tex2jax_ignore">Triangle</code>.  Since we just want a `Line` plot, the following will do this:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-4-9">In this section we wish to show how to create a type recipe for a Triangle. First, we need to define the <code class="code-inline tex2jax_ignore">plottype</code> which will allow Makie to use one it’s existing plotting routines to plot a <code class="code-inline tex2jax_ignore">Triangle</code>. Since we just want a `Line` plot, the following will do this:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-makie-adv-4-10">
 <pre class="code-display tex2jax_ignore clipboardable">Makie.plottype(::Triangle) = Makie.Lines
@@ -1444,9 +1468,9 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-4-14">What this function basically does is create the <code class="code-inline tex2jax_ignore">x</code> and <code class="code-inline tex2jax_ignore">y</code> points of the triangle and stores them in a Vector.  Then the last line passes this to a <code class="code-inline tex2jax_ignore">Lines</code> plot with the two vectors <code class="code-inline tex2jax_ignore">xpts</code> and <code class="code-inline tex2jax_ignore">ypts</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-4-14">What this function basically does is create the <code class="code-inline tex2jax_ignore">x</code> and <code class="code-inline tex2jax_ignore">y</code> points of the triangle and stores them in a Vector. Then the last line passes this to a <code class="code-inline tex2jax_ignore">Lines</code> plot with the two vectors <code class="code-inline tex2jax_ignore">xpts</code> and <code class="code-inline tex2jax_ignore">ypts</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-4-15">Lastly, let plot the triangle.  Since we are using the <code class="code-inline tex2jax_ignore">lines</code> command for this, we can just do:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-4-15">Lastly, let plot the triangle. Since we are using the <code class="code-inline tex2jax_ignore">lines</code> command for this, we can just do:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-makie-adv-4-16">
 <pre class="code-display tex2jax_ignore clipboardable">lines(tri)
@@ -1456,16 +1480,178 @@ end
 <div class="para" id="ch-makie-adv-4-17">and the result will be the plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-triangle"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/triangle.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.3"><a tabindex="-1" href="#fig-poly-triangle" title="Copy heading and permalink for Figure 17.3" aria-label="Copy heading and permalink for Figure 17.3">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.4"><a tabindex="-1" href="#fig-poly-triangle" title="Copy heading and permalink for Figure 17.4" aria-label="Copy heading and permalink for Figure 17.4">🔗</a></div></figcaption>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Section 17.2: Another Type Recipe"><a tabindex="-1" href="#ch-makie-adv-4" title="Copy heading and permalink for Section 17.2: Another Type Recipe" aria-label="Copy heading and permalink for Section 17.2: Another Type Recipe">🔗</a></div>
 </section>
 <section class="section" id="ch-makie-adv-5">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Plot Recipes</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Producing a Riemann Sum Plotting function</span>
 </h2>
-<div class="para" id="ch-makie-adv-5-2">To be finished: explain and show examples of Plot recipes and how they differ from type recipes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="introduction" id="ch-makie-adv-5-2">
+<div class="para" id="ch-makie-adv-5-2-1">The next example will show how to produce a full recipe. A common plot in calculus is that of a Riemann sum. Recall that for a given function on the interval <span class="process-math">\([a,b]\text{,}\)</span> the Riemann sum approximates the integral by finding the sum of <span class="process-math">\(n\)</span> rectangles. The height of each rectangle is the function value at the left, mid or right endpoint of each subinterval. We will build up such a plot in a nice way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="subsec-riemann-plot">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Defining a RiemannSum type</span>
+</h3>
+<div class="para" id="subsec-riemann-plot-2">We first define a new <code class="code-inline tex2jax_ignore">struct</code> to store the Riemann sum as follows:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 17.3: Plot Recipes"><a tabindex="-1" href="#ch-makie-adv-5" title="Copy heading and permalink for Section 17.3: Plot Recipes" aria-label="Copy heading and permalink for Section 17.3: Plot Recipes">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">struct RiemannSum{F,T &lt; :Real}
+  f::F
+  a::T
+  b::T
+  n::Int
+  rule::Symbol
+
+  function RiemannSum(f::F, a::T, b::T, n::Int, rule::Symbol) where {F,T&lt;:Real}
+      rule in (:left, :right, :midpoint) ||
+          throw(ArgumentError("Invalid rule :$rule. Must be :left, :right, or :midpoint."))
+      n &gt; 0 || throw(ArgumentError("Number of subintervals n must be positive, got $n."))
+      return new{F,T}(f, a, b, n, rule)
+  end
+end
+
+# Outer convenience constructor (handles mixed numeric types like Int and Float64)
+RiemannSum(f, a::Real, b::Real, n::Integer; rule::Symbol = :left) =
+    RiemannSum(f, promote(a, b)..., Int(n), rule)
+</code></pre></div>
+<div class="para" id="subsec-riemann-plot-4">An example of this would be <code class="code-inline tex2jax_ignore">rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</code> which would handle the function <span class="process-math">\(f(x)=x^2\)</span> on the interval <span class="process-math">\([0,2.5]\)</span> with <code class="code-inline tex2jax_ignore">n=5</code> midpoint rectangles.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-riemann-plot-5">Maybe make an exercise to evaluate the sum.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.1: Defining a RiemannSum type"><a tabindex="-1" href="#subsec-riemann-plot" title="Copy heading and permalink for Subsection 17.3.1: Defining a RiemannSum type" aria-label="Copy heading and permalink for Subsection 17.3.1: Defining a RiemannSum type">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Defining a Plot Recipe</span>
+</h3>
+<div class="para" id="subsec--2">We now wish to plot the Riemann sum which is the function plot on the given interval as well as the rectangles. Since this includes both bars and a function plot, we will use a full plot recipe instead of what we did above for the Polynomial. For example, we will define the needed recipes so we can type <code class="code-inline tex2jax_ignore">plot(rs)</code> and get the desired plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--3">There are two steps to creating such a recipe. First, we will make a <code class="code-inline tex2jax_ignore">RiemannPlot</code> which has some default attributes and then secondly, define the plot as the function plot as well as the rectangles.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--4">The following code does all of this together:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@recipe(RiemannPlot, rsum) do scene
+    Attributes(
+        rect_color = (:royalblue, 0.35),
+        rect_strokecolor = :royalblue,
+        rect_strokewidth = 1.5,
+        show_curve = true,
+        curve_color = :black,
+        curve_linewidth = 2.5,
+        show_points = true,
+        point_color = :crimson,
+        point_markersize = 8
+    )
+end
+
+function Makie.plot!(plot::RiemannPlot)
+    # 1. Compute subinterval rectangles and sample points reactively
+    rects_and_pts = @lift begin
+        rs = $(plot.rsum)
+        xs = range(rs.a, rs.b, length = rs.n + 1)
+        dx = step(xs)
+
+        rects = Vector{Rect2f}(undef, rs.n)
+        pts = Vector{Point2f}(undef, rs.n)
+
+        for i in 1:rs.n
+            xval = rs.rule == :left ? xs[i] :
+              rs.rule == :right ? xs[i+1] : 0.5*(xs[i]+xs[i+1])
+            h = rs.f(xval)
+            # Handle negative function values cleanly (Rect2f needs positive height)
+            y_bottom = min(0.0, h)
+            rects[i] = Rect2f(xs[i], y_bottom, dx, abs(h))
+            pts[i] = Point2f(xval, h)
+        end
+        (rects, pts)
+    end
+
+    rects = @lift($(rects_and_pts)[1])
+    sample_pts = @lift($(rects_and_pts)[2])
+
+    # 2. Child plot 1: Shaded Riemann rectangles
+    poly!(
+        plot,
+        rects,
+        color = plot.rect_color,
+        strokecolor = plot.rect_strokecolor,
+        strokewidth = plot.rect_strokewidth
+    )
+
+    # 3. Child plot 2: Underlying function curve
+    curve_pts = @lift begin
+        rs = $(plot.rsum)
+        xs = range(rs.a, rs.b, length = 300)
+        Point2f.(xs, rs.f.(xs))
+    end
+
+    lines!(
+        plot,
+        curve_pts,
+        color = plot.curve_color,
+        linewidth = plot.curve_linewidth,
+        visible = plot.show_curve
+    )
+
+    # 4. Child plot 3: Evaluation sample dots on the curve
+    scatter!(
+        plot,
+        sample_pts,
+        color = plot.point_color,
+        markersize = plot.point_markersize,
+        visible = plot.show_points
+    )
+
+    return plot
+end
+</code></pre></div>
+<section class="paragraphs" id="subsec--6"><h4 class="heading"><span class="title">Defining the Plot and default Attributes.</span></h4>
+<div class="para" id="subsec--6-2">First, lines 1-13 define the plot. The <code class="code-inline tex2jax_ignore">@recipe</code> macro creates two new plotting functions <code class="code-inline tex2jax_ignore">riemannplot</code> and <code class="code-inline tex2jax_ignore">riemannplot!</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-3">There are a number of attributes that are set for the plot on lines 3-11. They should be relatively straightforward and if you create your own recipe, you should have clear names for these.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-4">How the plot is defined and is drawn is in the <code class="code-inline tex2jax_ignore">Makie.plot!</code> function. Because there are three parts to the plot (function, rectangles and points), these all need to be plotted. The code on lines 15-74 is broken down into different parts and described next.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-5">The rectangles and points are defined on lines 17-35. Note that there is the <code class="code-inline tex2jax_ignore">@lift</code> macro. This will be discussed later. The variable <code class="code-inline tex2jax_ignore">xs</code> are the <span class="process-math">\(x\)</span>-points for each of the rectangles, and the <code class="code-inline tex2jax_ignore">rects</code> and <code class="code-inline tex2jax_ignore">pts</code> are empty Vectors for the rectangles and points. The for loop on lines 25-33 create the rectangles and points, noting that the points depend on if there are left, right or midpoints for the Riemann sums. The result from this block are the rects and pts as a tuple that are pulled out below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-6">Lines 37 and 38 seem a bit redundant, but pull out each of these inside a <code class="code-inline tex2jax_ignore">@lift</code> macros. This is down mainly for efficiency. The two could be defined separate from each other.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-7">Lines 41-47 plot and shade the rectangles. This is just one command and uses the <code class="code-inline tex2jax_ignore">plot!</code> command which plots the primitive <code class="code-inline tex2jax_ignore">Rect2f</code>, which is part of <code class="code-inline tex2jax_ignore">GeometryBasics</code> package.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-8">Lines 50-51 defines the points for the curve. By default it uses 300 points and makes the primitive <code class="code-inline tex2jax_ignore">Point2f</code> of a number of points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-9">Lines 65-71 plots the points with the <code class="code-inline tex2jax_ignore">lines!</code> command and uses the attributes defined above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-10">And finally lines 65-71 plots the <code class="code-inline tex2jax_ignore">sample_pts</code> using the <code class="code-inline tex2jax_ignore">scatter!</code> function as well as the defined attributes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Defining the Plot and default Attributes"><a tabindex="-1" href="#subsec--6" title="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes" aria-label="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes">🔗</a></div>
+</section>
+<section class="paragraphs" id="subsec--7"><h4 class="heading"><span class="title">The <code class="code-inline tex2jax_ignore">@lift</code> macro in the recipe.</span></h4>
+<div class="para" id="subsec--7-2">Above, it was noted that the <code class="code-inline tex2jax_ignore">@lift</code> macro was used. This is to ensure that the riemannplot can be used in interactive plots or in animations. We will see such an example below in this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--7-3">Within the <code class="code-inline tex2jax_ignore">Makie.plot!(plot::RiemannPlot)</code> function defined has 4 variables that are defined with <code class="code-inline tex2jax_ignore">@lift</code>. These are <code class="code-inline tex2jax_ignore">rects_and_pts</code>, <code class="code-inline tex2jax_ignore">rects</code>, <code class="code-inline tex2jax_ignore">sample_pts</code> and <code class="code-inline tex2jax_ignore">curve_pts</code>. What this means is that if anything changes in the RiemannSum object, that the plot will be regenerated.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: The @lift macro in the recipe"><a tabindex="-1" href="#subsec--7" title="Copy heading and permalink for Paragraphs: The @lift macro in the recipe" aria-label="Copy heading and permalink for Paragraphs: The @lift macro in the recipe">🔗</a></div>
+</section>
+<section class="paragraphs" id="subsec--8"><h4 class="heading"><span class="title">Using the riemannplot function.</span></h4>
+<div class="para" id="subsec--8-2">Now that this is defined, we can use the plot recipe to plot Riemann sums. As above, if we define <code class="code-inline tex2jax_ignore">rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</code>, then if we enter <code class="code-inline tex2jax_ignore">riemannplot(rs)</code> results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="adv-makie-riemann-plot01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/riemann-plot01.png" class="contained" alt="Riemann Sum plot with default attributes."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Riemann Sum plot with default attributes<div class="autopermalink" aria-hidden="true" data-description="Figure 17.5"><a tabindex="-1" href="#adv-makie-riemann-plot01" title="Copy heading and permalink for Figure 17.5" aria-label="Copy heading and permalink for Figure 17.5">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="subsec--8-4">For another example, let’s define a different function with left endpoints and change some of the plotting characteristics. If we let<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">rs2 = RiemannSum(x-&gt;sin(x),0,pi,6, rule = :left)
+riemannplot(rs2, rect_color = :lightgreen, point_color = :magenta)
+</code></pre></div>
+<div class="para" id="subsec--8-6">then we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="adv-makie-riemann-plot02"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/riemann-plot02.png" class="contained" alt="Riemann Sum plot with default attributes."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Riemann Sum plot with default attributes<div class="autopermalink" aria-hidden="true" data-description="Figure 17.6"><a tabindex="-1" href="#adv-makie-riemann-plot02" title="Copy heading and permalink for Figure 17.6" aria-label="Copy heading and permalink for Figure 17.6">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Using the riemannplot function"><a tabindex="-1" href="#subsec--8" title="Copy heading and permalink for Paragraphs: Using the riemannplot function" aria-label="Copy heading and permalink for Paragraphs: Using the riemannplot function">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.2: Defining a Plot Recipe"><a tabindex="-1" href="#subsec-" title="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe" aria-label="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 17.3: Producing a Riemann Sum Plotting function"><a tabindex="-1" href="#ch-makie-adv-5" title="Copy heading and permalink for Section 17.3: Producing a Riemann Sum Plotting function" aria-label="Copy heading and permalink for Section 17.3: Producing a Riemann Sum Plotting function">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 17: Advanced Plotting in Makie"><a tabindex="-1" href="#ch-makie-adv" title="Copy heading and permalink for Chapter 17: Advanced Plotting in Makie" aria-label="Copy heading and permalink for Chapter 17: Advanced Plotting in Makie">🔗</a></div>
 </section>
 </div>
