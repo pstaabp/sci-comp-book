@@ -5,7 +5,19 @@
 
   <introduction>
     <p>
-      There are a few advanced plotting techniques to discuss.  This includes how to create a Plot Recipe to easily plot new objects.  In this chapter we will show how to plot the Polynomial object that we created in <xref ref="sect-poly-parametric"/>.
+      There are a few advanced plotting techniques to discuss.
+      This includes how to create a Plot Recipe to easily plot new objects.
+      In this chapter we will show how to plot the Polynomial object that we created in
+      <xref ref="sect-poly-parametric"/>.
+    </p>
+
+    <p>
+      To begin, we will look at two different plot recipes.
+      The first is relatively simple and is used to be able to plot a new data type (one usually user-defined) with the
+      existing plot functions (lines, scatter, ...).
+      The second is more complicated but is helpful for defining a new plot type, which is often needed for combining
+      simpler plot types.
+      There are example of both.
     </p>
   </introduction>
 
@@ -13,62 +25,89 @@
     <title>Creating a Type Recipe for the Polynomial using Makie</title>
 
     <p>
-      Recall that we created a Polynomial in <xref ref="sect-poly-parametric"/>.  The following defines the Polynomial
+      Recall that we created a Polynomial in <xref ref="sect-poly-parametric"/>.
+      The following defines the Polynomial, the <c>Base.show</c> method and the evaluation:
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+      struct Polynomial{T&lt;:Number}
+          coeffs::Vector{T}
+      end
+
+      function (p::Polynomial)(x::Number)
+          reduce((val,c) -&gt; x*val+c, reverse(p.coeffs))
+      end
+
+      Base.show(io::IO, p::Polynomial) = print(io, 
+        mapreduce(n -&gt; "$(p.coeffs[n]) x^$(n-1)", (str, term) -&gt; "$str $term",
+          1:length(p.coeffs)))
+      </code>
+    </program>
+
+    <p>
+      We'll make a simple polynomial <c>p = Polynomial([1,2,3])</c>.
+    </p>
+
+    <p>
+      If we want to be able to use an existing plotting function, like <c>lines</c>, then we need to define a way to
+      convert the Polynomial to a format that can be plotted.
+      This is done with the <c>convert_arguments</c> method as in
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        # Support `lines(-3..3, p)`, `scatter(-3..3, p)`, etc.
+        function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
+            return Makie.convert_arguments(P, domain, x -&gt; p(x))
+        end
+
+        # Tell Makie that `plot(a..b, p)` should default to `Lines`
+        Makie.plottype(::Makie.Interval, ::Polynomial) = Lines
+      </code>
+    </program>
+
+    <p>
+      Let's try this out now.
+      If we run <c>lines(-3..3,p)</c>, we get the following plot:
+    </p>
+
+    <figure xml:id="adv-makie-poly01">
+      <caption>Screenshot of an Interactive Plot with a simple slider</caption>
+      <image source="plots/adv-makie/poly01.png" width="75%">
+        <shortdescription>Screenshot of an Interactive Plot with a simple slider.</shortdescription>
+      </image>
+    </figure>
+
+    <p>
+      In this section we will make a <term>type recipe</term> which is a way to plot a particular type (usually a
+      user-defined one) using an existing plotting function (line <c>lines</c>).
+      To determine which Makie function that we will use, the <c>Plottype</c> function is used.
+      For example:
     </p>
 
     <p>
       <cd>
-      <cline>struct Polynomial{T &lt;: Number}</cline>
-      <cline>  coeffs::Vector{T}</cline>
-      <cline>end</cline>
+        <cline>Makie.plottype(::Polynomial) = Makie.Lines</cline>
       </cd>
     </p>
 
     <p>
-      and we will use the following <c>Base.show</c> to improve the appearance:
+      where the only argument of <c>plottype</c> is the type.
+      Note that since the argument is not explicitly used, we only give the type with <c>::</c> followed by the type.
+      The plottype is then set to an existing Makie type (note that capitalization).
+    </p>
+
+    <p>
+      The conversion of the user-defined type to a type of (in this case) lines is also needed.
+      For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <m>x</m>- and
+      <m>y</m>-points on the curve.
+      The following is a simple way to do this
     </p>
 
     <p>
       <cd>
-      <cline>Base.show(io::IO, p::Polynomial) = print(io, mapreduce(n -&gt; "$(p.coeffs[n]) x^$(n-1)", (str, term) -&gt; "$str $term", 1:length(p.coeffs)))</cline>
-      </cd>
-    </p>
-
-    <p>
-      And lastly, we'll make a simple polynomial <c>p = Polynomial([1,2,3])</c>.
-    </p>
-
-    <p>
-      We will also benefit from the <c>eval</c> method that evaluations the polynomial.  This one uses Horner's method
-    </p>
-
-    <p>
-      <cd>
-      <cline>eval(poly::Polynomial, x::Number) = reduce((val,c) -&gt; x*val+c, reverse(poly.coeffs))</cline>
-      </cd>
-    </p>
-
-    <p>
-      In this section we will make a <term>type recipe</term> which is a way to plot a particular type (usually a user-defined one) using an existing plotting function (line <c>lines</c>).  To determine which Makie function that we will use, the <c>Plottype</c> function is used.  For example:
-    </p>
-
-    <p>
-      <cd>
-      <cline>Makie.plottype(::Polynomial) = Makie.Lines</cline>
-      </cd>
-    </p>
-
-    <p>
-      where the only argument of <c>plottype</c> is the type.  Note that since the argument is not explicitly used, we only give the type with <c>::</c> followed by the type.  The plottype is then set to an existing Makie type (note that capitalization).
-    </p>
-
-    <p>
-      The conversion of the user-defined type to a type of (in this case) lines is also needed.  For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <m>x</m>- and <m>y</m>-points on the curve.  The following is a simple way to do this
-    </p>
-
-    <p>
-      <cd>
-      <cline>Makie.convert_arguments(S::Type{&lt;:Lines}, p::Polynomial, domain = -5..5) = Makie.convert_arguments(S, domain, x-&gt;eval(p,x))</cline>
+        <cline>Makie.convert_arguments(S::Type{&lt;:Lines}, p::Polynomial, domain = -5..5) = Makie.convert_arguments(S, domain, x-&gt;eval(p,x))</cline>
       </cd>
     </p>
 
@@ -80,24 +119,34 @@
       <ul>
         <li>
           <p>
-            The first argument is the type of the conversion.  The argument <c>S</c> is a <c>Type</c>, we haven't seen this before and the type must be of type <c>Lines</c>.  This is how Makie know when the <c>lines</c> method is called to use this function.
+            The first argument is the type of the conversion.
+            The argument <c>S</c> is a <c>Type</c>, we haven't seen this before and the type must be of type
+            <c>Lines</c>.
+            This is how Makie know when the <c>lines</c> method is called to use this function.
           </p>
         </li>
 
         <li>
           <p>
-            The second argument is the user-defined type, in this case <c>Polynomial</c>. Unlike above, the argument needs a name.
+            The second argument is the user-defined type, in this case <c>Polynomial</c>.
+            Unlike above, the argument needs a name.
           </p>
         </li>
 
         <li>
           <p>
-            The third argument is called <c>domain</c> and we give it a default value of the <c>ClosedInterval</c> type of <c>-5..5</c>.
+            The third argument is called <c>domain</c> and we give it a default value of the <c>ClosedInterval</c> type
+            of <c>-5..5</c>.
           </p>
         </li>
 
         <li>
-          The right hand side is the conversion process.  The first argument of this is the type, <c>S</c> and then the other two arguments are what is passed to the <c>lines</c> method.  Although there are a number of ways to do this for <c>lines</c>, since a polynomial is a mathematical function, the easiest way to accomplish this is the plotting domain and a function.  The domain is the argument passed in and the function is the <c>eval</c>.
+          The right hand side is the conversion process.
+          The first argument of this is the type, <c>S</c> and then the other two arguments are what is passed to the
+          <c>lines</c> method.
+          Although there are a number of ways to do this for <c>lines</c>, since a polynomial is a mathematical
+          function, the easiest way to accomplish this is the plotting domain and a function.
+          The domain is the argument passed in and the function is the <c>eval</c>.
         </li>
       </ul>
     </p>
@@ -108,7 +157,7 @@
 
     <p>
       <cd>
-      <cline>lines(poly1, -3..3)</cline>
+        <cline>lines(poly1, -3..3)</cline>
       </cd>
     </p>
 
@@ -117,21 +166,20 @@
     </p>
 
     <figure xml:id="fig-poly-recipe1">
-      <caption></caption>
+      <caption/>
       <image source="plots/makie/plot-recipe1.png" width="90%">
-        <shortdescription>
-          (for accessibility)
-        </shortdescription>
+        <shortdescription>(for accessibility)</shortdescription>
       </image>
     </figure>
 
     <p>
-      This gives the expected plot of the polynomial on the domain <m>[-3,3]</m>. Since we added a default plotting domain, if we also can plot with
+      This gives the expected plot of the polynomial on the domain <m>[-3,3]</m>.
+      Since we added a default plotting domain, if we also can plot with
     </p>
 
     <p>
       <cd>
-      <cline>lines(poly1)</cline>
+        <cline>lines(poly1)</cline>
       </cd>
     </p>
 
@@ -140,11 +188,9 @@
     </p>
 
     <figure xml:id="fig-poly-recipe2">
-      <caption></caption>
+      <caption/>
       <image source="plots/makie/plot-recipe2.png" width="90%">
-        <shortdescription>
-          (for accessibility)
-        </shortdescription>
+        <shortdescription>(for accessibility)</shortdescription>
       </image>
     </figure>
 
@@ -162,16 +208,18 @@
 
     <p>
       <cd>
-      <cline>struct Triangle{T &lt;: Real}</cline>
-      <cline>  pt1::Tuple{T,T}</cline>
-      <cline>  pt2::Tuple{T,T}</cline>
-      <cline>  pt3::Tuple{T,T}</cline>
-      <cline>end</cline>
+        <cline>struct Triangle{T &lt;: Real}</cline>
+        <cline>  pt1::Tuple{T,T}</cline>
+        <cline>  pt2::Tuple{T,T}</cline>
+        <cline>  pt3::Tuple{T,T}</cline>
+        <cline>end</cline>
       </cd>
     </p>
 
     <p>
-      This will create a triangle using 3 tuples (of size 2).  There are better ways to do this in general, but this will illustrate another way to build a type recipe.   The main problem is that when creating the Triangle, all numbers within the tuples have to be the same type and
+      This will create a triangle using 3 tuples (of size 2).
+      There are better ways to do this in general, but this will illustrate another way to build a type recipe.
+      The main problem is that when creating the Triangle, all numbers within the tuples have to be the same type and
     </p>
 
     <p>
@@ -180,80 +228,353 @@
 
     <p>
       <cd>
-      <cline>Base.show(io::IO, tri::Triangle) = print(io, "Δ[$(tri.pt1), $(tri.pt2), $(tri.pt3)]")</cline>
+        <cline>Base.show(io::IO, tri::Triangle) = print(io, "Δ[$(tri.pt1), $(tri.pt2), $(tri.pt3)]")</cline>
       </cd>
     </p>
 
     <p>
-      And now we can make a Triangle with <c>tri = Triangle((0,0),(0,3),(4,0))</c> as an example.  The result is
+      And now we can make a Triangle with <c>tri = Triangle((0,0),(0,3),(4,0))</c> as an example.
+      The result is
     </p>
 
     <p>
       <cd>
-      <cline>Δ[(0, 0), (0,3), (4, 0)]</cline>
+        <cline>Δ[(0, 0), (0,3), (4, 0)]</cline>
       </cd>
     </p>
 
     <p>
-      In this section we wish to show how to create a type recipe for a Triangle.  First, we need to define the <c>plottype</c> which will allow Makie to use one it's existing plotting routines to plot a <c>Triangle</c>.  Since we just want a `Line` plot, the following will do this:
+      In this section we wish to show how to create a type recipe for a Triangle.
+      First, we need to define the <c>plottype</c> which will allow Makie to use one it's existing plotting routines to
+      plot a <c>Triangle</c>.
+      Since we just want a `Line` plot, the following will do this:
     </p>
 
     <p>
       <cd>
-      <cline>Makie.plottype(::Triangle) = Makie.Lines</cline>
+        <cline>Makie.plottype(::Triangle) = Makie.Lines</cline>
       </cd>
     </p>
 
     <p>
-      And like above, we don't need to give the argument a name (because we never use the name in the function), only the type.
+      And like above, we don't need to give the argument a name (because we never use the name in the function), only
+      the type.
     </p>
 
     <p>
-      And the other step is to use the <c>convert_arguments</c> method to take an object of type <c>Triangle</c> and convert them to something that <c>lines</c> understands. Here's a function that will do this:
+      And the other step is to use the <c>convert_arguments</c> method to take an object of type <c>Triangle</c> and
+      convert them to something that <c>lines</c> understands.
+      Here's a function that will do this:
     </p>
 
     <p>
       <cd>
-      <cline>function Makie.convert_arguments(S::Type{&lt;:Lines}, tri::Triangle)</cline>
-      <cline>  xpts = [tri.pt1[1], tri.pt2[1], tri.pt3[1], tri.pt1[1]]</cline>
-      <cline>  ypts = [tri.pt1[2], tri.pt2[2], tri.pt3[2], tri.pt1[2]]</cline>
-      <cline>  Makie.convert_arguments(S, xpts, ypts)</cline>
-      <cline>end</cline>
+        <cline>function Makie.convert_arguments(S::Type{&lt;:Lines}, tri::Triangle)</cline>
+        <cline>  xpts = [tri.pt1[1], tri.pt2[1], tri.pt3[1], tri.pt1[1]]</cline>
+        <cline>  ypts = [tri.pt1[2], tri.pt2[2], tri.pt3[2], tri.pt1[2]]</cline>
+        <cline>  Makie.convert_arguments(S, xpts, ypts)</cline>
+        <cline>end</cline>
       </cd>
     </p>
 
     <p>
-      What this function basically does is create the <c>x</c> and <c>y</c> points of the triangle and stores them in a Vector.  Then the last line passes this to a <c>Lines</c> plot with the two vectors <c>xpts</c> and <c>ypts</c>.
+      What this function basically does is create the <c>x</c> and <c>y</c> points of the triangle and stores them in a
+      Vector.
+      Then the last line passes this to a <c>Lines</c> plot with the two vectors <c>xpts</c> and <c>ypts</c>.
     </p>
 
-    <p>Lastly, let plot the triangle.  Since we are using the <c>lines</c> command for this, we can just do:</p>
+    <p>
+      Lastly, let plot the triangle.
+      Since we are using the <c>lines</c> command for this, we can just do:
+    </p>
 
     <p>
       <cd>
         <cline>lines(tri)</cline>
       </cd>
     </p>
-    <p>and the result will be the plot</p>
+
+    <p>
+      and the result will be the plot
+    </p>
 
     <figure xml:id="fig-poly-triangle">
-      <caption></caption>
+      <caption/>
       <image source="plots/makie/triangle.png" width="90%">
-        <shortdescription>
-          (for accessibility)
-        </shortdescription>
+        <shortdescription>(for accessibility)</shortdescription>
       </image>
     </figure>
-
-
-
   </section>
 
   <section>
-    <title>Plot Recipes</title>
+    <title>Producing a Riemann Sum Plotting function</title>
 
-    <p>
-      To be finished: explain and show examples of Plot recipes and how they differ from type recipes.
-    </p>
+    <introduction>
+      <p>
+        The next example will show how to produce a full recipe.
+        A common plot in calculus is that of a Riemann sum.
+        Recall that for a given function on the interval <m>[a,b]</m>, the Riemann sum approximates the integral by
+        finding the sum of <m>n</m> rectangles.
+        The height of each rectangle is the function value at the left, mid or right endpoint of each subinterval.
+        We will build up such a plot in a nice way.
+      </p>
+    </introduction>
 
+    <subsection xml:id="subsec-riemann-plot">
+      <title>Defining a RiemannSum type</title>
+
+      <p>
+        We first define a new <c>struct</c> to store the Riemann sum as follows:
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          struct RiemannSum{F,T &lt; :Real}
+            f::F
+            a::T
+            b::T
+            n::Int
+            rule::Symbol
+
+            function RiemannSum(f::F, a::T, b::T, n::Int, rule::Symbol) where {F,T&lt;:Real}
+                rule in (:left, :right, :midpoint) ||
+                    throw(ArgumentError("Invalid rule :$rule. Must be :left, :right, or :midpoint."))
+                n &gt; 0 || throw(ArgumentError("Number of subintervals n must be positive, got $n."))
+                return new{F,T}(f, a, b, n, rule)
+            end
+          end
+
+          # Outer convenience constructor (handles mixed numeric types like Int and Float64)
+          RiemannSum(f, a::Real, b::Real, n::Integer; rule::Symbol = :left) =
+              RiemannSum(f, promote(a, b)..., Int(n), rule)
+        </code>
+      </program>
+
+      <p>
+        An example of this would be <c>rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</c> which would handle
+        the function <m>f(x)=x^2</m> on the interval <m>[0,2.5]</m> with <c>n=5</c> midpoint rectangles.
+      </p>
+
+      <p>
+        Maybe make an exercise to evaluate the sum.
+      </p>
+    </subsection>
+
+    <subsection xml:id="subsec-">
+      <title>Defining a Plot Recipe</title>
+
+      <p>
+        We now wish to plot the Riemann sum which is the function plot on the given interval as well as the rectangles.
+        Since this includes both bars and a function plot, we will use a full plot recipe instead of what we did above
+        for the Polynomial.
+        For example, we will define the needed recipes so we can type <c>plot(rs)</c> and get the desired plot.
+      </p>
+
+      <p>
+        There are two steps to creating such a recipe.
+        First, we will make a <c>RiemannPlot</c> which has some default attributes and then secondly, define the plot as
+        the function plot as well as the rectangles.
+      </p>
+
+      <p>
+        The following code does all of this together:
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          @recipe(RiemannPlot, rsum) do scene
+              Attributes(
+                  rect_color = (:royalblue, 0.35),
+                  rect_strokecolor = :royalblue,
+                  rect_strokewidth = 1.5,
+                  show_curve = true,
+                  curve_color = :black,
+                  curve_linewidth = 2.5,
+                  show_points = true,
+                  point_color = :crimson,
+                  point_markersize = 8
+              )
+          end
+
+          function Makie.plot!(plot::RiemannPlot)
+              # 1. Compute subinterval rectangles and sample points reactively
+              rects_and_pts = @lift begin
+                  rs = $(plot.rsum)
+                  xs = range(rs.a, rs.b, length = rs.n + 1)
+                  dx = step(xs)
+
+                  rects = Vector{Rect2f}(undef, rs.n)
+                  pts = Vector{Point2f}(undef, rs.n)
+
+                  for i in 1:rs.n
+                      xval = rs.rule == :left ? xs[i] :
+                        rs.rule == :right ? xs[i+1] : 0.5*(xs[i]+xs[i+1])
+                      h = rs.f(xval)
+                      # Handle negative function values cleanly (Rect2f needs positive height)
+                      y_bottom = min(0.0, h)
+                      rects[i] = Rect2f(xs[i], y_bottom, dx, abs(h))
+                      pts[i] = Point2f(xval, h)
+                  end
+                  (rects, pts)
+              end
+
+              rects = @lift($(rects_and_pts)[1])
+              sample_pts = @lift($(rects_and_pts)[2])
+
+              # 2. Child plot 1: Shaded Riemann rectangles
+              poly!(
+                  plot,
+                  rects,
+                  color = plot.rect_color,
+                  strokecolor = plot.rect_strokecolor,
+                  strokewidth = plot.rect_strokewidth
+              )
+
+              # 3. Child plot 2: Underlying function curve
+              curve_pts = @lift begin
+                  rs = $(plot.rsum)
+                  xs = range(rs.a, rs.b, length = 300)
+                  Point2f.(xs, rs.f.(xs))
+              end
+
+              lines!(
+                  plot,
+                  curve_pts,
+                  color = plot.curve_color,
+                  linewidth = plot.curve_linewidth,
+                  visible = plot.show_curve
+              )
+
+              # 4. Child plot 3: Evaluation sample dots on the curve
+              scatter!(
+                  plot,
+                  sample_pts,
+                  color = plot.point_color,
+                  markersize = plot.point_markersize,
+                  visible = plot.show_points
+              )
+
+              return plot
+          end
+
+        </code>
+      </program>
+
+      <paragraphs>
+        <title>Defining the Plot and default Attributes</title>
+
+        <p>
+          First, lines 1-13 define the plot.
+          The <c>@recipe</c> macro creates two new plotting functions <c>riemannplot</c> and <c>riemannplot!</c>.
+        </p>
+
+        <p>
+          There are a number of attributes that are set for the plot on lines 3-11.
+          They should be relatively straightforward and if you create your own recipe, you should have clear names for
+          these.
+        </p>
+
+        <p>
+          How the plot is defined and is drawn is in the <c>Makie.plot!</c> function.
+          Because there are three parts to the plot (function, rectangles and points), these all need to be plotted.
+          The code on lines 15-74 is broken down into different parts and described next.
+        </p>
+
+        <p>
+          The rectangles and points are defined on lines 17-35.
+          Note that there is the <c>@lift</c> macro.
+          This will be discussed later.
+          The variable <c>xs</c> are the <m>x</m>-points for each of the rectangles, and the <c>rects</c> and <c>pts</c>
+          are empty Vectors for the rectangles and points.
+          The for loop on lines 25-33 create the rectangles and points, noting that the points depend on if there are
+          left, right or midpoints for the Riemann sums.
+          The result from this block are the rects and pts as a tuple that are pulled out below.
+        </p>
+
+        <p>
+          Lines 37 and 38 seem a bit redundant, but pull out each of these inside a <c>@lift</c> macros.
+          This is down mainly for efficiency.
+          The two could be defined separate from each other.
+        </p>
+
+        <p>
+          Lines 41-47 plot and shade the rectangles.
+          This is just one command and uses the <c>plot!</c> command which plots the primitive <c>Rect2f</c>, which is
+          part of <c>GeometryBasics</c> package.
+        </p>
+
+        <p>
+          Lines 50-51 defines the points for the curve.
+          By default it uses 300 points and makes the primitive <c>Point2f</c> of a number of points.
+        </p>
+
+        <p>
+          Lines 65-71 plots the points with the <c>lines!</c> command and uses the attributes defined above.
+        </p>
+
+        <p>
+          And finally lines 65-71 plots the <c>sample_pts</c> using the <c>scatter!</c> function as well as the defined
+          attributes.
+        </p>
+      </paragraphs>
+
+      <paragraphs>
+        <title>The <c>@lift</c> macro in the recipe</title>
+
+        <p>
+          Above, it was noted that the <c>@lift</c> macro was used.
+          This is to ensure that the riemannplot can be used in interactive plots or in animations.
+          We will see such an example below in this section.
+        </p>
+
+        <p>
+          Within the <c>Makie.plot!(plot::RiemannPlot)</c> function defined has 4 variables that are defined with
+          <c>@lift</c>.
+          These are <c>rects_and_pts</c>, <c>rects</c>, <c>sample_pts</c> and <c>curve_pts</c>.
+          What this means is that if anything changes in the RiemannSum object, that the plot will be regenerated.
+        </p>
+      </paragraphs>
+
+      <paragraphs>
+        <title>Using the riemannplot function</title>
+
+        <p>
+          Now that this is defined, we can use the plot recipe to plot Riemann sums.
+          As above, if we define <c>rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</c>, then if we enter
+          <c>riemannplot(rs)</c> results in
+        </p>
+
+        <figure xml:id="adv-makie-riemann-plot01">
+          <caption>Riemann Sum plot with default attributes</caption>
+          <image source="plots/adv-makie/riemann-plot01.png" width="75%">
+            <shortdescription>Riemann Sum plot with default attributes.</shortdescription>
+          </image>
+        </figure>
+
+        <p>
+          For another example, let's define a different function with left endpoints and change some of the plotting
+          characteristics.
+          If we let
+        </p>
+
+        <program>
+          <code>
+            rs2 = RiemannSum(x-&gt;sin(x),0,pi,6, rule = :left)
+            riemannplot(rs2, rect_color = :lightgreen, point_color = :magenta)
+          </code>
+        </program>
+
+        <p>
+          then we get the following plot:
+        </p>
+
+        <figure xml:id="adv-makie-riemann-plot02">
+          <caption>Riemann Sum plot with default attributes</caption>
+          <image source="plots/adv-makie/riemann-plot02.png" width="75%">
+            <shortdescription>Riemann Sum plot with default attributes.</shortdescription>
+          </image>
+        </figure>
+      </paragraphs>
+    </subsection>
   </section>
 </chapter>

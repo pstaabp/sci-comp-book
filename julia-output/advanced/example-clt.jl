@@ -23,9 +23,11 @@ end
 
 function main()
     parsed_args = parse_commandline()
-    println("Parsed args:")
-    for (arg,val) in parsed_args
-        println("  $arg  =>  $val")
+    if parsed_args["verbose"]
+        println("Parsed args:")
+        for (arg, val) in parsed_args
+            println("  $arg  =>  $val")
+        end
     end
 end
 

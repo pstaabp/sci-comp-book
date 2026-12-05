@@ -3,7 +3,8 @@
 
   <introduction>
     <p>
-      This chapter shows you how to use Makie to produce animations and interactive elements in which changes are made to inputs and slides and the results show a plot or other computations.
+      This chapter shows you how to use Makie to produce animations and interactive elements in which changes are made
+      to input elements like text boxes and sliders and the results show a plot or other computations.
     </p>
   </introduction>
 
@@ -20,7 +21,6 @@
       The initial plot can be made with
     </p>
 
-
     <program language="julia">
       <code>
         g(x) = abs(x) &gt; 1 ? 0 : 1-abs(x)
@@ -33,18 +33,17 @@
     </p>
 
     <figure xml:id="fig-triangle">
-      <caption></caption>
+      <caption/>
       <image source="plots/animations/triangle.png" width="80%">
-        <shortdescription>
-        </shortdescription>
+        <shortdescription/>
       </image>
     </figure>
 
     <p>
-      To make this a function of <c>t</c>, it is a simple linear shift that can be found by replacing <c>x</c> with <c>x-t</c>.
+      To make this a function of <c>t</c>, it is a simple linear shift that can be found by replacing <c>x</c> with
+      <c>x-t</c>.
       For example, a plot of shifting the triangle left 2 units can be found with
     </p>
-
 
     <program language="julia">
       <code>
@@ -57,18 +56,15 @@
     </p>
 
     <figure xml:id="fig-triangle2">
-      <caption></caption>
+      <caption/>
       <image source="plots/animations/triangle2.png" width="80%">
-        <shortdescription>
-        </shortdescription>
+        <shortdescription/>
       </image>
     </figure>
 
     <p>
       The following code:
     </p>
-
-
 
     <listing xml:id="lst-animated-plot">
       <title>Animated Plot code</title>
@@ -95,12 +91,12 @@
     <p>
       creates the the video stored in <em>triangle.mp4</em> and is shown below.
     </p>
-    
+
     <figure xml:id="video-animation-example">
       <caption>A movie of the function <m>g(x-t)</m> showing the function shifting right.</caption>
-      <video source="plots/animations/triangle.mp4" />
+      <video source="plots/animations/triangle.mp4"/>
     </figure>
-    
+
     <p>
       If you are simply changing the function then line 3 using the function <c>g</c> as well as the shift.
       Note that the parameter is the variable <c>$time</c> and must be preceded with a dollar sign.
@@ -109,11 +105,15 @@
     </p>
 
     <p>
-      Note that lines 5-9 are the plotting routines and other that the <c>@lift</c> macro (again discussed below) are the standard way to create a Figure, Axis and plot.
+      Note that lines 5-9 are the plotting routines and other that the <c>@lift</c> macro (again discussed below) are
+      the standard way to create a Figure, Axis and plot.
+      When making an animation, it generally good practice to specify the plotting limits so the plot looks consistent
+      across frames.
     </p>
 
     <p>
-      Line 10 produces a vector of values from 0 to 5 and then lines 11-13 creates the animation and saves it as a movie.
+      Line 10 produces a vector of values from 0 to 5 and then lines 11-13 creates the animation and saves it as a
+      movie.
     </p>
 
     <p>
@@ -126,14 +126,15 @@
 
     <introduction>
       <p>
-        To make animations or interactive applications in julia, then it is important understand Observables, which are container objects that have values that can be updated and then plots or other interactives can react to the changes.
+        To make animations or interactive applications in julia, then it is important understand Observables, which are
+        container objects that have values that can be updated and then plots or other interactives can react to the
+        changes.
       </p>
 
       <p>
         Before getting into complex interactives, let's do a simple example.
         Define
       </p>
-
 
       <program language="julia">
         <code>
@@ -144,18 +145,18 @@
       <p>
         and the result is
         <cd>
-        <cline>x = Observable(0)</cline>
+          <cline>x = Observable(0)</cline>
         </cd>
       </p>
 
       <p>
-        And if <c>typeof(x)</c> is run the result is <c>Observable{Int64}</c>, indicating that this is a parametric type (that is an Observable that can take <c>Int64</c> values).
+        And if <c>typeof(x)</c> is run the result is <c>Observable{Int64}</c>, indicating that this is a parametric type
+        (that is an Observable that can take <c>Int64</c> values).
       </p>
 
       <p>
         To change the value of <c>x</c>, we use index notation (like a vector) with an empty index as in
       </p>
-
 
       <program language="julia">
         <code>
@@ -166,7 +167,8 @@
       <note>
         <p>
           If you use Observable, it is very important that you update values with the <c>x[]</c> syntax.
-          If instead, you enter <c>x = 5</c>, then the variable <c>x</c> is replaced with a <c>Int64</c>  and not an observable.
+          If instead, you enter <c>x = 5</c>, then the variable <c>x</c> is replaced with a <c>Int64</c> and not an
+          observable.
         </p>
       </note>
 
@@ -176,7 +178,6 @@
       </p>
     </introduction>
 
-
     <subsection xml:id="subsect-changing-observables">
       <title>Observing Changing Observables</title>
 
@@ -184,7 +185,6 @@
         The power of Observables is to react to a changing value.
         In this section, we see a simple way to do this with the function <c>on</c>.
       </p>
-
 
       <program language="julia">
         <code>
@@ -196,11 +196,11 @@
 
       <p>
         If you evaluate the code above, you will see <c>ObserverFunction defined at...
-        </c> Again, not very interesting.
+        </c> Again, not very
+        interesting.
         However, any time that the variable <c>x</c> is updated, a line will be printed out.
         Running
       </p>
-
 
       <program language="julia">
         <code>
@@ -211,14 +211,13 @@
       <p>
         This will result in the output:
         <cd>
-        <cline>New value of x is 4</cline>
+          <cline>New value of x is 4</cline>
         </cd>
       </p>
 
       <p>
         And if this is updated many times like in the following for loop:
       </p>
-
 
       <program language="julia">
         <code>
@@ -231,11 +230,11 @@
       <p>
         And the result of this is:
         <cd>
-        <cline>New value of x is 1</cline>
-        <cline>New value of x is 2</cline>
-        <cline>New value of x is 3</cline>
-        <cline>New value of x is 4</cline>
-        <cline>New value of x is 5</cline>
+          <cline>New value of x is 1</cline>
+          <cline>New value of x is 2</cline>
+          <cline>New value of x is 3</cline>
+          <cline>New value of x is 4</cline>
+          <cline>New value of x is 5</cline>
         </cd>
       </p>
 
@@ -243,10 +242,10 @@
         <p>
           Careful using the <c>on</c> function with Observables.
           If it is run more than once, then the code will be run each time.
-          In a code block or script that is only run once, this is fine, but often in a julia notebook, a cell might be run multiple times.
+          In a code block or script that is only run once, this is fine, but often in a julia notebook, a cell might be
+          run multiple times.
         </p>
       </warning>
-
 
       <paragraphs>
         <title>Multiple Triggers</title>
@@ -255,7 +254,6 @@
           An Observable can have multiple triggers.
           If we add
         </p>
-
 
         <program language="julia">
           <code>
@@ -268,44 +266,44 @@
         <p>
           And then the observable is updated with <c>x[] = 10</c>, then both of the triggers are fired and the result is
           <cd>
-          <cline>New value of x is 10</cline>
-          <cline>Another trigger.  x: 10</cline>
+            <cline>New value of x is 10</cline>
+            <cline>Another trigger.  x: 10</cline>
           </cd>
         </p>
 
         <p>
-          If you have assigned a trigger with the <c>on</c> function to a variable, like above, we can remove that trigger with the <c>off</c> function.
+          If you have assigned a trigger with the <c>on</c> function to a variable, like above, we can remove that
+          trigger with the <c>off</c> function.
           For example,
         </p>
 
-
         <program language="julia">
           <code>
-            off(trigger)
+            off(trigger2)
           </code>
         </program>
 
         <p>
           If then we update the value of <c>x</c>, say we <c>x[] = 6</c>, then we get the output
           <cd>
-          <cline>New value of x is 6</cline>
+            <cline>New value of x is 6</cline>
           </cd>
         </p>
 
         <p>
-          The second trigger is not fired.
+          The second trigger is not fired, since we applied <c>off</c> to it.
         </p>
       </paragraphs>
     </subsection>
-
 
     <subsection xml:id="subsec-values-of-observables">
       <title>Finding Values of Observables</title>
 
       <p>
-        If we want to use the value of an observable, if we try to do it with <c>2*x</c> as an example, then we get the following:
+        If we want to use the value of an observable, if we try to do it with <c>2*x</c> as an example, then we get the
+        following:
         <cd>
-        <cline>MethodError: no method matching *(::Int64, ::Observable{Int64})</cline>
+          <cline>MethodError: no method matching *(::Int64, ::Observable{Int64})</cline>
         </cd>
         basically indicating that we can't do standard operations with Observables.
         There are two ways to do this.
@@ -313,12 +311,13 @@
       </p>
 
       <p>
-        Alternatively the <c>to_value</c> function will look up the value of the Observable or if the argument is just a number or string, return that string.
+        Alternatively the <c>to_value</c> function will look up the value of the Observable or if the argument is just a
+        number or string, return that string.
         For example, <c>to_value(x)</c> returns <c>5</c> and <c>to_value("hello")</c> returns <c>"hello"</c>.
-        This implies that <c>value_of</c> can be used if you don't know if a variable is a standard one or an Observable.
+        This implies that <c>value_of</c> can be used if you don't know if a variable is a standard one or an
+        Observable.
       </p>
     </subsection>
-
 
     <subsection xml:id="subsect-chaining-observables">
       <title>Chaining Observables</title>
@@ -329,7 +328,6 @@
         For example,
       </p>
 
-
       <program language="julia">
         <code>
           y = lift(x - &gt; x^2, x)
@@ -338,12 +336,12 @@
 
       <p>
         Then the output is <c>Observable(36)</c>.
-        That is <c>y</c> is a variable that is an Observable and the second argument, <c>x</c> notes that this updates when <c>x</c> updates.
+        That is <c>y</c> is a variable that is an Observable and the second argument, <c>x</c> notes that this updates
+        when <c>x</c> updates.
         Therefore if we update <c>x</c> then <c>y</c> will be updated as well.
         Note that this is in lieu of using the <c>on</c> function above.
         Therefore,
       </p>
-
 
       <program language="julia">
         <code>
@@ -352,9 +350,9 @@
       </program>
 
       <p>
-        This will trigger the <c>on</c> function that we have to echo: <c>New value of x is 7</c>, but if we evaluate <c>y[]</c>, then the result is <c>Observable(49)</c>.
+        This will trigger the <c>on</c> function that we have to echo: <c>New value of x is 7</c>, but if we evaluate
+        <c>y[]</c>, then the result is <c>49</c> and it has been updated.
       </p>
-
 
       <paragraphs>
         <title>The <c>@lift</c> macro</title>
@@ -362,7 +360,6 @@
         <p>
           If we want a new observable that takes three other Observables and makes a function from them, say with
         </p>
-
 
         <program language="julia" line-numbers="yes">
           <code>
@@ -379,7 +376,6 @@
           To make the <c>lift</c> function a bit shorter, lines 4 and 5 can be replaced with
         </p>
 
-
         <program language="julia">
           <code>
             m = @lift(($a + $b + $c) / 3)
@@ -387,30 +383,51 @@
         </program>
 
         <p>
-          where each of the observable values are preceded with a <c>$</c>, which is common for variables inside of macros.
+          where each of the observable values are preceded with a <c>$</c>, which is common for variables inside of
+          macros.
+        </p>
+
+        <p>
+          Whether we used the <c>lift</c> function or <c>@lift</c> macros, recall that the new variable <c>m</c> updates
+          if any of the observables <c>a,b,c</c> are updated.
+          To see this if we change <c>b</c> with
+        </p>
+
+        <program language="julia">
+          <code>
+      b[] = 15
+          </code>
+        </program>
+
+        <p>
+          then see if <c>m</c> has updated with <c>m[]</c> returning <c>8.66666667</c> and noting that it was
+          <c>5.666667</c> before.
         </p>
       </paragraphs>
     </subsection>
-
 
     <subsection xml:id="subsect-revisit-animations">
       <title>Revisiting Animations</title>
 
       <p>
         Let's now revisit the plot animations from <xref ref="lst-animated-plot"/>.
-        Now that we know about Observables, note that line 2 makes the variable <c>time</c> an Observable and then line 3 makes <c>gfun</c> an Observable.
+        Now that we know about Observables, note that line 2 makes the variable <c>time</c> an Observable and then line
+        3 makes <c>gfun</c> an Observable.
         Note that the values inside is a Vector.
       </p>
 
       <p>
         The other important part of the code is lines 11-13.
-        This is similar to a for loop which steps through each of the values in <c>timestamps</c>, assigns the value to <c>t</c> and then the body of <c>record</c> is to update the observable <c>time</c>.
+        This is similar to a for loop which steps through each of the values in <c>timestamps</c>, assigns the value to
+        <c>t</c> and then the body of <c>record</c> is to update the observable <c>time</c>.
         Note that the syntax <c>time[] = t</c> is used to update the Observable.
       </p>
 
       <p>
         When <c>time[]</c> is updated, this triggers <c>gfun</c> to be updated (with <c>lift</c>).
-        The first argument of <c>record</c> is a <c>fig</c><fn>Note that since <c>record</c> is called as a do-block, then <c>fig</c> is actually the 2nd argument and the <c>do</c>-block.</fn> and the figure is automatically updated.
+        The first argument of <c>record</c> is a
+        <c>fig</c><fn>Note that since <c>record</c> is called as a do-block, then <c>fig</c> is actually the 2nd argument and the <c>do</c>-block.</fn>
+        and the figure is automatically updated.
       </p>
 
       <p>
@@ -421,7 +438,8 @@
       <example>
         <statement>
           <p>
-            Create an animation of the surface plot <m>z=sin(x^2+y^2-t)</m> for <m>-\pi \leq x,y \leq \pi</m> and <m>0\leq t \leq 10</m>.
+            Create an animation of the surface plot <m>z=sin(x^2+y^2-t)</m> for <m>-\pi \leq x,y \leq \pi</m> and
+            <m>0\leq t \leq 10</m>.
           </p>
         </statement>
 
@@ -429,7 +447,6 @@
           <p>
             The following code will produce this:
           </p>
-
 
           <program language="julia">
             <code>
@@ -456,12 +473,227 @@
             The result is the following video:
           </p>
 
-          <figure xml:base="fig-sine-animation">
+          <figure xml:id="fig-sine-animation">
             <caption>A movie of the function <m>g(x-t)</m> showing the function shifting right.</caption>
-            <video source="plots/animations/sine-wave.mp4" />
+            <video source="plots/animations/sine-wave.mp4"/>
           </figure>
         </solution>
       </example>
+    </subsection>
+
+    <subsection xml:id="subsec-interactive-graphs">
+      <title>Building Interactive Plots</title>
+
+      <p>
+        Makie has a wonderful suite of tools to build interactive graphs.
+        We will start with a simple parabola plot in which we can change a parameter on a slider and see the parabola
+        instantly change.
+      </p>
+
+      <p>
+        This uses Observables and then reacts to changes and updates a plot.
+      </p>
+
+      <paragraphs>
+        <title>Basic Interactive Plot</title>
+
+        <p>
+          We'll start with some simple code that has a Axis and a Slider.
+          We will also start with the <c>GLMakie</c> backend which will open a separate window with the plot.
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            using GLMakie
+            GLMakie.activate!()
+
+            fig = Figure(size = (700, 700))
+            ax = Axis(fig[1, 1], title = "Transformed Sine Function", 
+              limits = (-10,10,-10,10), xlabel = "x", ylabel = "y")
+
+
+            # Slider in the 2nd row
+            sl = Slider(fig[2, 1], range = -5:0.1:5, startvalue = 1.0)
+
+            # Define reactive data using @lift
+            xs = -10:0.05:10
+            ys = @lift($(sl.value) * sin.(xs))
+
+            # Plot the observable data
+            lines!(ax, xs, ys, linewidth = 3, color = :royalblue)
+
+            fig
+
+          </code>
+        </program>
+
+        <p>
+          Some comments about the code:
+          <ul>
+            <li>
+              <p>
+                Lines 1 and 2 are needed for interactivity.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Lines 4-6 create the figure and plotting axis.
+                Note that the <c>limits</c> is set for the <c>Axis</c>, so that it always has the same plotting window
+                as the parameter is changed.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 9 creates a Slider, which is an Observable.
+                It is also a widget that is on the 2nd row of the Figure.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Lines 12 and 13 define the data to be plotted.
+                Since the x values are fixed for this plot, using a Range is good for this.
+                The variable <c>ys</c> becomes an observable because of the <c>@lift</c> macro.
+                Anytime that the slider is updated, <c>ys</c> is updated.
+                The $ is needed to access the slider inside the macro.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 16 plots the data on the Axis.
+              </p>
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          The following is a static screenshot of the interactive plot:
+        </p>
+
+        <figure xml:id="animations-interactive01">
+          <caption>Screenshot of an Interactive Plot with a simple slider</caption>
+          <image source="plots/animations/interactive01.png" width="75%">
+            <shortdescription>Screenshot of an Interactive Plot with a simple slider.</shortdescription>
+          </image>
+        </figure>
+
+        <p>
+          If you run the code block above, adjust the slider and the plot will update.  This should show the amplitude changes to match the value of the slider.  
+
+        </p>
+        <p>
+          Let's look deeper at why this works.  The variable that stores the value of the Slider is an Observable and as you adjust the slider, the value updates.<fn>To explore deeper, you can add the slider using the <c>on</c> command and watch it update. </fn>  The next obvious thing that occurs is from the <c>@lift</c> macro in which <c>ys</c> updates as the value of the slider updates.  This is now an observable as well. 
+        </p>
+        <p>
+          The less obvious thing is how the plot updates.  The <em>magic</em> comes from the fact that you can pass Observables to any of the Makie plotting functions.  For example, the <c>lines!</c> function on line 17, the <c>ys</c> is a Observable with Vector inside.  Makie will update a plot when the observable changes and it does this automatically.  This is mainly why this and animations can be done with so little code.  
+        </p>
+      </paragraphs>
+
+      <paragraphs>
+        <title>Adding Values to the Slider</title>
+
+        <p>
+          As you can see, this is very bare bones, so we will add some helpful flourishes to it.
+          The next step will change the Slider to a SliderGrid, which includes the value of the Slider and a label for
+          the Slider.
+          The code is below:
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            using GLMakie
+            GLMakie.activate!()
+
+            fig = Figure(size = (700, 700))
+            ax = Axis(fig[1, 1], title = "Transformed Sine Function", 
+              limits = (-10,10,-10,10), xlabel = "x", ylabel = "y")
+
+
+            # SliderGrid
+            sg = SliderGrid(fig[2, 1], 
+              (label = "A", range = -5:0.1:5, format = "{:.2f}", startvalue = 1.0)
+            )
+
+            # Define reactive data using @lift
+            sl = sg.sliders[1]
+            xs = -10:0.05:10
+            ys = @lift($(sl.value) * sin.(xs))
+
+            # Plot the observable data
+            lines!(ax, xs, ys, linewidth = 3, color = :royalblue)
+
+            fig
+          </code>
+        </program>
+
+        <p>
+          The main difference with this code is that a SliderGrid is created instead.
+          This takes NamedTuples to define the sliders and we have added the label <q>A</q> and the value is shown to
+          two digits with the code <c>format = "{:.2f}"</c>.
+        </p>
+
+        <p>
+          The actual slider can be accessed with <c>sl = sg.sliders[1]</c> and then the rest of the code is the same.
+        </p>
+
+        <p>The following is a screenshot of the interactive plot with the SliderGrid.</p>
+
+         <figure xml:id="animations-interactive02">
+          <caption>Screenshot of an Interactive Plot with a SliderGrid</caption>
+          <image source="plots/animations/interactive02.png" width="75%">
+            <shortdescription>Screenshot of an Interactive Plot with a SliderGrid.</shortdescription>
+          </image>
+        </figure>
+      </paragraphs>
+
+      <paragraphs>
+        <title>Adding a Function Label</title>
+
+        <p>
+          The next step is to add a label on the plot that will show the function being plotted.
+          This is done with another <c>@lift</c> that will create a variable <c>function_string</c> that will then be
+          added to the plot.
+        </p>
+
+        <p>
+          Add the lines:
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+          function_string = @lift begin
+            val = $(sl.value)
+            L"y = %$val \;\sin x"
+          end
+
+          text!(ax, 5,9, text = function_string)
+          </code>
+        </program>
+
+        <p>
+          after line 16 in the previous code block.
+          The first four lines is another <c>@lift</c> that makes the variable <c>function_string</c> observable.
+          We need two steps to find the function string so it has a <c>begin/end</c> block with it.
+          The first line takes the slider and pulls the value of the slider.
+          Then it is written into the string.
+          Note: LaTeXStrings performs interpolation with a <c>%$</c>.
+        </p>
+
+        <p>
+          The following is a screenshot of the interactive plot.
+          You can see the function in the upper right corner.
+        </p>
+
+        <figure xml:id="animations-interactive03">
+          <caption>Screenshot of an Interactive Plot with the function string.</caption>
+          <image source="plots/animations/interactive03.png" width="75%">
+            <shortdescription>Screenshot of an Interactive Plot with the function string.</shortdescription>
+          </image>
+        </figure>
+      </paragraphs>
     </subsection>
   </section>
 </chapter>

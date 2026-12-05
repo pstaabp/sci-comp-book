@@ -11,6 +11,7 @@
   <xi:include href="data-analysis/ch-data-frames-meta.ptx" />
   <xi:include href="data-analysis/ch-split-apply-combine.ptx" />
   <xi:include href="data-analysis/ch-linear-regression.ptx" />
+  <xi:include href="data-analysis/ch-webscraping.ptx" />
   <xi:include href="data-analysis/ch-census.ptx" />
   <xi:include href="data-analysis/ch-olympics.ptx" />
 </part>

@@ -1,0 +1,516 @@
+<chapter xml:id="ch-scraping-the-web">
+  <title>Scraping Web pages for Data</title>
+
+  <introduction>
+    <p>
+      Everything we have seen in this part of the text has generally had the data sources in relatively good shape.
+      When you can find data in a nice format--either via an API or a csv or excel file, then the techniques in this
+      chapter aren't necessary, however, there is a lot of data on the internet in webpages <mdash/> often in tables.
+      In this chapter we will learn how to download webpages to a local drive and then parse the data.
+    </p>
+
+    <p>
+      However, to be a good internet citizen, we should generally not just download all pages at a site.
+      Many sites have some restrictions on how many consecutive requests you should do or the amount of time between
+      requests.
+      This helps in ensuring you aren't the one putting undue strain on a system.
+    </p>
+
+    <p>
+      As an example, we will look at the website <url href="https://simpsonswiki.com">https://simpsonswiki.com</url>
+      which has a lot of information about all of the Simpson's episodes.
+      The first step is to generally look at a <c>robots.txt</c> file at the top of the page, that is
+      <url href="https://simpsonswiki.com/robots.txt">https://simpsonswiki.com/robots.txt</url>.
+      However, there is none.
+      If one does exist, you might find a line like
+    </p>
+
+    <p>
+      <cd>
+        <cline>Crawl-delay: 1</cline>
+      </cd>
+    </p>
+
+    <p>
+      and this requests that only a page is requested at most every 1 sec.
+      We will use this information below.
+    </p>
+
+    <p>
+      Additionally, if there is a terms of service with a website, it's a good idea to look at that as well and
+      determine if scraping is allowed.
+      The bottom of the simpsonswiki page has the following rights:
+      <em>Content is available under Attribution-ShareAlike 3.0 Unsupported unless otherwise noted.</em> and this data
+      is fairly open, so we'll use this.
+    </p>
+
+    <note>
+      <p>
+        While searching for a good simpsons data trove, I found
+        <url href="https://simpsons.fandom.com">https://simpsons.fandom.com</url>, which does have a file at
+        <url href="https://simpsons.fandom.com/robots.txt"/> I won't go through everything, but the top requests that
+        all of the current AI bots are disallowed from using the site.I read through
+        <url href="https://www.fandom.com/terms-of-use"/> and found a line like:
+      </p>
+
+      <blockquote>
+        <p>
+          Use any robot, spider, site search and/or retrieval application, or other device to scrape, extract, retrieve
+          or index any portion of the content;
+        </p>
+      </blockquote>
+
+      <p>
+        So I decided against using this source.
+      </p>
+    </note>
+  </introduction>
+
+  <section xml:id="sec-downloading-webpages">
+    <title>Downloading Web Pages</title>
+
+    <p>
+      When browsing the web, in general you are contacting a web server to get a certain page <mdash/> there might be
+      parameters with that request <mdash/> however, you are basically fetching a page and saving it on your local
+      machine.
+    </p>
+
+    <p>
+      So we are explicitly going to do that.
+      The ability to make a request to download a file is in the <c>Downloads</c> package, which is built-in to Julia,
+      so you don't need to download and install it.
+      But you will do <c>using Downloads</c> at the top of your julia notebook.
+    </p>
+
+    <p>
+      Also, we will put all of the html files in a folder to keep our directory tidy.
+      We can make one in the Finder (MacOS) or File Explorer (Windows), but let's just use julia with
+    </p>
+
+    <program language="julia">
+      <code>
+          !isdir("simpsons-data") &amp;&amp; mkdir("simpsons-data")
+      </code>
+    </program>
+
+    <p>
+      and this first checks if the directory exists and if not, will make the directory.
+      See <xref ref="sect-directories"/> for more details on this.
+    </p>
+
+    <p>
+      Let's now download a webpage.
+      Let's start with the list of episodes which is
+      <url href="https://simpsonswiki.com/wiki/List_of_episodes">here</url> and using Julia we will do
+    </p>
+
+    <program language="julia">
+      <code>
+          !isfile("simpsons-data/episodes.html") &amp;&amp;
+            Downloads.download("https://simpsonswiki.com/wiki/List_of_episodes", "simpsons-data/episodes.html")
+      </code>
+    </program>
+
+    <p>
+      where again, we are checking if the file already exists <mdash/> there's no need to download it more than once.
+    </p>
+
+    <p>
+      You should see that there is a file called <c>episodes.html</c> in the directory called <c>simpsons-data</c>.
+      Check it out in vscode, Finder or File Explorer.
+    </p>
+
+    <p>
+      While we're downloading some files, let's find one that has a few subpages.
+      An example of this is the
+      <url href="https://simpsonswiki.com/wiki/Category:Airports"><q>airports</q> category</url>.Let's make a directory
+      <c>categories</c> and put this page in there.
+    </p>
+
+    <program language="julia">
+      <code>
+          !isdir("simpsons-data/categories") &amp;&amp; mkdir("simpsons-data/categories")
+          !isfile("simpsons-data/categories/airports.html") &amp;&amp;
+            Downloads.download("https://simpsonswiki.com/wiki/Category:Airports", "simpsons-data/categories/airports.html")
+      </code>
+    </program>
+
+    <p>
+      and again, it's a good idea to check if the directory was made and the file downloaded.
+    </p>
+  </section>
+
+  <section xml:id="sec-parsing-html">
+    <title>Parsing an HTML file</title>
+
+    <p>
+      Now that we have downloaded the HTML file, we want to extract the desired data and this means parsing the file.
+      In this section, it is helpful to have a basic understanding of a webpage and the HTML language.
+      If you need a refresher, <url href="https://www.w3schools.com/html/default.asp">https://www.w3schools.com</url> is
+      a decent site, although it is a big ad-laden.
+    </p>
+
+    <p>
+      Additionally, we will use <em>CSS selectors</em> to identify parts of the webpage.
+      Originally, CSS selectors were used to specify stylings to certain parts of the webpage, but w will use another
+      package to extract elements out of the page using these.
+      You can find information at <url href="https://www.w3schools.com/css/default.asp">w3schools.com</url> or at
+      <url href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors">Mozilla Developer Network</url>.
+      The basics will be explained below.
+    </p>
+
+    <p>
+      We will use the <c>Gumbo</c> package to parse the HTML file and later on we will need to use the <c>Cascadia</c>
+      package to help with finding the required data.
+      After downloading installing, don't forget to do (or add to the top of your Julia notebook)
+    </p>
+
+    <program language="julia">
+      <code>
+        using Gumbo, Cascadia
+      </code>
+    </program>
+
+    <p>
+      We then read the file in and parse it with:
+    </p>
+
+    <program language="julia">
+      <code>
+        html_file = parsehtml(read("simpsons-data/episodes.html", String))
+      </code>
+    </program>
+
+    <p>
+      You should see the top of the html content of the page if it succeeded.
+      This command has done more than just read the file.
+      An html file is basically a tree (in the mathematical sense) with nodes and children.
+      For example, there may be a number of paragraphs (with a <c>&lt;p&gt;</c> tag) in the <c>&lt;body&gt;</c> of a
+      page and inside the paragraph there may be hyperlinks with <c>&lt;a&gt;</c> tags.
+      The <c>parsehtml</c> function parses the file into a tree that can be navigated easier.
+    </p>
+
+    <p>
+      For the file we just loaded, we will extract all of the episodes in the tables.
+      There are a couple of ways to look at the structure.
+      First, you can examine the file itself by opening it in VScode.
+      This will be the way that <c>parsehtml</c> will best parse it.
+      Secondly, you can open a browser and then right-click on an element in the file (pick the 1989 season table) and
+      select <em>Inspect</em> or something similar depending on the browser.
+      A set of developer tools will open on the bottom of your browser and should jump to that element in the page.
+    </p>
+
+    <p>
+      Looking at the <c>&lt;table&gt;</c> element, it's often nice to find either an <c>id</c> or <c>class</c> attribute
+      that we can use to find the element easily.
+      However, this doesn't have either.
+      It's just a table, so we will search for all tables with the following:
+    </p>
+
+    <program language="julia">
+      <code>
+        tables = eachmatch(sel"table", html_file.root)
+      </code>
+    </program>
+
+    <p>
+      and this returns a vector of <c>HTMLNode</c> elements of length 79.
+      Scrolling through the results, it appears that most of them are the correct type of table.
+      You can look at the first one with <c>tables[1]</c>, but since we want the information in the rows, we can do:
+    </p>
+
+    <program language="julia">
+      <code>
+        eachmatch(sel"tr", tables[1])
+      </code>
+    </program>
+
+    <p>
+      which returns 4 rows.
+      That seems strange, but if you look in the web inspector inside a browser, you'll see that the table has some rows
+      in it and another table inside.
+      The command above, just extracts all of the rows in the first table.
+      We'll parse through the rows and check if there are 4 cells (&lt;td&gt; tags) and if so, we'll assume that is the
+      correct information.
+    </p>
+
+    <program language="julia">
+      <code>
+        for row in eachmatch(sel"tr", tables[1])
+          cells = eachmatch(sel"table td", row)
+          if length(cells) == 4
+            @show cells
+          end
+        end
+      </code>
+    </program>
+
+    <p>
+      and the output of this only the row with the episode name, date, etc.
+      on it.
+      The selector <c>sel"table td"</c> selects all <c>&lt;td&gt;</c> elements that are inside a <c>&lt;table&gt;</c>.
+      Let's save all of the data that we have in the table.
+      This is:
+    </p>
+
+    <p>
+      <dl width="wide">
+        <li>
+          <title>episode_name</title>
+
+          <p>
+            The name of the episode
+          </p>
+        </li>
+
+        <li>
+          <title>URL</title>
+
+          <p>
+            The URL link to the episode
+          </p>
+        </li>
+
+        <li>
+          <title>original_airdate</title>
+
+          <p>
+            The date when the episode was original aired.
+          </p>
+        </li>
+
+        <li>
+          <title>production_code</title>
+
+          <p>
+            Although this may not be needed, let's keep it.
+          </p>
+        </li>
+
+        <li>
+          <title>episode_number &amp; number_in_season</title>
+
+          <p>
+            The last column is overall episode number as well as number within the season.
+          </p>
+        </li>
+      </dl>
+    </p>
+
+    <p>
+      Some of this information is easily extracted.
+      The function <c>Gumbo.text</c> returns for a given node the text that is inside it.
+      So if we do:
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+      for row in eachmatch(sel"tr", tables[1])
+        cells = eachmatch(sel"table td", row)
+        if length(cells) == 4
+          episode_name = Gumbo.text(cells[1])
+          original_airdate = Gumbo.text(cells[2])
+          code = Gumbo.text(cells[3])
+          season_eps = Gumbo.text(cells[4])
+          @show (episode_name, original_airdate, code, season_eps)
+        end
+      end
+      </code>
+    </program>
+
+    <p>
+      then upon running it we get the information we want from the only episode in the 1989 season.
+      We need to do a little more work to split the season and episode from the last column and extract the url from the
+      first column.
+    </p>
+
+    <p>
+      To extract the url, we need to get the <c>href</c> attribute of the <c>&lt;a&gt;</c> tag.
+      This is done with the following:
+    </p>
+
+    <program language="julia">
+      <code>
+        url_tag = eachmatch(sel"a", cells[1])[1]
+        episode_url = url_tag.attributes["href"]
+      </code>
+    </program>
+
+    <p>
+      where we have done an <c>eachmatch</c> to select the <c>a</c> node.
+      Note that this node is inside the first cell, therefore <c>cells[1]</c> and then <c>eachmatch</c> returns an array
+      and we want the first match.
+      Then to get any attributes of the tag, the <c>attributes</c> field is a <c>Dict</c>.
+    </p>
+
+    <p>
+      The episode number and episode number in season can be extracted with the <c>split</c> command.
+      Note: we use a regular expression to split on <c>r"\s*-\s*"</c>, which include the dash and any white space around
+      it.
+      This is
+    </p>
+
+    <program language="julia">
+      <code>
+          episode_info = Gumbo.text(cells[4])
+            (episode_number, number_in_season) = split(episode_info, r"\s*-\s*")
+      </code>
+    </program>
+
+    <p>
+      We can now extract all of the data using:
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        for row in eachmatch(sel"tr", tables[1])
+          cells = eachmatch(sel"table td", row)
+          if length(cells) == 4
+            url_tag = eachmatch(sel"a", cells[1])[1]
+            episode_url = url_tag.attributes["href"]
+            episode_name = Gumbo.text(cells[1])
+            original_airdate = Gumbo.text(cells[2])
+            code = Gumbo.text(cells[3])
+            season_episode = Gumbo.text(cells[4])
+            (season, episode_number) = split(season_episode, r"\s*-\s*")
+            @show (episode_name, episode_url, original_airdate, code, season, episode_number)
+          end
+        end
+      </code>
+    </program>
+
+    <p>
+      So we seems to have the right information, we just need to extract the data.
+      Before going on, we need to think about where to put it all.
+      Since it is a rectangular chunk of data, let's just put it in a DataFrame.
+      We create a DataFrame with the appropriate columns first and then can <c>push!</c> each row onto the DataFrame.
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        simpsons_df = DataFrame(episode_name=String[], episode_url=String[],
+            original_airdate=String[], code=String[], episode_number=Int[], 
+            number_in_season=Int[])
+          
+        for row in eachmatch(sel"tr", tables[1])
+          cells = eachmatch(sel"table td", row)
+          if length(cells) == 4
+            url_tag = eachmatch(sel"a", cells[1])[1]
+            episode_url = url_tag.attributes["href"]
+            episode_name = Gumbo.text(cells[1])
+            original_airdate = Gumbo.text(cells[2])
+            code = Gumbo.text(cells[3])
+            episode_info = Gumbo.text(cells[4])
+            (episode_number, number_in_season) = split(episode_info, r"\s*-\s*")
+            push!(simpsons_df, (episode_name, episode_url, original_airdate, 
+              code, episode_number, number_in_season))
+          end
+        end
+      </code>
+    </program>
+
+    <p>
+      and unfortunately we get the following error:
+    </p>
+
+    <p>
+      <cd>
+        <cline>MethodError: Cannot `convert` an object of type SubString{String} to an object of type Int64</cline>
+        <cline>The function `convert` exists, but no method is defined for this combination of argument types.</cline>
+      </cd>
+    </p>
+
+    <p>
+      and this occurs on line 14 because the types of data that <c>episode_number</c> and <c>number_in_season</c> are
+      both strings and we said the columns in the DataFrame are to be type <c>Int</c>.
+      We just need to parse them before putting them into the DataFrame.
+      If we replace line 14 with:
+    </p>
+
+    <program language="julia">
+      <code>
+        push!(simpsons_df, (episode_name, episode_url, original_airdate, code, 
+          parse(Int, episode_number), parse(Int, number_in_season)))
+      </code>
+    </program>
+
+    <p>
+      and rerunning it should be successful.
+      Now, let's extend to all tables on the page with
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        simpsons_df = DataFrame(episode_name=String[], episode_url=String[],
+          original_airdate=String[], code=String[], episode_number=Int[], 
+          number_in_season=Int[])
+        for table in tables
+          for row in eachmatch(sel"tr", table)
+            cells = eachmatch(sel"table td", row)
+            if length(cells) == 4
+              url_tag = eachmatch(sel"a", cells[1])[1]
+              episode_url = url_tag.attributes["href"]
+              episode_name = Gumbo.text(cells[1])
+              original_airdate = Gumbo.text(cells[2])
+              code = Gumbo.text(cells[3])
+              episode_info = Gumbo.text(cells[4])
+              (episode_number, number_in_season) = split(episode_info, r"\s*-\s*")
+              isnothing(match(r"\d+", episode_number)) &amp;&amp; 
+                isnothing(match(r"\d+", number_in_season)) &amp;&amp; continue
+              push!(simpsons_df, (episode_name, episode_url, original_airdate, code,
+                  parse(Int, episode_number), parse(Int, number_in_season)))
+            end
+          end
+        end
+        simpsons_df
+      </code>
+    </program>
+
+    <p>
+      The results now have all of the data.
+      The top of the DataFrame is
+    </p>
+
+    <p>
+      <cd>
+        <cline>620×6 DataFrame        1595 rows omitted</cline>
+        <cline>Row   episode_name                          episode_url                              original_airdate      code     episode_number   number_in_season</cline>
+        <cline>      String                                String                                   String                String   Int64            Int64</cline>
+        <cline>1     "Simpsons Roasting on an Open Fire"   /wiki/Simpsons_Roasting_on_an_Open_Fire   December 17, 1989    7G08     1                1</cline>
+        <cline>2     "Simpsons Roasting on an Open Fire"   /wiki/Simpsons_Roasting_on_an_Open_Fire   December 17, 1989    7G08     1                1</cline>
+        <cline>3     "Bart the Genius"                     /wiki/Bart_the_Genius                     January 14, 1990     7G02     2                2</cline>
+        <cline>4     "Homer's Odyssey"                     /wiki/Homer%27s_Odyssey                   January 21, 1990     7G03     3                3</cline>
+        <cline>5     "There's No Disgrace Like Home"       /wiki/There%27s_No_Disgrace_Like_Home     January 28, 1990     7G04     4                4</cline>
+      </cd>
+    </p>
+
+    <p>
+      and you can clearly see that the first episode is repeated.
+      I think this is because the nested tables and how the extraction is made.
+      We could dive into it more, but replacing the last nice above with <c>unique!(simpsons_df)</c> returns the unique
+      rows, so drops one of them.
+    </p>
+
+    <p>
+      The last thing that we will do in this section is try update the code to include the season number.
+      Looking back at the webpage, the table has rows with the season and we could extract that.
+      However, notice that the <c>number_in_season</c> resets each new season.
+      Since we have the DataFrame, we can use <c>@transform</c> from <c>DataFramesMeta</c> do create a new column with
+      the season.
+    </p>
+
+    <program language="julia">
+      <code>
+        @transform!(simpsons_df, :season = 0)
+        season = 0
+        for row in eachrow(simpsons_df)
+          if row.number_in_season == 1
+            season += 1
+          end
+          row.season = season
+        end
+        simpsons_df
+      </code>
+    </program>
+  </section>
+</chapter>

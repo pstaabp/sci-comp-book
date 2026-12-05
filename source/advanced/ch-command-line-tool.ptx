@@ -282,20 +282,189 @@
   <section xml:id="sec-parse-nba-data">
     <title>Parsing NBA data</title>
 
-    <p>
-      As an example, we will create a command line tool that will download some HTML files related to NBA scores and
-      parse them.
-      We will build up the command line tool to do this and at the bottom of this chapter will be a link to the complete
-      tool.
-    </p>
+    <introduction>
+      <p>
+        As an example, we will create a command line tool that will download some HTML files related to NBA scores and
+        parse them.
+        We will build up the command line tool to do this and at the bottom of this chapter will be a link to the
+        complete tool.
+      </p>
 
-    <p>
-      As an example, consider
-      <url href="https://www.basketball-reference.com/leagues/NBA_2026_games-october.html">the Basketball-reference.com site for October 2025</url>.
-      There is a table below that lists all the games played in October 2025.
-      We will first start with downloading this data and then we will parse it and save it as a CSV file.
-      Note: in <xref ref="ch-sports-database"/> will will add the ability to read the data into a database and do some
-      analysis.
-    </p>
+      <p>
+        As an example, consider
+        <url href="https://www.basketball-reference.com/leagues/NBA_2026_games-october.html">the Basketball-reference.com site for October 2025</url>.
+        There is a table below that lists all the games played in October 2025.
+        We will first start with downloading this data and then we will parse it and save it as a CSV file.
+        Note: in <xref ref="ch-sports-database"/> will will add the ability to read the data into a database and do some
+        analysis.
+      </p>
+
+      <p>
+        This script will download data from the website linked above and store the results in a directory on your
+        computer.
+        Separately, it will parse the data and store the results in separate file.
+        We would like some options for downloading, parsing as well as the directory and filenames.
+        Here's a shell of this script:
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          using ArgParse
+
+          function parse_commandline()
+            s = ArgParseSettings()
+            @add_arg_table s begin
+              "--verbose", "-v"
+                help = "show additional information"
+                action = :store_true
+              "--download-games", "-d"
+                help = "download games from basketball-reference.com"
+                action = :store_true
+              "--parse-games", "-p"
+                help = "parse files with game data"
+                action = :store_true
+              "--html-dir", "-s"
+                help = "directory for storing html files"
+                default = "html-data"
+              "--output-file", "-f"
+                help = "filename of the output"
+                default = "nba-data.csv"
+            end
+            return parse_args(s)
+          end
+
+          function main()
+            parsed_args = parse_commandline()
+            if parsed_args["verbose"]
+              println("Parsed args:")
+              for (arg, val) in parsed_args
+                println("  $arg  =&gt;  $val")
+              end
+            end
+          end
+
+          main()
+        </code>
+      </program>
+
+      <p>
+        Before continuing, the <c>years</c> option is required and needs some additional parsing.
+        It has the format <c>"2024"</c> or <c>"2024..2026"</c> and we will want to store that.
+        Since the latter is a range of years, we will use the <c>UnitRange</c> and note that a single year will be
+        stored in this format as <c>2024:2024</c>.
+        The following code snippet will parse this.
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          # parse the years. 
+          m1 = match(r"^(\d{4})..(\d{4})$", parsed_args["years"])
+          m2 = match(r"^(\d{4})$", parsed_args["years"])
+          isnothing(m1) &amp;&amp; isnothing(m2) &amp;&amp; error("The format of the years argument is not correct.")
+          parsed_args["years"] = !isnothing(m1) ? UnitRange(parse(Int,m1[1]),parse(Int,m1[2])) :
+            UnitRange(parse(Int, m2[1]),parse(Int,m2[1]))
+        </code>
+      </program>
+
+      <p>
+        and if this is inserted between lines 26 and 27 in the code above, let's test it with
+      </p>
+
+      <program language="julia">
+        <code>
+          julia parse-NBA-games.jl -v --years=2024..2026
+        </code>
+      </program>
+
+      <p>
+        and this returns
+      </p>
+
+      <p>
+        <cd>
+          <cline>Parsed args:</cline>
+          <cline>  download-games  =&gt;  false</cline>
+          <cline>  html-dir  =&gt;  html-data</cline>
+          <cline>  output-file  =&gt;  nba-data.csv</cline>
+          <cline>  parse-games  =&gt;  false</cline>
+          <cline>  verbose  =&gt;  true</cline>
+          <cline>  years  =&gt;  2024:2026</cline>
+        </cd>
+      </p>
+
+      <p>
+        Notice that the years is stored as a range and that the <c>html-dir</c> and <c>output-file</c> has taken on
+        their default values.
+      </p>
+    </introduction>
+
+    <subsection xml:id="subsec-downloading-nba">
+      <title>Downloading the data</title>
+
+      <p>
+        The next step is downloading the data.
+        This step is slow, so we will download it once.
+        This is done with the <c>download</c> function which is part of the built-in
+        <url href="https://docs.julialang.org/en/v1/stdlib/Downloads/"><c>Downloads</c> package</url>
+        <fn>it comes pre-installed, so you don't need to install it.</fn> and the main function used here needs to be
+        called <c>Downloads.download</c> which takes in a url and a filename.
+        The function will fetch the page at the given URL and save it to the filename.
+      </p>
+
+      <p>
+        Also, as mentioned in CHAPTER WEBSCRAPING, many websites will prevent scripts like this from downloading too
+        much data too quickly, so we will add a <c>sleep(4)</c>, which means to wait 4 seconds.
+        The following is what need to be done for each year requested:
+      </p>
+
+      <program language="julia">
+        <code>
+          Downloads.download("https://www.basketball-reference.com/leagues/NBA_$(year)_games.html", 
+            "$dir/NBA_$(year)_games.html")
+          # delay 4 seconds to not get kicked off the website
+          sleep(4)
+        </code>
+      </program>
+    </subsection>
+
+    <subsection xml:id="subsec-parsing-nba">
+      <title>Parsing the NBA data</title>
+
+      <p>
+        The other main part of this script is to parse each of the files and save the data in a more useful format.
+        As in <xref ref="ch-scraping-the-web"/>, we will use the <c>Gumbo</c> package to parse an html file and the <c>Cascadia</c>
+        package to extract the desired information.
+      </p>
+
+      <p>
+        If you open one of the month files you will see a table with all of the scores in that month.
+        Using the browser's inspector, you should notice that it is in a table with id <c>schedule</c>.
+        We can get each row of this data with the following:
+      </p>
+
+      <program language="julia">
+        <code>
+          html_file = parsehtml(read("html-data/2024/NBA_2024_games-october.html", String))
+          rows = eachmatch(sel"table#schedule tbody tr", html_file.root)
+        </code>
+      </program>
+      <p>The output is large, but note that it is a vector of <c>HTMLNode</c>, one for each row. We will use <c>eachmatch</c> on each row to parse the rows.  The following will print out the first 6 columns of that data<mdash/>the rest is probably unnecessary.</p>
+
+
+      <program language="julia">
+        <code>
+          rows = eachmatch(sel"table#schedule tbody tr", html_file.root)
+          for row in rows
+            date_cell = Gumbo.text(eachmatch(sel"th[data-stat='date_game']",row)[1])
+            time_cell = Gumbo.text(eachmatch(sel"td[data-stat='game_start_time']",row)[1])
+            visitor_name = Gumbo.text(eachmatch(sel"td[data-stat='visitor_team_name']", row)[1])
+            visitor_pts = Gumbo.text(eachmatch(sel"td[data-stat='visitor_pts']", row)[1])
+            home_name = Gumbo.text(eachmatch(sel"td[data-stat='home_team_name']", row)[1])
+            home_pts = Gumbo.text(eachmatch(sel"td[data-stat='home_pts']", row)[1])
+            @show date_cell, time_cell, visitor_name, visitor_pts, home_name, home_pts
+          end
+        </code>
+      </program>
+      </subsection>
   </section>
 </chapter>
