@@ -515,7 +515,8 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="ch-makie-adv.html#ch-makie-adv-5" class="internal"><span class="codenumber">17.3</span> <span class="title">Producing a Riemann Sum Plotting function</span></a></div>
 <ul id="ptx-toc-group-ch-makie-adv-5" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-riemann-plot" class="internal"><span class="codenumber">17.3.1</span> <span class="title">Defining a RiemannSum type</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-" class="internal"><span class="codenumber">17.3.2</span> <span class="title">Defining a Plot Recipe</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-plot-recipe" class="internal"><span class="codenumber">17.3.2</span> <span class="title">Defining a Plot Recipe</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-makie-adv.html#subsec-" class="internal"><span class="codenumber">17.3.3</span> <span class="title">Using a Plot Recipe in an interactive plot</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1332,90 +1333,50 @@ Base.show(io::IO, p::Polynomial) = print(io,
 </code></pre></div>
 <div class="para" id="ch-makie-adv-3-4">We’ll make a simple polynomial <code class="code-inline tex2jax_ignore">p = Polynomial([1,2,3])</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-5">If we want to be able to use an existing plotting function, like <code class="code-inline tex2jax_ignore">lines</code>, then we need to define a way to convert the Polynomial to a format that can be plotted. This is done with the <code class="code-inline tex2jax_ignore">convert_arguments</code> method as in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-5">Below we will make a <dfn class="terminology">type recipe</dfn> which is a way to plot a particular type (usually a user-defined one) using an existing plotting function—in this case <code class="code-inline tex2jax_ignore">lines</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none"># Support `lines(-3..3, p)`, `scatter(-3..3, p)`, etc.
-function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
+<div class="para" id="ch-makie-adv-3-6">The first step is to use <code class="code-inline tex2jax_ignore">Makie.convert_arguments</code> function to do this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
     return Makie.convert_arguments(P, domain, x -&gt; p(x))
 end
-
-# Tell Makie that `plot(a..b, p)` should default to `Lines`
-Makie.plottype(::Makie.Interval, ::Polynomial) = Lines
 </code></pre></div>
-<div class="para" id="ch-makie-adv-3-7">Let’s try this out now. If we run <code class="code-inline tex2jax_ignore">lines(-3..3,p)</code>, we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-8">The first is the type of conversion. Since we would like to call this as in <code class="code-inline tex2jax_ignore">lines(-3..3,p)</code>, the first argument has type <code class="code-inline tex2jax_ignore">PointBased</code>, which is true for any plot using points, like scatter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="adv-makie-poly01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/poly01.png" class="contained" alt="Screenshot of an Interactive Plot with a simple slider."></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Screenshot of an Interactive Plot with a simple slider<div class="autopermalink" aria-hidden="true" data-description="Figure 17.1"><a tabindex="-1" href="#adv-makie-poly01" title="Copy heading and permalink for Figure 17.1" aria-label="Copy heading and permalink for Figure 17.1">🔗</a></div></figcaption>
+<div class="para" id="ch-makie-adv-3-9">The next two arguments are passes to the <code class="code-inline tex2jax_ignore">Lines</code> function. We would like a interval of the form <code class="code-inline tex2jax_ignore">a..b</code>, which is a <code class="code-inline tex2jax_ignore">Makie.Interval</code> type and the last arguments is our user-defined type <code class="code-inline tex2jax_ignore">Polynomial.</code><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-makie-adv-3-10">If we want to be able to use an existing plotting function, like <code class="code-inline tex2jax_ignore">lines</code>, then we need to define a way to convert the Polynomial to a format that can be plotted. This is done with the <code class="code-inline tex2jax_ignore">convert_arguments</code> method as in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-makie-adv-3-11">The next step that we need to do is to tell Makie what plotting functions to use. This is with the <code class="code-inline tex2jax_ignore">Makie.plottype</code> function as in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">Makie.plottype(::Makie.Interval, ::Polynomial) = Lines
+</code></pre></div>
+<div class="para" id="ch-makie-adv-3-13">And again, we need the arguments to call it and then on the right side of the equal sign, the type of plot to make.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-makie-adv-3-14">Let’s try this out now. If we run <code class="code-inline tex2jax_ignore">lines(-3..3,p)</code>, we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="adv-makie-poly01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/poly01.png" class="contained" alt="Plot of the polynomial 1+2x+3x^3 using a plot recipe."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of the polynomial 1+2x+3x^3 using a plot recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.1"><a tabindex="-1" href="#adv-makie-poly01" title="Copy heading and permalink for Figure 17.1" aria-label="Copy heading and permalink for Figure 17.1">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-makie-adv-3-9">In this section we will make a <dfn class="terminology">type recipe</dfn> which is a way to plot a particular type (usually a user-defined one) using an existing plotting function (line <code class="code-inline tex2jax_ignore">lines</code>). To determine which Makie function that we will use, the <code class="code-inline tex2jax_ignore">Plottype</code> function is used. For example:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-16">The attributes of the plot can now be changed like other <code class="code-inline tex2jax_ignore">lines</code> plots. For example,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-makie-adv-3-10">
-<pre class="code-display tex2jax_ignore clipboardable">Makie.plottype(::Polynomial) = Makie.Lines
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">lines(-3..3,p, color = :darkorange, linewidth = 3)
+</code></pre></div>
+<div class="para" id="ch-makie-adv-3-18">changes it’s appears and not looks like:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-makie-adv-3-11">where the only argument of <code class="code-inline tex2jax_ignore">plottype</code> is the type. Note that since the argument is not explicitly used, we only give the type with <code class="code-inline tex2jax_ignore">::</code> followed by the type. The plottype is then set to an existing Makie type (note that capitalization).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-12">The conversion of the user-defined type to a type of (in this case) lines is also needed. For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <span class="process-math">\(x\)</span>- and <span class="process-math">\(y\)</span>-points on the curve. The following is a simple way to do this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-makie-adv-3-13">
-<pre class="code-display tex2jax_ignore clipboardable">Makie.convert_arguments(S::Type{&lt;:Lines}, p::Polynomial, domain = -5..5) = Makie.convert_arguments(S, domain, x-&gt;eval(p,x))
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-14">A few comments about this function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-makie-adv-3-15">
-<ul class="disc" id="ch-makie-adv-3-15-1">
-<li id="ch-makie-adv-3-15-1-1">
-<div class="para" id="ch-makie-adv-3-15-1-1-1">The first argument is the type of the conversion. The argument <code class="code-inline tex2jax_ignore">S</code> is a <code class="code-inline tex2jax_ignore">Type</code>, we haven’t seen this before and the type must be of type <code class="code-inline tex2jax_ignore">Lines</code>. This is how Makie know when the <code class="code-inline tex2jax_ignore">lines</code> method is called to use this function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="ch-makie-adv-3-15-1-2">
-<div class="para" id="ch-makie-adv-3-15-1-2-1">The second argument is the user-defined type, in this case <code class="code-inline tex2jax_ignore">Polynomial</code>. Unlike above, the argument needs a name.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="ch-makie-adv-3-15-1-3">
-<div class="para" id="ch-makie-adv-3-15-1-3-1">The third argument is called <code class="code-inline tex2jax_ignore">domain</code> and we give it a default value of the <code class="code-inline tex2jax_ignore">ClosedInterval</code> type of <code class="code-inline tex2jax_ignore">-5..5</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-<li id="ch-makie-adv-3-15-1-4">
-<div class="para" id="p-derived-ch-makie-adv-3-15-1-4">The right hand side is the conversion process. The first argument of this is the type, <code class="code-inline tex2jax_ignore">S</code> and then the other two arguments are what is passed to the <code class="code-inline tex2jax_ignore">lines</code> method. Although there are a number of ways to do this for <code class="code-inline tex2jax_ignore">lines</code>, since a polynomial is a mathematical function, the easiest way to accomplish this is the plotting domain and a function. The domain is the argument passed in and the function is the <code class="code-inline tex2jax_ignore">eval</code>.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-makie-adv-3-15-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
-</li>
-</ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-16">Now with this type recipe in place, we can plot with the following<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-makie-adv-3-17">
-<pre class="code-display tex2jax_ignore clipboardable">lines(poly1, -3..3)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-18">and the result is the following plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="fig-poly-recipe1"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/plot-recipe1.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.2"><a tabindex="-1" href="#fig-poly-recipe1" title="Copy heading and permalink for Figure 17.2" aria-label="Copy heading and permalink for Figure 17.2">🔗</a></div></figcaption>
+<figure class="figure figure-like" id="adv-makie-poly02"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/poly02.png" class="contained" alt="Plot of the polynomial 1+2x+3x^2 using a plot recipe."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of the polynomial 1+2x+3x^2 using a plot recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.2"><a tabindex="-1" href="#adv-makie-poly02" title="Copy heading and permalink for Figure 17.2" aria-label="Copy heading and permalink for Figure 17.2">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-makie-adv-3-20">This gives the expected plot of the polynomial on the domain <span class="process-math">\([-3,3]\text{.}\)</span> Since we added a default plotting domain, if we also can plot with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-makie-adv-3-20">Also, we can add other plots to this with the <code class="code-inline tex2jax_ignore">lines!</code> function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-makie-adv-3-21">
-<pre class="code-display tex2jax_ignore clipboardable">lines(poly1)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-makie-adv-3-22">resulting in the following plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="fig-poly-recipe2"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/plot-recipe2.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.3"><a tabindex="-1" href="#fig-poly-recipe2" title="Copy heading and permalink for Figure 17.3" aria-label="Copy heading and permalink for Figure 17.3">🔗</a></div></figcaption>
-</figure>
-<div class="para" id="ch-makie-adv-3-24">and notice that we didn’t put in the plotting domain, however the default one of <code class="code-inline tex2jax_ignore">-5..5</code> was used.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-3-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 17.1: Creating a Type Recipe for the Polynomial using Makie"><a tabindex="-1" href="#ch-makie-adv-3" title="Copy heading and permalink for Section 17.1: Creating a Type Recipe for the Polynomial using Makie" aria-label="Copy heading and permalink for Section 17.1: Creating a Type Recipe for the Polynomial using Makie">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">fig, ax = lines(-pi..pi, x-&gt;5*cos(x), label = "cos(x)")
+lines!(ax, -pi..pi,p, label = "1+2x+3x^2")
+axislegend(ax)
+fig
+</code></pre></div>
+<figure class="figure figure-like" id="adv-makie-poly03"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/poly03.png" class="contained" alt="Plot of the polynomial 1+2x+3x^2 using a plot recipe."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of the polynomial 1+2x+3x^2 and y=5*cos(x) using a plot recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.3"><a tabindex="-1" href="#adv-makie-poly03" title="Copy heading and permalink for Figure 17.3" aria-label="Copy heading and permalink for Figure 17.3">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Section 17.1: Creating a Type Recipe for the Polynomial using Makie"><a tabindex="-1" href="#ch-makie-adv-3" title="Copy heading and permalink for Section 17.1: Creating a Type Recipe for the Polynomial using Makie" aria-label="Copy heading and permalink for Section 17.1: Creating a Type Recipe for the Polynomial using Makie">🔗</a></div>
 </section>
 <section class="section" id="ch-makie-adv-4">
 <h2 class="heading hide-type">
@@ -1479,8 +1440,8 @@ end
 </div>
 <div class="para" id="ch-makie-adv-4-17">and the result will be the plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-makie-adv-4-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="fig-poly-triangle"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/makie/triangle.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 17.4"><a tabindex="-1" href="#fig-poly-triangle" title="Copy heading and permalink for Figure 17.4" aria-label="Copy heading and permalink for Figure 17.4">🔗</a></div></figcaption>
+<figure class="figure figure-like" id="fig-poly-triangle"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/triangle.png" class="contained" alt="Plot of a 3-4-5 right triangle"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of a triangle using a type recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.4"><a tabindex="-1" href="#fig-poly-triangle" title="Copy heading and permalink for Figure 17.4" aria-label="Copy heading and permalink for Figure 17.4">🔗</a></div></figcaption>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Section 17.2: Another Type Recipe"><a tabindex="-1" href="#ch-makie-adv-4" title="Copy heading and permalink for Section 17.2: Another Type Recipe" aria-label="Copy heading and permalink for Section 17.2: Another Type Recipe">🔗</a></div>
 </section>
 <section class="section" id="ch-makie-adv-5">
@@ -1500,7 +1461,7 @@ end
   f::F
   a::T
   b::T
-  n::Int
+  n::Integer
   rule::Symbol
 
   function RiemannSum(f::F, a::T, b::T, n::Int, rule::Symbol) where {F,T&lt;:Real}
@@ -1517,19 +1478,25 @@ RiemannSum(f, a::Real, b::Real, n::Integer; rule::Symbol = :left) =
 </code></pre></div>
 <div class="para" id="subsec-riemann-plot-4">An example of this would be <code class="code-inline tex2jax_ignore">rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</code> which would handle the function <span class="process-math">\(f(x)=x^2\)</span> on the interval <span class="process-math">\([0,2.5]\)</span> with <code class="code-inline tex2jax_ignore">n=5</code> midpoint rectangles.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec-riemann-plot-5">Maybe make an exercise to evaluate the sum.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-riemann-plot-5">Note that this <code class="code-inline tex2jax_ignore">struct</code> has 5 fields, <code class="code-inline tex2jax_ignore">f, a, b, n, rule</code>. The function type <code class="code-inline tex2jax_ignore">F</code> is just a generic placeholder. There are a few different ways to define a function, so this just handles everything. The parameters <code class="code-inline tex2jax_ignore">a</code> and <code class="code-inline tex2jax_ignore">b</code> need to be a subtype of <code class="code-inline tex2jax_ignore">Real</code> and <code class="code-inline tex2jax_ignore">n</code> must be an <code class="code-inline tex2jax_ignore">Integer</code>. The <code class="code-inline tex2jax_ignore">rule</code> is then either left, right or midpoint.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-riemann-plot-6">The inner constructor handles checking the arguments that everything is valid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-riemann-plot-7">Note that there is also another constructor. This is helpful if the values of <code class="code-inline tex2jax_ignore">a</code> and <code class="code-inline tex2jax_ignore">b</code> are of mixed types, then they get promoted to the same type.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-riemann-plot-8">Maybe make an exercise to evaluate the sum.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-riemann-plot-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.1: Defining a RiemannSum type"><a tabindex="-1" href="#subsec-riemann-plot" title="Copy heading and permalink for Subsection 17.3.1: Defining a RiemannSum type" aria-label="Copy heading and permalink for Subsection 17.3.1: Defining a RiemannSum type">🔗</a></div>
 </section>
-<section class="subsection" id="subsec-">
+<section class="subsection" id="subsec-plot-recipe">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Defining a Plot Recipe</span>
 </h3>
-<div class="para" id="subsec--2">We now wish to plot the Riemann sum which is the function plot on the given interval as well as the rectangles. Since this includes both bars and a function plot, we will use a full plot recipe instead of what we did above for the Polynomial. For example, we will define the needed recipes so we can type <code class="code-inline tex2jax_ignore">plot(rs)</code> and get the desired plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-2">We now wish to plot the Riemann sum which is the function plot on the given interval as well as the rectangles. Since this includes both bars and a function plot, we will use a full plot recipe instead of what we did above for the Polynomial. For example, we will define the needed recipes so we can type <code class="code-inline tex2jax_ignore">plot(rs)</code> and get the desired plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--3">There are two steps to creating such a recipe. First, we will make a <code class="code-inline tex2jax_ignore">RiemannPlot</code> which has some default attributes and then secondly, define the plot as the function plot as well as the rectangles.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-3">There are two steps to creating such a recipe. First, we will make a <code class="code-inline tex2jax_ignore">RiemannPlot</code> which has some default attributes and then secondly, define the plot as the function plot as well as the rectangles.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--4">The following code does all of this together:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-4">The following code does all of this together:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@recipe(RiemannPlot, rsum) do scene
     Attributes(
@@ -1606,51 +1573,279 @@ function Makie.plot!(plot::RiemannPlot)
     return plot
 end
 </code></pre></div>
-<section class="paragraphs" id="subsec--6"><h4 class="heading"><span class="title">Defining the Plot and default Attributes.</span></h4>
-<div class="para" id="subsec--6-2">First, lines 1-13 define the plot. The <code class="code-inline tex2jax_ignore">@recipe</code> macro creates two new plotting functions <code class="code-inline tex2jax_ignore">riemannplot</code> and <code class="code-inline tex2jax_ignore">riemannplot!</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="paragraphs" id="subsec-plot-recipe-6"><h4 class="heading"><span class="title">Defining the Plot and default Attributes.</span></h4>
+<div class="para" id="subsec-plot-recipe-6-2">First, lines 1-13 define the plot. The <code class="code-inline tex2jax_ignore">@recipe</code> macro creates two new plotting functions <code class="code-inline tex2jax_ignore">riemannplot</code> and <code class="code-inline tex2jax_ignore">riemannplot!</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-3">There are a number of attributes that are set for the plot on lines 3-11. They should be relatively straightforward and if you create your own recipe, you should have clear names for these.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-3">There are a number of attributes that are set for the plot on lines 3-11. They should be relatively straightforward and if you create your own recipe, you should have clear names for these.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-4">How the plot is defined and is drawn is in the <code class="code-inline tex2jax_ignore">Makie.plot!</code> function. Because there are three parts to the plot (function, rectangles and points), these all need to be plotted. The code on lines 15-74 is broken down into different parts and described next.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-4">How the plot is defined and is drawn is in the <code class="code-inline tex2jax_ignore">Makie.plot!</code> function. Because there are three parts to the plot (function, rectangles and points), these all need to be plotted. The code on lines 15-74 is broken down into different parts and described next.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-5">The rectangles and points are defined on lines 17-35. Note that there is the <code class="code-inline tex2jax_ignore">@lift</code> macro. This will be discussed later. The variable <code class="code-inline tex2jax_ignore">xs</code> are the <span class="process-math">\(x\)</span>-points for each of the rectangles, and the <code class="code-inline tex2jax_ignore">rects</code> and <code class="code-inline tex2jax_ignore">pts</code> are empty Vectors for the rectangles and points. The for loop on lines 25-33 create the rectangles and points, noting that the points depend on if there are left, right or midpoints for the Riemann sums. The result from this block are the rects and pts as a tuple that are pulled out below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-5">The rectangles and points are defined on lines 17-35. Note that there is the <code class="code-inline tex2jax_ignore">@lift</code> macro. This will be discussed later. The variable <code class="code-inline tex2jax_ignore">xs</code> are the <span class="process-math">\(x\)</span>-points for each of the rectangles, and the <code class="code-inline tex2jax_ignore">rects</code> and <code class="code-inline tex2jax_ignore">pts</code> are empty Vectors for the rectangles and points. The for loop on lines 25-33 create the rectangles and points, noting that the points depend on if there are left, right or midpoints for the Riemann sums. The result from this block are the rects and pts as a tuple that are pulled out below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-6">Lines 37 and 38 seem a bit redundant, but pull out each of these inside a <code class="code-inline tex2jax_ignore">@lift</code> macros. This is down mainly for efficiency. The two could be defined separate from each other.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-6">Lines 37 and 38 seem a bit redundant, but pull out each of these inside a <code class="code-inline tex2jax_ignore">@lift</code> macros. This is down mainly for efficiency. The two could be defined separate from each other.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-7">Lines 41-47 plot and shade the rectangles. This is just one command and uses the <code class="code-inline tex2jax_ignore">plot!</code> command which plots the primitive <code class="code-inline tex2jax_ignore">Rect2f</code>, which is part of <code class="code-inline tex2jax_ignore">GeometryBasics</code> package.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-7">Lines 41-47 plot and shade the rectangles. This is just one command and uses the <code class="code-inline tex2jax_ignore">plot!</code> command which plots the primitive <code class="code-inline tex2jax_ignore">Rect2f</code>, which is part of <code class="code-inline tex2jax_ignore">GeometryBasics</code> package.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-8">Lines 50-51 defines the points for the curve. By default it uses 300 points and makes the primitive <code class="code-inline tex2jax_ignore">Point2f</code> of a number of points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-8">Lines 50-51 defines the points for the curve. By default it uses 300 points and makes the primitive <code class="code-inline tex2jax_ignore">Point2f</code> of a number of points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-9">Lines 65-71 plots the points with the <code class="code-inline tex2jax_ignore">lines!</code> command and uses the attributes defined above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-9">Lines 65-71 plots the points with the <code class="code-inline tex2jax_ignore">lines!</code> command and uses the attributes defined above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--6-10">And finally lines 65-71 plots the <code class="code-inline tex2jax_ignore">sample_pts</code> using the <code class="code-inline tex2jax_ignore">scatter!</code> function as well as the defined attributes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-6-10">And finally lines 65-71 plots the <code class="code-inline tex2jax_ignore">sample_pts</code> using the <code class="code-inline tex2jax_ignore">scatter!</code> function as well as the defined attributes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Defining the Plot and default Attributes"><a tabindex="-1" href="#subsec--6" title="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes" aria-label="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Defining the Plot and default Attributes"><a tabindex="-1" href="#subsec-plot-recipe-6" title="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes" aria-label="Copy heading and permalink for Paragraphs: Defining the Plot and default Attributes">🔗</a></div>
 </section>
-<section class="paragraphs" id="subsec--7"><h4 class="heading"><span class="title">The <code class="code-inline tex2jax_ignore">@lift</code> macro in the recipe.</span></h4>
-<div class="para" id="subsec--7-2">Above, it was noted that the <code class="code-inline tex2jax_ignore">@lift</code> macro was used. This is to ensure that the riemannplot can be used in interactive plots or in animations. We will see such an example below in this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="paragraphs" id="subsec-plot-recipe-7"><h4 class="heading"><span class="title">The <code class="code-inline tex2jax_ignore">@lift</code> macro in the recipe.</span></h4>
+<div class="para" id="subsec-plot-recipe-7-2">Above, it was noted that the <code class="code-inline tex2jax_ignore">@lift</code> macro was used. This is to ensure that the riemannplot can be used in interactive plots or in animations. We will see such an example below in this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="subsec--7-3">Within the <code class="code-inline tex2jax_ignore">Makie.plot!(plot::RiemannPlot)</code> function defined has 4 variables that are defined with <code class="code-inline tex2jax_ignore">@lift</code>. These are <code class="code-inline tex2jax_ignore">rects_and_pts</code>, <code class="code-inline tex2jax_ignore">rects</code>, <code class="code-inline tex2jax_ignore">sample_pts</code> and <code class="code-inline tex2jax_ignore">curve_pts</code>. What this means is that if anything changes in the RiemannSum object, that the plot will be regenerated.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-7-3">Within the <code class="code-inline tex2jax_ignore">Makie.plot!(plot::RiemannPlot)</code> function defined has 4 variables that are defined with <code class="code-inline tex2jax_ignore">@lift</code>. These are <code class="code-inline tex2jax_ignore">rects_and_pts</code>, <code class="code-inline tex2jax_ignore">rects</code>, <code class="code-inline tex2jax_ignore">sample_pts</code> and <code class="code-inline tex2jax_ignore">curve_pts</code>. What this means is that if anything changes in the RiemannSum object, that the plot will be regenerated.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-7-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: The @lift macro in the recipe"><a tabindex="-1" href="#subsec--7" title="Copy heading and permalink for Paragraphs: The @lift macro in the recipe" aria-label="Copy heading and permalink for Paragraphs: The @lift macro in the recipe">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: The @lift macro in the recipe"><a tabindex="-1" href="#subsec-plot-recipe-7" title="Copy heading and permalink for Paragraphs: The @lift macro in the recipe" aria-label="Copy heading and permalink for Paragraphs: The @lift macro in the recipe">🔗</a></div>
 </section>
-<section class="paragraphs" id="subsec--8"><h4 class="heading"><span class="title">Using the riemannplot function.</span></h4>
-<div class="para" id="subsec--8-2">Now that this is defined, we can use the plot recipe to plot Riemann sums. As above, if we define <code class="code-inline tex2jax_ignore">rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</code>, then if we enter <code class="code-inline tex2jax_ignore">riemannplot(rs)</code> results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="paragraphs" id="subsec-plot-recipe-8"><h4 class="heading"><span class="title">Using the riemannplot function.</span></h4>
+<div class="para" id="subsec-plot-recipe-8-2">Now that this is defined, we can use the plot recipe to plot Riemann sums. As above, if we define <code class="code-inline tex2jax_ignore">rs = RiemannSum(x-&gt;x^2, 0, 2.5, 5, rule = :midpoint)</code>, then if we enter <code class="code-inline tex2jax_ignore">riemannplot(rs)</code> results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="adv-makie-riemann-plot01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/riemann-plot01.png" class="contained" alt="Riemann Sum plot with default attributes."></div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Riemann Sum plot with default attributes<div class="autopermalink" aria-hidden="true" data-description="Figure 17.5"><a tabindex="-1" href="#adv-makie-riemann-plot01" title="Copy heading and permalink for Figure 17.5" aria-label="Copy heading and permalink for Figure 17.5">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="subsec--8-4">For another example, let’s define a different function with left endpoints and change some of the plotting characteristics. If we let<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-8-4">For another example, let’s define a different function with left endpoints and change some of the plotting characteristics. If we let<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">rs2 = RiemannSum(x-&gt;sin(x),0,pi,6, rule = :left)
 riemannplot(rs2, rect_color = :lightgreen, point_color = :magenta)
 </code></pre></div>
-<div class="para" id="subsec--8-6">then we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-plot-recipe-8-6">then we get the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-8-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="figure figure-like" id="adv-makie-riemann-plot02"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/riemann-plot02.png" class="contained" alt="Riemann Sum plot with default attributes."></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Riemann Sum plot with default attributes<div class="autopermalink" aria-hidden="true" data-description="Figure 17.6"><a tabindex="-1" href="#adv-makie-riemann-plot02" title="Copy heading and permalink for Figure 17.6" aria-label="Copy heading and permalink for Figure 17.6">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Using the riemannplot function"><a tabindex="-1" href="#subsec--8" title="Copy heading and permalink for Paragraphs: Using the riemannplot function" aria-label="Copy heading and permalink for Paragraphs: Using the riemannplot function">🔗</a></div>
-</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.2: Defining a Plot Recipe"><a tabindex="-1" href="#subsec-" title="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe" aria-label="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe">🔗</a></div>
+<figure class="figure figure-like" id="adv-makie-riemann-plot02"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/riemann-plot02.png" class="contained" alt="Riemann Sum plot for left endpoints and overriding some attributes."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Riemann Sum plot for left endpoints and overriding some attributes.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.6"><a tabindex="-1" href="#adv-makie-riemann-plot02" title="Copy heading and permalink for Figure 17.6" aria-label="Copy heading and permalink for Figure 17.6">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="subsec-plot-recipe-8-8">As you can see from these examples that there are default attributes for the <code class="code-inline tex2jax_ignore">riemannplot</code>, but these can be overridden in a standard way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-plot-recipe-8-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Using the riemannplot function"><a tabindex="-1" href="#subsec-plot-recipe-8" title="Copy heading and permalink for Paragraphs: Using the riemannplot function" aria-label="Copy heading and permalink for Paragraphs: Using the riemannplot function">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.2: Defining a Plot Recipe"><a tabindex="-1" href="#subsec-plot-recipe" title="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe" aria-label="Copy heading and permalink for Subsection 17.3.2: Defining a Plot Recipe">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using a Plot Recipe in an interactive plot</span>
+</h3>
+<div class="para" id="subsec--2">With the recipe for a <code class="code-inline tex2jax_ignore">RiemannSum</code> defined above and using the <code class="code-inline tex2jax_ignore">@lift</code> macro, we can build an interactive plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--3">Overall, the code is quite long, so we’ll break it down into a few parts.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<section class="paragraphs" id="subsec--4"><h4 class="heading"><span class="title">String parser for Function.</span></h4>
+<div class="para" id="subsec--4-2">We would like to enter a function to plot the Riemann Sum. So first, we will examine how to parse a string as a function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">using DynamicExpressions.jl
+operators = OperatorEnum(
+    binary_operators=[+, -, *, /, ^],
+    unary_operators=[sin, cos, tan, exp, log, sqrt, abs]
+)
+
+# 2. Helper to parse a string into a callable function of x
+function parse_safe_func(str::AbstractString, ops::OperatorEnum)
+    expr = parse_expression(
+        String(str);
+        operators = ops,
+        variable_names = ["x"],
+        node_type = Node{Float64}
+    )
+
+    # Method 1: Vector input (for fast plotting over xs)
+    function f(xs::AbstractVector)
+        X = reshape(collect(Float64, xs), 1, :)
+        ys, valid = eval_tree_array(expr, X, ops)
+        valid || error("Domain error during evaluation")
+        return ys
+    end
+
+    # Method 2: Scalar input (for Riemann sums, root finding, integration, etc.)
+    function f(x::Real)
+        ys, valid = eval_tree_array(expr, reshape([Float64(x)], 1, 1), ops)
+        valid || error("Domain error during evaluation")
+        return ys[1] # Unwrap the 1-element vector into a scalar Float64
+    end
+
+    return f
+end
+</code></pre></div>
+<div class="para" id="subsec--4-4">The crux of this function is the <code class="code-inline tex2jax_ignore">parser_expression</code> in the <a class="external" href="https://julia.pysr.ai/dynamicexpressions/stable/" target="_blank">DynamicExpressions.jl</a> package. This takes a string and a list of operations that are valid and creates an expression of type <code class="code-inline tex2jax_ignore">Expression</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--4-5">Once a string is parsed to an expression, it can be evaluated with the <code class="code-inline tex2jax_ignore">eval_tree_array</code> function that can either evaluate a single value or an entire Vector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--4-6">The function presented above does both, so calling <code class="code-inline tex2jax_ignore">parse_safe_func</code> take take either a single Number or a Vector of Numbers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: String parser for Function"><a tabindex="-1" href="#subsec--4" title="Copy heading and permalink for Paragraphs: String parser for Function" aria-label="Copy heading and permalink for Paragraphs: String parser for Function">🔗</a></div>
+</section>
+<section class="paragraphs" id="subsec--5"><h4 class="heading"><span class="title">Laying out the Interactive Plot.</span></h4>
+<div class="para" id="subsec--5-2">Using the grid layout in <a href="ch-plotting-makie.html#sect-layout-makie" class="internal" title="Section 14.4: Figures and Grid Layout in Makie">Section 14.4</a>, text boxes, labels and sliders, along with the axis object, we can build the framework for the plot. Here’s the code:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none"># Build the Figure for the interactive plot: 
+fig = Figure(size=(750, 500))
+
+# The first row is the function and a plot button.
+label1 = Label(fig[1, 1], "Function of x:", tellwidth=false)
+tb_f = Textbox(fig[1, 2:4],
+    placeholder="Enter function of x (e.g., sin(x) + 0.2 * x^2)",
+    stored_string="x^2",
+    width=Relative(0.8),
+    tellwidth=false
+)
+button = Button(fig[1, 5], label="Plot", tellwidth=false)
+
+# The second row is the a, b, and n for the Riemann sum.
+label2 = Label(fig[2, 1], "a")
+tb_a = Textbox(fig[2, 2], placeholder="Enter a value for a", stored_string="0.0", tellwidth=false)
+label3 = Label(fig[2, 3], "b")
+tb_b = Textbox(fig[2, 4], placeholder="Enter a value for b", stored_string="1.0", tellwidth=false)
+sg = SliderGrid(fig[2, 5], (
+    label="n", range=1:100, startvalue=5)
+)
+ax = Axis(fig[3, 1:5], xlabel="x", ylabel="f(x)")
+</code></pre></div>
+<div class="para" id="subsec--5-4">Along the code above is commented well, here’s the important ideas.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec--5-5">
+<ul class="disc" id="subsec--5-5-1">
+<li id="subsec--5-5-1-1">
+<div class="para" id="subsec--5-5-1-1-1">Each row is laid out. Recall that each object has a <code class="code-inline tex2jax_ignore">fig[i,j]</code>,where <code class="code-inline tex2jax_ignore">j</code> is the row.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-5-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--5-5-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--5-5-1-2">
+<div class="para" id="subsec--5-5-1-2-1">The first row in a label, a textbox for the function and a button to plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-5-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--5-5-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--5-5-1-3">
+<div class="para" id="p-derived-subsec--5-5-1-3">The second row are labels, text boxes for the parameters <code class="code-inline tex2jax_ignore">a</code> and <code class="code-inline tex2jax_ignore">b</code> as well as a SliderGrid for the value of <code class="code-inline tex2jax_ignore">n</code>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--5-5-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--5-5-1-4">
+<div class="para" id="p-derived-subsec--5-5-1-4">The third row is the Axis object and note that it spans 5 columns with <code class="code-inline tex2jax_ignore">1:5</code> as the second argument of <code class="code-inline tex2jax_ignore">fig</code>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--5-5-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--5-6">If you run the code above, you will see the framework, however nothing will work. We still need to provide some more code to read out all of the input and create the plot. The results should look like:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="adv-makie-rs-interactive01"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/RS-interactive-plot01.png" class="contained" alt="Plot of the polynomial 1+2x+3x^3 using a plot recipe."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of the polynomial 1+2x+3x^3 using a plot recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.7"><a tabindex="-1" href="#adv-makie-rs-interactive01" title="Copy heading and permalink for Figure 17.7" aria-label="Copy heading and permalink for Figure 17.7">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Laying out the Interactive Plot"><a tabindex="-1" href="#subsec--5" title="Copy heading and permalink for Paragraphs: Laying out the Interactive Plot" aria-label="Copy heading and permalink for Paragraphs: Laying out the Interactive Plot">🔗</a></div>
+</section>
+<section class="paragraphs" id="subsec--6"><h4 class="heading"><span class="title">Creating the plot.</span></h4>
+<div class="para" id="subsec--6-2">The next step will be to parse the input and produce a plot. We will combine the parsing and plotting into a function called <code class="code-inline tex2jax_ignore">update_plot!</code> as shown below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function update_plot!()
+    # Read the text boxes into variables:
+    str_f = strip(tb_f.displayed_string[])
+    str_a = strip(tb_a.displayed_string[])
+    str_b = strip(tb_b.displayed_string[])
+
+    try
+        # Parse the strings. 
+        a = parse(Float64, str_a)
+        b = parse(Float64, str_b)
+        f = parse_safe_func(str_f, operators)
+        n = sg.sliders[1].value[]
+
+        # Create the RiemannSum object
+        rs = RiemannSum(f, a, b, n)
+
+        # delete the current plot and add a new riemann plot. 
+        empty!(ax)
+        riemannplot!(ax, rs)
+        autolimits!(ax)
+        tb_f.bordercolor = :gray
+    catch e
+        @error "Update failed" exception = (e, catch_backtrace())
+        tb_f.bordercolor = :red
+    end
+    nothing
+end
+</code></pre></div>
+<div class="para" id="subsec--6-4">As before the code is well commented but here are some important parts:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec--6-5">
+<ul class="disc" id="subsec--6-5-1">
+<li id="subsec--6-5-1-1">
+<div class="para" id="subsec--6-5-1-1-1">Lines 3-5 reads the textboxes and strips out any white space at the beginning or end, which can sometimes mess up parsers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-2">
+<div class="para" id="subsec--6-5-1-2-1">Lines 9 and 10 parses the parameters <code class="code-inline tex2jax_ignore">a</code> and <code class="code-inline tex2jax_ignore">b</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-3">
+<div class="para" id="subsec--6-5-1-3-1">Line 11 calls the <code class="code-inline tex2jax_ignore">parse_safe_func</code> shown above that returns a function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-4">
+<div class="para" id="subsec--6-5-1-4-1">Line 12 gets the value of the slider. Note that since we used a SliderGrid, then the <code class="code-inline tex2jax_ignore">sliders[1]</code> is needed to get the first slider. The <code class="code-inline tex2jax_ignore">value[]</code> is used because the slider is an Observable.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-5">
+<div class="para" id="subsec--6-5-1-5-1">Line 15 creates the RiemannSum object from the code at the top of this chapter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-6">
+<div class="para" id="subsec--6-5-1-6-1">Line 18 clears the axis, then Line 19 adds the RiemannSum plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-6" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-7">
+<div class="para" id="subsec--6-5-1-7-1">Line 20 updates the limits on the plot if something changes. And Line 21 changes the bordercolor of the function textbox back to gray.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-7" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-8">
+<div class="para" id="subsec--6-5-1-8-1">In the try-catch block, if there is an error, we put a red color around the function text box.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-8" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec--6-5-1-9">
+<div class="para" id="subsec--6-5-1-9-1">The last line returns <code class="code-inline tex2jax_ignore">nothing</code> because this function doesn’t need to return anything. Without it, it returns <code class="code-inline tex2jax_ignore">:gray</code>, the last value of the try block.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5-1-9-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec--6-5-1-9" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--6-6">If this function is defined with the code for the plot above, and finally add the line:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">update_plot!()
+</code></pre></div>
+<div class="para" id="subsec--6-8">If the code is run, then the plot will be created. You should see:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="adv-makie-rs-interactive02"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/adv-makie/RS-interactive-plot02.png" class="contained" alt="Plot of the polynomial 1+2x+3x^3 using a plot recipe."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of the polynomial 1+2x+3x^3 using a plot recipe.<div class="autopermalink" aria-hidden="true" data-description="Figure 17.8"><a tabindex="-1" href="#adv-makie-rs-interactive02" title="Copy heading and permalink for Figure 17.8" aria-label="Copy heading and permalink for Figure 17.8">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="subsec--6-10">And although you can change things in the text boxes and the slider, nothing will happen until the last step.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Creating the plot"><a tabindex="-1" href="#subsec--6" title="Copy heading and permalink for Paragraphs: Creating the plot" aria-label="Copy heading and permalink for Paragraphs: Creating the plot">🔗</a></div>
+</section>
+<section class="paragraphs" id="subsec--7"><h4 class="heading"><span class="title">Making the Plot Interactive.</span></h4>
+<div class="para" id="subsec--7-2">As we just saw, we have a nice plot, but is not interactive. We have a few more lines of code to run. This is just for clicking on the “Plot” button or updating the slider for <code class="code-inline tex2jax_ignore">n</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">on(button.clicks) do _;       update_plot!(); end
+on(sg.sliders[1].value) do _; update_plot!(); end
+</code></pre></div>
+<div class="para" id="subsec--7-4">These are the same <code class="code-inline tex2jax_ignore">on</code> blocks we’ve used above. They are just written on a single line mainly because they each call <code class="code-inline tex2jax_ignore">update_plot!</code> and don’t need enough room.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec--7-5">If you add these two to the above code, then the plot should now be interactive. Try changing each of the text boxes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--7-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Making the Plot Interactive"><a tabindex="-1" href="#subsec--7" title="Copy heading and permalink for Paragraphs: Making the Plot Interactive" aria-label="Copy heading and permalink for Paragraphs: Making the Plot Interactive">🔗</a></div>
+</section>
+<article class="exercise exercise-like" id="subsec--8"><h4 class="heading">
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">17.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h4>
+<div class="para" id="subsec--8-1-1">We used the default value of for the type of Riemann Sum.  Add a <code class="code-inline tex2jax_ignore">Menu</code> to the plot and read the value to determine the type of Riemann Sum.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec--8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 17.9"><a tabindex="-1" href="#subsec--8" title="Copy heading and permalink for Exercise 17.9" aria-label="Copy heading and permalink for Exercise 17.9">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection 17.3.3: Using a Plot Recipe in an interactive plot"><a tabindex="-1" href="#subsec-" title="Copy heading and permalink for Subsection 17.3.3: Using a Plot Recipe in an interactive plot" aria-label="Copy heading and permalink for Subsection 17.3.3: Using a Plot Recipe in an interactive plot">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 17.3: Producing a Riemann Sum Plotting function"><a tabindex="-1" href="#ch-makie-adv-5" title="Copy heading and permalink for Section 17.3: Producing a Riemann Sum Plotting function" aria-label="Copy heading and permalink for Section 17.3: Producing a Riemann Sum Plotting function">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 17: Advanced Plotting in Makie"><a tabindex="-1" href="#ch-makie-adv" title="Copy heading and permalink for Chapter 17: Advanced Plotting in Makie" aria-label="Copy heading and permalink for Chapter 17: Advanced Plotting in Makie">🔗</a></div>
 </section>
