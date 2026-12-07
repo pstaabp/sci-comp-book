@@ -50,22 +50,55 @@
     </p>
 
     <p>
+      Below we will make a <term>type recipe</term> which is a way to plot a particular type (usually a user-defined
+      one) using an existing plotting function<mdash/>in this case <c>lines</c>.
+    </p>
+
+    <p>
+      The first step is to use <c>Makie.convert_arguments</c> function to do this.
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
+            return Makie.convert_arguments(P, domain, x -&gt; p(x))
+        end
+      </code>
+    </program>
+
+    <p>
+      The first is the type of conversion.
+      Since we would like to call this as in <c>lines(-3..3,p)</c>, the first argument has type <c>PointBased</c>, which
+      is true for any plot using points, like scatter.
+    </p>
+
+    <p>
+      The next two arguments are passes to the <c>Lines</c> function.
+      We would like a interval of the form <c>a..b</c>, which is a <c>Makie.Interval</c> type and the last arguments is
+      our user-defined type <c>Polynomial.</c>
+    </p>
+
+    <p>
       If we want to be able to use an existing plotting function, like <c>lines</c>, then we need to define a way to
       convert the Polynomial to a format that can be plotted.
       This is done with the <c>convert_arguments</c> method as in
     </p>
 
-    <program language="julia" line-numbers="yes">
-      <code>
-        # Support `lines(-3..3, p)`, `scatter(-3..3, p)`, etc.
-        function Makie.convert_arguments(P::PointBased, domain::Makie.Interval, p::Polynomial)
-            return Makie.convert_arguments(P, domain, x -&gt; p(x))
-        end
+    <p>
+      The next step that we need to do is to tell Makie what plotting functions to use.
+      This is with the <c>Makie.plottype</c> function as in
+    </p>
 
-        # Tell Makie that `plot(a..b, p)` should default to `Lines`
+    <program language="julia">
+      <code>
         Makie.plottype(::Makie.Interval, ::Polynomial) = Lines
       </code>
     </program>
+
+    <p>
+      And again, we need the arguments to call it and then on the right side of the equal sign, the type of plot to
+      make.
+    </p>
 
     <p>
       Let's try this out now.
@@ -73,130 +106,53 @@
     </p>
 
     <figure xml:id="adv-makie-poly01">
-      <caption>Screenshot of an Interactive Plot with a simple slider</caption>
+      <caption>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</caption>
       <image source="plots/adv-makie/poly01.png" width="75%">
-        <shortdescription>Screenshot of an Interactive Plot with a simple slider.</shortdescription>
+        <shortdescription>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</shortdescription>
       </image>
     </figure>
 
     <p>
-      In this section we will make a <term>type recipe</term> which is a way to plot a particular type (usually a
-      user-defined one) using an existing plotting function (line <c>lines</c>).
-      To determine which Makie function that we will use, the <c>Plottype</c> function is used.
-      For example:
+      The attributes of the plot can now be changed like other <c>lines</c> plots.
+      For example,
     </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+      lines(-3..3,p, color = :darkorange, linewidth = 3)
+      </code>
+    </program>
 
     <p>
-      <cd>
-        <cline>Makie.plottype(::Polynomial) = Makie.Lines</cline>
-      </cd>
+      changes it's appears and not looks like:
     </p>
 
-    <p>
-      where the only argument of <c>plottype</c> is the type.
-      Note that since the argument is not explicitly used, we only give the type with <c>::</c> followed by the type.
-      The plottype is then set to an existing Makie type (note that capitalization).
-    </p>
-
-    <p>
-      The conversion of the user-defined type to a type of (in this case) lines is also needed.
-      For this example, we need to take a Polynomial and convert it to a pair of vectors that will be the <m>x</m>- and
-      <m>y</m>-points on the curve.
-      The following is a simple way to do this
-    </p>
-
-    <p>
-      <cd>
-        <cline>Makie.convert_arguments(S::Type{&lt;:Lines}, p::Polynomial, domain = -5..5) = Makie.convert_arguments(S, domain, x-&gt;eval(p,x))</cline>
-      </cd>
-    </p>
-
-    <p>
-      A few comments about this function.
-    </p>
-
-    <p>
-      <ul>
-        <li>
-          <p>
-            The first argument is the type of the conversion.
-            The argument <c>S</c> is a <c>Type</c>, we haven't seen this before and the type must be of type
-            <c>Lines</c>.
-            This is how Makie know when the <c>lines</c> method is called to use this function.
-          </p>
-        </li>
-
-        <li>
-          <p>
-            The second argument is the user-defined type, in this case <c>Polynomial</c>.
-            Unlike above, the argument needs a name.
-          </p>
-        </li>
-
-        <li>
-          <p>
-            The third argument is called <c>domain</c> and we give it a default value of the <c>ClosedInterval</c> type
-            of <c>-5..5</c>.
-          </p>
-        </li>
-
-        <li>
-          The right hand side is the conversion process.
-          The first argument of this is the type, <c>S</c> and then the other two arguments are what is passed to the
-          <c>lines</c> method.
-          Although there are a number of ways to do this for <c>lines</c>, since a polynomial is a mathematical
-          function, the easiest way to accomplish this is the plotting domain and a function.
-          The domain is the argument passed in and the function is the <c>eval</c>.
-        </li>
-      </ul>
-    </p>
-
-    <p>
-      Now with this type recipe in place, we can plot with the following
-    </p>
-
-    <p>
-      <cd>
-        <cline>lines(poly1, -3..3)</cline>
-      </cd>
-    </p>
-
-    <p>
-      and the result is the following plot
-    </p>
-
-    <figure xml:id="fig-poly-recipe1">
-      <caption/>
-      <image source="plots/makie/plot-recipe1.png" width="90%">
-        <shortdescription>(for accessibility)</shortdescription>
+    <figure xml:id="adv-makie-poly02">
+      <caption>Plot of the polynomial 1+2x+3x^2 using a plot recipe.</caption>
+      <image source="plots/adv-makie/poly02.png" width="75%">
+        <shortdescription>Plot of the polynomial 1+2x+3x^2 using a plot recipe.</shortdescription>
       </image>
     </figure>
 
     <p>
-      This gives the expected plot of the polynomial on the domain <m>[-3,3]</m>.
-      Since we added a default plotting domain, if we also can plot with
+      Also, we can add other plots to this with the <c>lines!</c> function.
     </p>
 
-    <p>
-      <cd>
-        <cline>lines(poly1)</cline>
-      </cd>
-    </p>
+    <program language="julia" line-numbers="yes">
+      <code>
+        fig, ax = lines(-pi..pi, x-&gt;5*cos(x), label = "cos(x)")
+        lines!(ax, -pi..pi,p, label = "1+2x+3x^2")
+        axislegend(ax)
+        fig
+      </code>
+    </program>
 
-    <p>
-      resulting in the following plot
-    </p>
-
-    <figure xml:id="fig-poly-recipe2">
-      <caption/>
-      <image source="plots/makie/plot-recipe2.png" width="90%">
-        <shortdescription>(for accessibility)</shortdescription>
+    <figure xml:id="adv-makie-poly03">
+      <caption>Plot of the polynomial 1+2x+3x^2 and y=5*cos(x) using a plot recipe.</caption>
+      <image source="plots/adv-makie/poly03.png" width="75%">
+        <shortdescription>Plot of the polynomial 1+2x+3x^2 using a plot recipe.</shortdescription>
       </image>
     </figure>
-
-    <p>
-      and notice that we didn't put in the plotting domain, however the default one of <c>-5..5</c> was used.
-    </p>
   </section>
 
   <section>
@@ -299,9 +255,9 @@
     </p>
 
     <figure xml:id="fig-poly-triangle">
-      <caption/>
-      <image source="plots/makie/triangle.png" width="90%">
-        <shortdescription>(for accessibility)</shortdescription>
+      <caption>Plot of a triangle using a type recipe.</caption>
+      <image source="plots/adv-makie/triangle.png" width="75%">
+        <shortdescription>Plot of a 3-4-5 right triangle</shortdescription>
       </image>
     </figure>
   </section>
@@ -333,7 +289,7 @@
             f::F
             a::T
             b::T
-            n::Int
+            n::Integer
             rule::Symbol
 
             function RiemannSum(f::F, a::T, b::T, n::Int, rule::Symbol) where {F,T&lt;:Real}
@@ -356,11 +312,29 @@
       </p>
 
       <p>
+        Note that this <c>struct</c> has 5 fields, <c>f, a, b, n, rule</c>.
+        The function type <c>F</c> is just a generic placeholder.
+        There are a few different ways to define a function, so this just handles everything.
+        The parameters <c>a</c> and <c>b</c> need to be a subtype of <c>Real</c> and <c>n</c> must be an <c>Integer</c>.
+        The <c>rule</c> is then either left, right or midpoint.
+      </p>
+
+      <p>
+        The inner constructor handles checking the arguments that everything is valid.
+      </p>
+
+      <p>
+        Note that there is also another constructor.
+        This is helpful if the values of <c>a</c> and <c>b</c> are of mixed types, then they get promoted to the same
+        type.
+      </p>
+
+      <p>
         Maybe make an exercise to evaluate the sum.
       </p>
     </subsection>
 
-    <subsection xml:id="subsec-">
+    <subsection xml:id="subsec-plot-recipe">
       <title>Defining a Plot Recipe</title>
 
       <p>
@@ -569,12 +543,342 @@
         </p>
 
         <figure xml:id="adv-makie-riemann-plot02">
-          <caption>Riemann Sum plot with default attributes</caption>
+          <caption>Riemann Sum plot for left endpoints and overriding some attributes.</caption>
           <image source="plots/adv-makie/riemann-plot02.png" width="75%">
-            <shortdescription>Riemann Sum plot with default attributes.</shortdescription>
+            <shortdescription>Riemann Sum plot for left endpoints and overriding some attributes.</shortdescription>
+          </image>
+        </figure>
+
+        <p>
+          As you can see from these examples that there are default attributes for the <c>riemannplot</c>, but these can
+          be overridden in a standard way.
+        </p>
+      </paragraphs>
+    </subsection>
+
+    <subsection xml:id="subsec-">
+      <title>Using a Plot Recipe in an interactive plot</title>
+
+      <p>
+        With the recipe for a <c>RiemannSum</c> defined above and using the <c>@lift</c> macro, we can build an
+        interactive plot.
+      </p>
+
+      <p>
+        Overall, the code is quite long, so we'll break it down into a few parts.
+      </p>
+
+      <paragraphs>
+        <title>String parser for Function</title>
+
+        <p>
+          We would like to enter a function to plot the Riemann Sum.
+          So first, we will examine how to parse a string as a function.
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            using DynamicExpressions.jl
+            operators = OperatorEnum(
+                binary_operators=[+, -, *, /, ^],
+                unary_operators=[sin, cos, tan, exp, log, sqrt, abs]
+            )
+
+            # 2. Helper to parse a string into a callable function of x
+            function parse_safe_func(str::AbstractString, ops::OperatorEnum)
+                expr = parse_expression(
+                    String(str);
+                    operators = ops,
+                    variable_names = ["x"],
+                    node_type = Node{Float64}
+                )
+
+                # Method 1: Vector input (for fast plotting over xs)
+                function f(xs::AbstractVector)
+                    X = reshape(collect(Float64, xs), 1, :)
+                    ys, valid = eval_tree_array(expr, X, ops)
+                    valid || error("Domain error during evaluation")
+                    return ys
+                end
+
+                # Method 2: Scalar input (for Riemann sums, root finding, integration, etc.)
+                function f(x::Real)
+                    ys, valid = eval_tree_array(expr, reshape([Float64(x)], 1, 1), ops)
+                    valid || error("Domain error during evaluation")
+                    return ys[1] # Unwrap the 1-element vector into a scalar Float64
+                end
+
+                return f
+            end
+          </code>
+        </program>
+
+        <p>
+          The crux of this function is the <c>parser_expression</c> in the
+          <url href="https://julia.pysr.ai/dynamicexpressions/stable/">DynamicExpressions.jl</url> package.
+          This takes a string and a list of operations that are valid and creates an expression of type
+          <c>Expression</c>.
+        </p>
+
+        <p>
+          Once a string is parsed to an expression, it can be evaluated with the <c>eval_tree_array</c> function that
+          can either evaluate a single value or an entire Vector.
+        </p>
+
+        <p>
+          The function presented above does both, so calling <c>parse_safe_func</c> take take either a single Number or
+          a Vector of Numbers.
+        </p>
+      </paragraphs>
+
+      <paragraphs>
+        <title>Laying out the Interactive Plot</title>
+
+        <p>
+          Using the grid layout in <xref ref="sect-layout-makie"/>, text boxes, labels and sliders, along with the axis
+          object, we can build the framework for the plot.
+          Here's the code:
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            # Build the Figure for the interactive plot: 
+            fig = Figure(size=(750, 500))
+
+            # The first row is the function and a plot button.
+            label1 = Label(fig[1, 1], "Function of x:", tellwidth=false)
+            tb_f = Textbox(fig[1, 2:4],
+                placeholder="Enter function of x (e.g., sin(x) + 0.2 * x^2)",
+                stored_string="x^2",
+                width=Relative(0.8),
+                tellwidth=false
+            )
+            button = Button(fig[1, 5], label="Plot", tellwidth=false)
+
+            # The second row is the a, b, and n for the Riemann sum.
+            label2 = Label(fig[2, 1], "a")
+            tb_a = Textbox(fig[2, 2], placeholder="Enter a value for a", stored_string="0.0", tellwidth=false)
+            label3 = Label(fig[2, 3], "b")
+            tb_b = Textbox(fig[2, 4], placeholder="Enter a value for b", stored_string="1.0", tellwidth=false)
+            sg = SliderGrid(fig[2, 5], (
+                label="n", range=1:100, startvalue=5)
+            )
+            ax = Axis(fig[3, 1:5], xlabel="x", ylabel="f(x)")
+          </code>
+        </program>
+
+        <p>
+          Along the code above is commented well, here's the important ideas.
+        </p>
+
+        <p>
+          <ul>
+            <li>
+              <p>
+                Each row is laid out.
+                Recall that each object has a <c>fig[i,j]</c>,where <c>j</c> is the row.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                The first row in a label, a textbox for the function and a button to plot.
+              </p>
+            </li>
+
+            <li>
+              The second row are labels, text boxes for the parameters <c>a</c> and <c>b</c> as well as a SliderGrid for
+              the value of <c>n</c>.
+            </li>
+
+            <li>
+              The third row is the Axis object and note that it spans 5 columns with <c>1:5</c> as the second argument
+              of <c>fig</c>.
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          If you run the code above, you will see the framework, however nothing will work.
+          We still need to provide some more code to read out all of the input and create the plot.
+          The results should look like:
+        </p>
+
+        <figure xml:id="adv-makie-rs-interactive01">
+          <caption>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</caption>
+          <image source="plots/adv-makie/RS-interactive-plot01.png" width="75%">
+            <shortdescription>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</shortdescription>
           </image>
         </figure>
       </paragraphs>
+
+      <paragraphs>
+        <title>Creating the plot</title>
+
+        <p>
+          The next step will be to parse the input and produce a plot.
+          We will combine the parsing and plotting into a function called <c>update_plot!</c> as shown below.
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            function update_plot!()
+                # Read the text boxes into variables:
+                str_f = strip(tb_f.displayed_string[])
+                str_a = strip(tb_a.displayed_string[])
+                str_b = strip(tb_b.displayed_string[])
+
+                try
+                    # Parse the strings. 
+                    a = parse(Float64, str_a)
+                    b = parse(Float64, str_b)
+                    f = parse_safe_func(str_f, operators)
+                    n = sg.sliders[1].value[]
+
+                    # Create the RiemannSum object
+                    rs = RiemannSum(f, a, b, n)
+
+                    # delete the current plot and add a new riemann plot. 
+                    empty!(ax)
+                    riemannplot!(ax, rs)
+                    autolimits!(ax)
+                    tb_f.bordercolor = :gray
+                catch e
+                    @error "Update failed" exception = (e, catch_backtrace())
+                    tb_f.bordercolor = :red
+                end
+                nothing
+            end
+          </code>
+        </program>
+
+        <p>
+          As before the code is well commented but here are some important parts:
+        </p>
+
+        <p>
+          <ul>
+            <li>
+              <p>
+                Lines 3-5 reads the textboxes and strips out any white space at the beginning or end, which can
+                sometimes mess up parsers.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Lines 9 and 10 parses the parameters <c>a</c> and <c>b</c>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 11 calls the <c>parse_safe_func</c> shown above that returns a function.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 12 gets the value of the slider.
+                Note that since we used a SliderGrid, then the <c>sliders[1]</c> is needed to get the first slider.
+                The <c>value[]</c> is used because the slider is an Observable.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 15 creates the RiemannSum object from the code at the top of this chapter.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 18 clears the axis, then Line 19 adds the RiemannSum plot.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Line 20 updates the limits on the plot if something changes.
+                And Line 21 changes the bordercolor of the function textbox back to gray.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                In the try-catch block, if there is an error, we put a red color around the function text box.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                The last line returns <c>nothing</c> because this function doesn't need to return anything.
+                Without it, it returns <c>:gray</c>, the last value of the try block.
+              </p>
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          If this function is defined with the code for the plot above, and finally add the line:
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            update_plot!()
+          </code>
+        </program>
+
+        <p>
+          If the code is run, then the plot will be created.
+          You should see:
+        </p>
+
+        <figure xml:id="adv-makie-rs-interactive02">
+          <caption>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</caption>
+          <image source="plots/adv-makie/RS-interactive-plot02.png" width="75%">
+            <shortdescription>Plot of the polynomial 1+2x+3x^3 using a plot recipe.</shortdescription>
+          </image>
+        </figure>
+
+        <p>
+          And although you can change things in the text boxes and the slider, nothing will happen until the last step.
+        </p>
+      </paragraphs>
+
+      <paragraphs>
+        <title>Making the Plot Interactive</title>
+
+        <p>
+          As we just saw, we have a nice plot, but is not interactive.
+          We have a few more lines of code to run.
+          This is just for clicking on the <q>Plot</q> button or updating the slider for <c>n</c>.
+        </p>
+
+        <program language="julia" line-numbers="yes">
+          <code>
+            on(button.clicks) do _;       update_plot!(); end
+            on(sg.sliders[1].value) do _; update_plot!(); end
+          </code>
+        </program>
+
+        <p>
+          These are the same <c>on</c> blocks we've used above.
+          They are just written on a single line mainly because they each call <c>update_plot!</c> and don't need enough
+          room.
+        </p>
+
+        <p>
+          If you add these two to the above code, then the plot should now be interactive. Try changing each of the text boxes. 
+        </p>
+      </paragraphs>
+      <exercise>
+        <statement>
+          <p>
+            We used the default value of for the type of Riemann Sum.  Add a <c>Menu</c> to the plot and read the value to determine the type of Riemann Sum.  
+          </p>
+        </statement>
+      </exercise>
     </subsection>
   </section>
 </chapter>
