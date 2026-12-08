@@ -1,48 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <chapter xml:id="ch-probability-random">
 	<title>Probability Distributions and Pseudorandom Numbers</title>
+
 	<introduction>
 		<p>
-			One big part of scientific computation is the subject of Monte Carlo
-			simulations in which random numbers are used to model some situation.
+			One big part of scientific computation is the subject of Monte Carlo simulations in which random numbers are used to
+			model some situation.
 			We'll spend the next part of this course covering this subject.
 		</p>
 
 		<p>
-			I'm sure you have some sense of what probability is, that is a way to measure the randomness of something
-			or how sure you are that something will happen.  This chapter starts with basic definitions of
-			probability and randomness and then covers both discrete and continuous probability distributions
-			and then continue with a firm mathematical description.  We will take a pause from coding to
-			build up a bit of probability background.
+			I'm sure you have some sense of what probability is, that is a way to measure the randomness of something or how sure
+			you are that something will happen.
+			This chapter starts with basic definitions of probability and randomness and then covers both discrete and continuous
+			probability distributions and then continue with a firm mathematical description.
+			We will take a pause from coding to build up a bit of probability background.
 		</p>
 	</introduction>
 
 	<section>
-		<title>Basic Defintions</title>
+		<title>Basic Definitions</title>
+
 		<p>
-			An <term>experiment</term> is something that produces outcomes.  The terminology arises
-			from scientific experiments and may produce images of chemistry labs, however, it is more
-			general than that.  An experiment may be a chemistry lab with measurements, but could be a
-			drug-effectiveness study with tens of thousands of individuals, and also may include
-			flipping a coin.
+			An <term>experiment</term> is something that produces outcomes.
+			The terminology arises from scientific experiments and may produce images of chemistry labs, however, it is more
+			general than that.
+			An experiment may be a chemistry lab with measurements, but could be a drug-effectiveness study with tens of
+			thousands of individuals, and also may include flipping a coin.
 		</p>
 
 		<definition>
 			<title>Sample Space</title>
+
 			<statement>
 				<p>
-					The <term>sample space</term> of an experiment is the set of  all possible outcomes.
+					The <term>sample space</term> of an experiment is the set of all possible outcomes.
 				</p>
 			</statement>
 		</definition>
 
 		<p>
-			In the example drug study, it may be the possible measurable levels in a blood sample
-			of whatever is being analyzed.  In the coin flip it is the set <m>\{H,T\}</m>.
+			In the example drug study, it may be the possible measurable levels in a blood sample of whatever is being analyzed.
+			In the coin flip it is the set <m>\{H,T\}</m>.
 		</p>
 
 		<example xml:id="ex-three-coins">
 			<title>Sample Space</title>
+
 			<statement>
 				<p>
 					The sample space of flipping 3 coins is
@@ -55,6 +60,7 @@
 
 		<definition>
 			<title>Event</title>
+
 			<statement>
 				<p>
 					An <term>event</term> is a subset of the sample space.
@@ -64,6 +70,7 @@
 
 		<example>
 			<title>Event</title>
+
 			<statement>
 				<p>
 					What is the event that you flip 2 heads out of 3 coins.
@@ -72,8 +79,7 @@
 
 			<solution>
 				<p>
-					If we examine the set that has 2 heads out of the set in
-					<xref ref="ex-three-coins"/>, then it is the set
+					If we examine the set that has 2 heads out of the set in <xref ref="ex-three-coins"/>, then it is the set
 				</p>
 
 				<p>
@@ -89,8 +95,8 @@
 		</example>
 
 		<p>
-			If the number of elements in a sample space is finite and denoted <m>n(S)</m>, then we
-			can find the probability that an event <m>A</m> occurs with
+			If the number of elements in a sample space is finite and denoted <m>n(S)</m>, then we can find the probability that
+			an event <m>A</m> occurs with
 		</p>
 
 		<p>
@@ -106,37 +112,40 @@
 
 	<section>
 		<title>Random Variables</title>
+
 		<p>
-			We often will need to know what the probability that an event occurs.  Because events
-			correspond to elements of the space, we often examine how every element in the sample
-			space behaves in some way.
+			We often will need to know what the probability that an event occurs.
+			Because events correspond to elements of the space, we often examine how every element in the sample space behaves in
+			some way.
 		</p>
 
 		<definition>
-			<title></title>
+			<title/>
 			<statement>
 				<p>
-					A <term>random variable</term> is a function from the sample space <m>S</m> to some
-					real number.
+					A <term>random variable</term> is a function from the sample space <m>S</m> to some real number.
 				</p>
 			</statement>
 		</definition>
 
 		<example>
-			<title></title>
+			<title/>
 			<statement>
 				<p>
-					Let's consider a six-sided die.  The sample space is
+					Let's consider a six-sided die.
+					The sample space is
 				</p>
 
 				<p>
 					<md>
-						S=\{\text{\drawdie{1}},\text{\drawdie{2}},\text{\drawdie{3}},\text{\drawdie{4}},\text{\drawdie{5}},\text{\drawdie{6}}\}.
+						S=\{1,2,3,4,5,6\}.
 					</md>
 				</p>
 
 				<p>
-					Let <m>X</m> be the number of dots on each die.  Since <m>X</m> is a function from the sample space to the integers (subset of the reals), <m>X</m> is a random variable.
+					Let <m>X</m> be the number of dots on each die.
+					Since <m>X</m> is a function from the sample space to the integers (subset of the reals), <m>X</m> is a random
+					variable.
 				</p>
 			</statement>
 		</example>
@@ -144,8 +153,7 @@
 		<example>
 			<statement>
 				<p>
-					Let the sample space be that of the 3 coin flips from
-					<xref ref="ex-three-coins"/>.
+					Let the sample space be that of the 3 coin flips from <xref ref="ex-three-coins"/>.
 					Let <m>X</m> be the number of <m>H</m> in each coin flip.
 				</p>
 			</statement>
@@ -154,9 +162,9 @@
 		<example>
 			<statement>
 				<p>
-					Consider an experiment in which the amount of rain (in either inches or cm) is
-					measured in your hometown on a given day.  The sample space is
-					<m>\{ x \geq 0 \; | \; x \in \mathbb{R}\}</m> or nonnegative real numbers.
+					Consider an experiment in which the amount of rain (in either inches or cm) is measured in your hometown on a given
+					day.
+					The sample space is <m>\{ x \geq 0 \; | \; x \in \mathbb{R}\}</m> or nonnegative real numbers.
 					A random variable for this could simply be the amount of rain in the day.
 				</p>
 			</statement>
@@ -165,38 +173,36 @@
 
 	<section>
 		<title>Discrete Random Variables</title>
+
 		<introduction>
 			<p>
-				A set is <term>discrete</term> if it either contains finite number of elements or
-				if the number of elements are infinite, they can be ordered (technically mapped
-				to the natural numbers).  This is important because if the sample space is
-				discrete or not will determine how we treat the probabilities.  A random variable
-				is <term>discrete</term> if the sample space is discrete.  The examples above with
-				the coin flip (either 1 or 3 coins) and the dice are examples of discrete random
-				variables.  The random variable in Example \ref{ex:rain} is not.
+				A set is <term>discrete</term> if it either contains finite number of elements or if the number of elements are
+				infinite, they can be ordered (technically mapped to the natural numbers).
+				This is important because if the sample space is discrete or not will determine how we treat the probabilities.
+				A random variable is <term>discrete</term> if the sample space is discrete.
+				The examples above with the coin flip (either 1 or 3 coins) and the dice are examples of discrete random variables.
+				The random variable in Example \ref{ex:rain} is not.
 			</p>
 
 			<definition>
 				<statement>
 					<p>
-						If a random variable is discrete, that is, the underlying sample space is discrete,
-						the <term>probability distribution</term> or <term>probability density function</term>
-						or pdf is a function <m>f(x)</m> defined by <m>p(x) = P(X=x)</m> for all
-						<m>x \in S</m>, the sample space.
+						If a random variable is discrete, that is, the underlying sample space is discrete, the
+						<term>probability distribution</term> or <term>probability density function</term> or pdf is a function
+						<m>f(x)</m> defined by <m>p(x) = P(X=x)</m> for all <m>x \in S</m>, the sample space.
 					</p>
 				</statement>
 			</definition>
 
 			<p>
-				More colloquially, the probability density function gives the probability of every
-				outcome in the sample space.
+				More colloquially, the probability density function gives the probability of every outcome in the sample space.
 			</p>
 
 			<example>
 				<statement>
 					<p>
-						Consider the six-sided die. If the die is fair then the probability of
-						each die coming up are the same.
+						Consider the six-sided die.
+						If the die is fair then the probability of each die coming up are the same.
 					</p>
 
 					<p>
@@ -209,31 +215,49 @@
 						We can plot the distribution <m>p(x)</m> with
 					</p>
 
-					<p>
-						<cd>
-						<cline>using Plots</cline>
-						<cline>bar(1:6, [1/6 for i=1:6], legend=false)</cline>
-						</cd>
-					</p>
+					<program language="julia">
+						<code>
+							barplot(1:6, [1/6 for i=1:6])
+						</code>
+					</program>
 
 					<p>
 						which results in the plot
 					</p>
 
 					<figure xml:id="fig-die-dist">
-						<caption></caption>
-						<image source="plots/prob-random/die-dist.png">
+						<caption/>
+						<image source="plots/prob-random/die-dist.png" width="75%">
 							<shortdescription>(for accessibility)</shortdescription>
 						</image>
 					</figure>
 				</statement>
 			</example>
 
+			<note>
+				<p>
+					Plots in this and later chapters will be done using Makie, generally CairoMakie.
+					To ensure everything is setup correctly at the top of your file/notebook, add the lines:
+				</p>
+
+				<program language="julia" line-numbers="yes">
+					<code>
+						using CairoMakie
+						CairoMakie.activate!()
+						Makie.inline!(true)
+					</code>
+				</program>
+
+				<p>
+					You can also create these with the <c>Plots.jl</c> package, but the syntax will be different.
+				</p>
+			</note>
+
 			<example>
 				<statement>
 					<p>
-						Find the probability distribution of a 3-coin flip experiment, where
-						<m>X</m> is the number of heads.  Assume the coin is fair.
+						Find the probability distribution of a 3-coin flip experiment, where <m>X</m> is the number of heads.
+						Assume the coin is fair.
 					</p>
 				</statement>
 
@@ -250,25 +274,25 @@
 						We can plot distribution with
 					</p>
 
-					<p>
-						<cd>
-						<cline>using Plots</cline>
-						<cline>bar(0:3, [1/8,3/8,3/8,1/8], legend=false)</cline>
-						</cd>
-					</p>
-          <figure xml:id="fig-three-coin-dist">
-            <caption></caption>
-            <image source="plots/prob-random/three-coin-dist.png">
-              <shortdescription>(for accessibility)</shortdescription>
-            </image>
-          </figure>
+					<program language="julia" line-numbers="yes">
+						<code>
+							barplot(0:3, [1/8,3/8,3/8,1/8])
+						</code>
+					</program>
 
+					<figure xml:id="fig-three-coin-dist">
+						<caption/>
+						<image source="plots/prob-random/three-coin-dist.png">
+							<shortdescription>(for accessibility)</shortdescription>
+						</image>
+					</figure>
 				</solution>
 			</example>
 		</introduction>
 
 		<subsection>
 			<title>Properties of a discrete probability distribution</title>
+
 			<p>
 				A function let <m>x_i</m> be the domain of a discrete random variable.
 				The function <m>p(x)</m> is a probability density function if
@@ -293,17 +317,16 @@
 			<example>
 				<statement>
 					<p>
-						Consider rolling two fair dice and let <m>X</m>, the random variable be
-						the sum of the number of dots on the dice. Find the probability density function.
+						Consider rolling two fair dice and let <m>X</m>, the random variable be the sum of the number of dots on the dice.
+						Find the probability density function.
 					</p>
 				</statement>
 
 				<solution>
 					<p>
 						Think about the two dice have different colors, a red die and a green die.
-						Since each die have 6 outcomes, there are <m>6^2=36</m> different outcomes
-						and here are all the possible rolls (where the first number is the roll on
-						the red die and the second number is the number on the green die).
+						Since each die have 6 outcomes, there are <m>6^2=36</m> different outcomes and here are all the possible rolls
+						(where the first number is the roll on the red die and the second number is the number on the green die).
 					</p>
 
 					<p>
@@ -319,10 +342,11 @@
 
 					<p>
 						Now to find <m>p(x)</m>, we need to determine the probability of each of sum of the dice.
-						The values of <m>x</m> can be any integer 2 through 12 and then the probability is the number
-						of the sum over 36.  For example, <m>p(2)=1/36</m> is because the only way to get a 2 is
-						with the results (1,1).  The value of <m>p(3)=2/36</m> because one can get 3 with a
-						(1,2) or a (2,1).  This logic continues for all values from 2 to 12.  The values of <m>p(x)</m> are
+						The values of <m>x</m> can be any integer 2 through 12 and then the probability is the number of the sum over 36.
+						For example, <m>p(2)=1/36</m> is because the only way to get a 2 is with the results (1,1).
+						The value of <m>p(3)=2/36</m> because one can get 3 with a (1,2) or a (2,1).
+						This logic continues for all values from 2 to 12.
+						The values of <m>p(x)</m> are
 					</p>
 
 					<p>
@@ -338,16 +362,16 @@
 
 					<p>
 						<cd>
-						<cline>bar(2:12,[(6-abs(i-7))/36 for i=2:12], xticks=2:12, legend=false)</cline>
+							<cline>bar(2:12,[(6-abs(i-7))/36 for i=2:12], xticks=2:12, legend=false)</cline>
 						</cd>
 					</p>
 
-          <figure xml:id="fig-two-dice-dist">
-            <caption></caption>
-            <image source="plots/prob-random/two-dice-dist.png">
-              <shortdescription>(for accessibility)</shortdescription>
-            </image>
-          </figure>
+					<figure xml:id="fig-two-dice-dist">
+						<caption/>
+						<image source="plots/prob-random/two-dice-dist.png">
+							<shortdescription>(for accessibility)</shortdescription>
+						</image>
+					</figure>
 				</solution>
 			</example>
 		</subsection>
@@ -355,13 +379,13 @@
 
 	<section>
 		<title>Continuous Probability</title>
+
 		<introduction>
 			<p>
-				If a random variable is not discrete it is called a <term>continuous random variable</term>
-				and generally occurs if the values it takes on are subsets of the real line.
-				Let's consider a set <m>A=\{x \; | \; 0 \leq x \leq 1\}</m> or all real
-				numbers between 0 and 1. Events are still subsets of the set <m>A</m>,
-				however the probability that events occur is the fraction of the set.
+				If a random variable is not discrete it is called a <term>continuous random variable</term> and generally occurs if
+				the values it takes on are subsets of the real line.
+				Let's consider a set <m>A=\{x \; | \; 0 \leq x \leq 1\}</m> or all real numbers between 0 and 1.
+				Events are still subsets of the set <m>A</m>, however the probability that events occur is the fraction of the set.
 			</p>
 
 			<example>
@@ -397,9 +421,10 @@
 
 		<subsection>
 			<title>The Calculus of Continuous Probabilities</title>
+
 			<p>
-				The probability distribution function or <term>pdf</term> is a function,
-				<m>f</m> defined on a set <m>S</m> with the following properties:
+				The probability distribution function or <term>pdf</term> is a function, <m>f</m> defined on a set <m>S</m> with the
+				following properties:
 			</p>
 
 			<p>
@@ -411,10 +436,10 @@
 
 			<p>
 				where the set <m>S</m> is generally a real interval or the infinite or semi-infinite line.
-				The first property ensures that probability will always be positive and the second
-				property ensures that probabilities are at most 1 and only 1 with the entire set.
-				Also, if <m>f</m> is a continuous pdf, then the probability that a random variable
-				<m>X</m> takes on a value in the set <m>A</m> is
+				The first property ensures that probability will always be positive and the second property ensures that
+				probabilities are at most 1 and only 1 with the entire set.
+				Also, if <m>f</m> is a continuous pdf, then the probability that a random variable <m>X</m> takes on a value in the
+				set <m>A</m> is
 			</p>
 
 			<p>
@@ -426,10 +451,11 @@
 
 		<subsection>
 			<title>Cumulative Distribution Functions</title>
+
 			<p>
-				Another helpful function of random variables is that of the
-				<term>cumulative distribution function</term> or cdf for a given pdf,
-				<m>f(x)</m>.  Denote <m>F(x)</m>, the cdf, which is defined as
+				Another helpful function of random variables is that of the <term>cumulative distribution function</term> or cdf for
+				a given pdf, <m>f(x)</m>.
+				Denote <m>F(x)</m>, the cdf, which is defined as
 			</p>
 
 			<p>
@@ -439,15 +465,15 @@
 			</p>
 
 			<p>
-				or simply the antiderivative. Graphically, if we have a function <m>f</m> as
-				shown below, then <m>F(x)</m> represents the area under the curve to the right
-				of the value <m>x</m>.
+				or simply the antiderivative.
+				Graphically, if we have a function <m>f</m> as shown below, then <m>F(x)</m> represents the area under the curve to
+				the right of the value <m>x</m>.
 			</p>
 
 			<figure xml:id="fig-pdf">
 				<caption>Area under a probability density function.</caption>
 				<image width="60%">
-					<shortdescription></shortdescription>
+					<shortdescription/>
 					<latex-image>
 					<![CDATA[
 					\begin{tikzpicture}
@@ -468,7 +494,8 @@
 
 			<remark>
 				<p>
-					Let <m>F(x)</m> be a cdf where <m>f(x)</m> is the given pdf of the random variable <m>X</m>.  The probability can be found using
+					Let <m>F(x)</m> be a cdf where <m>f(x)</m> is the given pdf of the random variable <m>X</m>.
+					The probability can be found using
 				</p>
 
 				<p>
@@ -481,8 +508,10 @@
 
 		<subsection>
 			<title>Inverse Cumulative Distribution Functions</title>
+
 			<p>
-				There are many nice properties of <m>F(x)</m>, the cdf.  We know:
+				There are many nice properties of <m>F(x)</m>, the cdf.
+				We know:
 			</p>
 
 			<p>
@@ -514,8 +543,11 @@
 			</p>
 
 			<p>
-				where some of these properties are explored in the exercises. The last 2 properties  above result give that the function <m>F(x)</m> is one-to-one and therefore has an inverse.  The function <m>F^{-1}(x)</m> is called the inverse cumulative distribution function.
-				The section above, showed the importance of evaluating a cdf for probabilities.  That is given
+				where some of these properties are explored in the exercises.
+				The last 2 properties above result give that the function <m>F(x)</m> is one-to-one and therefore has an inverse.
+				The function <m>F^{-1}(x)</m> is called the inverse cumulative distribution function.
+				The section above, showed the importance of evaluating a cdf for probabilities.
+				That is given
 			</p>
 
 			<p>
@@ -525,13 +557,15 @@
 			</p>
 
 			<p>
-				evaluating <m>F(a)</m> for a given value of <m>a</m>.  We will see that it is just as important to solve <m>F(x)=p</m> for <m>x</m>.  This corresponds to the same plot as above:
+				evaluating <m>F(a)</m> for a given value of <m>a</m>.
+				We will see that it is just as important to solve <m>F(x)=p</m> for <m>x</m>.
+				This corresponds to the same plot as above:
 			</p>
 
 			<figure xml:id="fig-pdf-2">
-				<caption></caption>
+				<caption/>
 				<image width="60%">
-					<shortdescription></shortdescription>
+					<shortdescription/>
 					<latex-image>
 					<![CDATA[
 					\begin{tikzpicture}
@@ -548,8 +582,8 @@
 			</figure>
 
 			<p>
-				where given a value of <m>p</m>, we are seeking <m>x</m>.  Since <m>F(x)=p</m>,
-				we also write <m>x=F^{-1}(p)</m>.
+				where given a value of <m>p</m>, we are seeking <m>x</m>.
+				Since <m>F(x)=p</m>, we also write <m>x=F^{-1}(p)</m>.
 				The function <m>F^{-1}(x)</m> have the properties:
 			</p>
 
@@ -577,11 +611,12 @@
 
 	<section>
 		<title>Standard Continuous Distributions</title>
+
 		<subsection>
 			<title>Uniform Distribution</title>
+
 			<p>
-				The example above at the top of the previous section was an example of a
-				uniform distribution with pdf:
+				The example above at the top of the previous section was an example of a uniform distribution with pdf:
 			</p>
 
 			<p>
@@ -604,8 +639,8 @@
 			</p>
 
 			<p>
-				so the property in <xref ref="eq-prob-is-one"/> is satisfied.  Also
-				if the set <m>X</m> is defined as above as
+				so the property in <xref ref="eq-prob-is-one"/> is satisfied.
+				Also if the set <m>X</m> is defined as above as
 			</p>
 
 			<p>
@@ -629,9 +664,9 @@
 			</p>
 
 			<figure xml:id="fig-uniform">
-				<caption></caption>
+				<caption/>
 				<image width="60%">
-					<shortdescription></shortdescription>
+					<shortdescription/>
 					<latex-image>
 					<![CDATA[
 					\begin{tikzpicture}[scale=2]
@@ -648,8 +683,8 @@
 			<exercise>
 				<statement>
 					<p>
-						Find the pdf of a uniform distribution that is a positive constant
-						<m>c</m> on <m>a \leq x \leq b</m> and 0 elsewhere.
+						Find the pdf of a uniform distribution that is a positive constant <m>c</m> on <m>a \leq x \leq b</m> and 0
+						elsewhere.
 						Note, you must find the value of <m>c</m> so the pdf satisfies <xref ref="eq-prob-is-one"/>.
 					</p>
 				</statement>
@@ -658,16 +693,17 @@
 
 		<subsection>
 			<title>The Normal Distribution</title>
+
 			<p>
-				Probably<fn>No pun intended.</fn> the most important continuous distribution is
-				the normal distribution (also known as the bell curve) which is symmetric about
-				some center value and tapers off to zero in both directions.  An example is:
+				Probably<fn>No pun intended.</fn> the most important continuous distribution is the normal distribution (also known
+				as the bell curve) which is symmetric about some center value and tapers off to zero in both directions.
+				An example is:
 			</p>
 
 			<figure xml:id="fig-normal">
-				<caption></caption>
+				<caption/>
 				<image xml:id="im-normal" width="60%">
-					<shortdescription></shortdescription>
+					<shortdescription/>
 					<latex-image>
 					<![CDATA[ \begin{tikzpicture}
 					\draw[->] (-3.5,0) -- (3.5,0) node [above right] {$x$};
@@ -681,9 +717,9 @@
 			</figure>
 
 			<p>
-				The shape of the normal distribution has two important parameters, the mean,
-				<m>\mu</m>, which is the line of symmetry and the standard deviation,
-				<m>\sigma</m> which determines how spread out it is.  The functional form of the pdf is
+				The shape of the normal distribution has two important parameters, the mean, <m>\mu</m>, which is the line of
+				symmetry and the standard deviation, <m>\sigma</m> which determines how spread out it is.
+				The functional form of the pdf is
 			</p>
 
 			<p>
@@ -696,13 +732,14 @@
 
 	<section>
 		<title>Pseudo Random Number Generator</title>
+
 		<introduction>
 			<p>
 				In the next few chapters of the text, we will solving problems with random numbers.
-				Thus far, we talked about flipping coins and rolling dice and we will also see about
-				drawing cards from a shuffled deck.  Since each of these is a physical process,
-				we can't directly do them, however, we will simulate them with random numbers,
-				and technically on a computer we will use a pseudorandom number generator.
+				Thus far, we talked about flipping coins and rolling dice and we will also see about drawing cards from a shuffled
+				deck.
+				Since each of these is a physical process, we can't directly do them, however, we will simulate them with random
+				numbers, and technically on a computer we will use a pseudorandom number generator.
 			</p>
 			<!-- %
 			%\href{https://en.wikipedia.org/wiki/Pseudorandom_number_generator}{The
@@ -713,26 +750,25 @@
 			%this in general term since you'd need a significant mathematical
 			%background. -->
 			<p>
-				A pseudo-random number generator is a function or procedure that produces a sequence
-				of numbers that behave like random numbers. Let's examine what this means
-				in terms of the discrete probability with discrete probability space
-				<m>S=\{1,2,3,4,5,6\}</m> which would generate a simulation of rolling a
-				single fair die.
-				If a pseudo-random number generator produces a sequence from this set
-				then the sequence should have the following property:
+				A pseudo-random number generator is a function or procedure that produces a sequence of numbers that behave like
+				random numbers.
+				Let's examine what this means in terms of the discrete probability with discrete probability space
+				<m>S=\{1,2,3,4,5,6\}</m> which would generate a simulation of rolling a single fair die.
+				If a pseudo-random number generator produces a sequence from this set then the sequence should have the following
+				property:
 			</p>
 
 			<p>
 				<ul>
 					<li>
 						<p>
-							If the event <m>X=\{i\}</m> for any <m>i</m> between 1 and 6, then
-							<m>P(X)\approx 1/6</m>. And by approximately, as the sequence gets
-							larger, the approximation becomes closer to 1/6.
+							If the event <m>X=\{i\}</m> for any <m>i</m> between 1 and 6, then <m>P(X)\approx 1/6</m>.
+							And by approximately, as the sequence gets larger, the approximation becomes closer to 1/6.
 						</p>
 
 						<p>
-							Is this enough? No, the sequence
+							Is this enough?
+							No, the sequence
 						</p>
 
 						<p>
@@ -742,15 +778,14 @@
 						</p>
 
 						<p>
-							satisfies the above property, but I don't think anyone would consider
-							this random. Another property would be:
+							satisfies the above property, but I don't think anyone would consider this random.
+							Another property would be:
 						</p>
 					</li>
 
 					<li>
 						<p>
-							If we know the sequence <m>\{a_1,a_2,a_3,\ldots,a_n\}</m> then we can't
-							predict the next number <m>a_{n+1}</m>.
+							If we know the sequence <m>\{a_1,a_2,a_3,\ldots,a_n\}</m> then we can't predict the next number <m>a_{n+1}</m>.
 						</p>
 					</li>
 				</ul>
@@ -758,9 +793,9 @@
 
 			<p>
 				This is obviously violated in the sequence above.
-				A little more technical definition of a sequence of pseudo-random
-				numbers Let\\ <m>(a_1,a_2,a_3, \ldots)</m> be a random sequence. Typically we
-				mean the following properties need to hold:
+				A little more technical definition of a sequence of pseudo-random numbers Let\\ <m>(a_1,a_2,a_3, \ldots)</m> be a
+				random sequence.
+				Typically we mean the following properties need to hold:
 			</p>
 
 			<p>
@@ -773,16 +808,14 @@
 
 					<li>
 						<p>
-							Take <m>N</m> random numbers and let <m>s_n</m> be the number of times the
-							number <m>n</m> occurs. The fraction <m>s_n/N</m> should go to 1/6 in the
-							limit as <m>n\rightarrow \infty</m>.
+							Take <m>N</m> random numbers and let <m>s_n</m> be the number of times the number <m>n</m> occurs.
+							The fraction <m>s_n/N</m> should go to 1/6 in the limit as <m>n\rightarrow \infty</m>.
 						</p>
 					</li>
 
 					<li>
 						<p>
-							Knowing the sequence <m>s_1, s_2, \ldots, s_k</m> does not allow us to
-							predict <m>s_{k+1}</m>
+							Knowing the sequence <m>s_1, s_2, \ldots, s_k</m> does not allow us to predict <m>s_{k+1}</m>
 						</p>
 					</li>
 				</ol>
@@ -804,97 +837,100 @@
 
 		<subsection>
 			<title>Seeds and Pseudorandom Numbers</title>
-			<p>
-				For pseudorandom numbers, the third condition above is not true.
-				In fact, there is a function that generates the next number in the sequence or
-        there is a
-        function <m>F</m> such that <m>s_{n+1}=F(s_n)</m>, however, it is not evident
-        that there is such a function.  Because pseudorandom numbers are generated with
-        a function, it needs a number to determine the next one.  This starting number
-        is often chosen using the current date/time, however, you can set this, called
-        the seed. In julia, we can set the seed with the <c>Random.seed!</c> function.
-			</p>
 
 			<p>
-				<cd>
-				<cline>using Random</cline>
-				<cline>Random.seed!(1234)</cline>
-				</cd>
+				For pseudorandom numbers, the third condition above is not true.
+				In fact, there is a function that generates the next number in the sequence or there is a function <m>F</m> such
+				that <m>s_{n+1}=F(s_n)</m>, however, it is not evident that there is such a function.
+				Because pseudorandom numbers are generated with a function, it needs a number to determine the next one.
+				This starting number is often chosen using the current date/time, however, you can set this, called the seed.
+				In julia, we can set the seed with the <c>Random.seed!</c> function.
 			</p>
+
+			<program language="julia">
+				<code>
+				using Random
+				Random.seed!(1234)
+				</code>
+			</program>
 
 			<p>
 				and any positive integer can be set here.
-				Note: you don't need to set the seed for random numbers.  It is useful in the case of writing a book in which you hope that the readers will follow along.  In this case, everything should be randomly generated in an identical way.
+				Note: you don't need to set the seed for random numbers.
+				It is useful in the case of writing a book in which you hope that the readers will follow along.
+				In this case, everything should be randomly generated in an identical way.
 			</p>
 		</subsection>
 
 		<subsection>
-			<title>Using Julia to simulate the rolling of a	die</title>
-			<p>
-				First, the main commands that are built-in to Julia are listed in the
-				<url href="https://docs.julialang.org/en/latest/stdlib/Random/#Random-Numbers-1" visual="">Julia Manual for Random Numbers</url>. We can generate 10 random numbers between 1
-				and 6 using
-			</p>
+			<title>Using Julia to simulate the rolling of a die</title>
 
 			<p>
-				<cd>
-          <cline>S=rand(1:6,10)</cline>
-				</cd>
+				First, the main commands that are built-in to Julia are listed in the
+				<url href="https://docs.julialang.org/en/latest/stdlib/Random/#Random-Numbers-1" visual="">Julia Manual for Random Numbers</url>.
+				We can generate 10 random numbers between 1 and 6 using
 			</p>
+
+			<program language="julia">
+				<code>
+					S=rand(1:6,10)
+				</code>
+			</program>
 
 			<p>
 				which returns the array <c>[2, 4, 2, 6, 3, 3, 6, 5, 3, 5] </c>.
 			</p>
 
 			<p>
-				Notice that if you rerun the command, you'll get a different
-				sequence of random numbers. We can check that this is doing what we
-				expect by checking the probability that we get a 1 (or any other
-				number).
+				Notice that if you rerun the command, you'll get a different sequence of random numbers.
+				We can check that this is doing what we expect by checking the probability that we get a 1 (or any other number).
 			</p>
 		</subsection>
 
 		<subsection>
 			<title>Coin flips in Julia</title>
-			<p>
-				We can flip coins by selecting a random boolean.  For example, the
-				following will simulate 10 coin flips.
-			</p>
 
 			<p>
-				<cd>
-          <cline>coins=rand(Bool,10)</cline>
-				</cd>
+				We can flip coins by selecting a random boolean.
+				For example, the following will simulate 10 coin flips.
 			</p>
 
-			<p>
-				which returns the array <c>[0, 0, 0, 1, 1, 0, 1, 0, 1, 0]</c>
-				This is a boolean <c>Vector</c>, note the <c>Bool</c> at the beginning.
-        The 1s represent true and 0, false for compactness.
-				Generally, as we did above, we will flip multiple coins and ask questions
-        about the number of heads.  We will examine this in the next chapter.
-				If we are interested in unfair coin flips, we can choose randomly from an
-        array where the unfair balance is known.  For example,
-			</p>
+			<program language="julia">
+				<code>
+					coins=rand(Bool,10)
+				</code>
+			</program>
 
 			<p>
-				<cd>
-          <cline>rand([false,false,false,true,true],10)</cline>
-				</cd>
+				which returns the array <c>[0, 0, 0, 1, 1, 0, 1, 0, 1, 0]</c> This is a boolean <c>Vector</c>, note the <c>Bool</c>
+				at the beginning.
+				The 1s represent true and 0, false for compactness.
+				Generally, as we did above, we will flip multiple coins and ask questions about the number of heads.
+				We will examine this in the next chapter.
+				If we are interested in unfair coin flips, we can choose randomly from an array where the unfair balance is known.
+				For example,
 			</p>
 
+			<program language="julia">
+				<code>
+					rand([false,false,false,true,true],10)
+				</code>
+			</program>
+
 			<p>
-				gives 10 coin flips or the array <c>[0 ,0 ,0 ,1 ,1 ,1 ,1 ,1 ,0 ,0]</c>
-				as a weighted coin where <m>P(H)=2/5</m> and <m>P(T)=3/5</m>.
+				gives 10 coin flips or the array <c>[0 ,0 ,0 ,1 ,1 ,1 ,1 ,1 ,0 ,0]</c> as a weighted coin where <m>P(H)=2/5</m> and
+				<m>P(T)=3/5</m>.
 			</p>
 		</subsection>
 
 		<subsection>
 			<title>Floating Point random numbers</title>
+
 			<p>
-				For continuous random variable, like the uniform distribution or the Normal distribution, there are some different properties of the pseudo random number generate.  Assume that the floating point number is in the range
-				<m>0 &lt; x &lt; 1</m>. Then the sequence <m>(a_1,a_2,a_3, \ldots)</m> is random
-				if
+				For continuous random variable, like the uniform distribution or the Normal distribution, there are some different
+				properties of the pseudo random number generate.
+				Assume that the floating point number is in the range <m>0 &lt; x &lt; 1</m>.
+				Then the sequence <m>(a_1,a_2,a_3, \ldots)</m> is random if
 			</p>
 
 			<p>
@@ -917,122 +953,124 @@
 				To generate an array of 20 random numbers distributed uniformly on <m>[0,1)</m>, type
 			</p>
 
-			<p>
-				<cd>
-          <cline>S=rand(20)</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					S=rand(20)
+				</code>
+			</program>
 
 			<p>
 				which returns
 			</p>
-      <p>
-        <cd>
-          <cline>20-element Vector{Float64}:</cline>
-          <cline>  0.3020595409518265</cline>
-          <cline>  0.05842018425830109</cline>
-          <cline>  0.20552381705814504</cline>
-          <cline>  0.7079246996200363</cline>
-          <cline>  0.41775698944882156</cline>
-          <cline>  0.22721762712581473</cline>
-          <cline>  0.7836312465908486</cline>
-          <cline>  0.20071380866783706</cline>
-          <cline>  0.6020380841683062</cline>
-          <cline>  0.5653680870733934</cline>
-          <cline>  0.7008893474454004</cline>
-          <cline>  0.4527965951678993</cline>
-          <cline>  0.13067526601187207</cline>
-          <cline>  0.4578870482605456</cline>
-          <cline>  0.6665192594508963</cline>
-          <cline>  0.5008741327606322</cline>
-          <cline>  0.8106990681415074</cline>
-          <cline>  0.46484850303763725</cline>
-          <cline>  0.9770123967639948</cline>
-          <cline>  0.5001612179097075</cline>
-        </cd>
-      </p>
+
+			<p>
+				<cd>
+					<cline>20-element Vector{Float64}:</cline>
+					<cline>  0.3020595409518265</cline>
+					<cline>  0.05842018425830109</cline>
+					<cline>  0.20552381705814504</cline>
+					<cline>  0.7079246996200363</cline>
+					<cline>  0.41775698944882156</cline>
+					<cline>  0.22721762712581473</cline>
+					<cline>  0.7836312465908486</cline>
+					<cline>  0.20071380866783706</cline>
+					<cline>  0.6020380841683062</cline>
+					<cline>  0.5653680870733934</cline>
+					<cline>  0.7008893474454004</cline>
+					<cline>  0.4527965951678993</cline>
+					<cline>  0.13067526601187207</cline>
+					<cline>  0.4578870482605456</cline>
+					<cline>  0.6665192594508963</cline>
+					<cline>  0.5008741327606322</cline>
+					<cline>  0.8106990681415074</cline>
+					<cline>  0.46484850303763725</cline>
+					<cline>  0.9770123967639948</cline>
+					<cline>  0.5001612179097075</cline>
+				</cd>
+			</p>
 		</subsection>
 	</section>
 
 	<section>
 		<title>The Normal Distribution</title>
+
 		<p>
 			The normal distribution is the most important continuous distributions.
 			We can investigate it with the <c>Distributions</c> package in julia:
 		</p>
 
-		<p>
-			<cd>
-			<cline>using Distributions</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				using Distributions
+			</code>
+		</program>
 
 		<p>
 			To produce a standard normal (mean of 0, standard deviation of 1),
 		</p>
 
-		<p>
-			<cd>
-			<cline>std_normal = Normal()</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				std_normal = Normal()
+			</code>
+		</program>
 
 		<p>
-			which returns <c>Normal{Float64}(μ=0.0, σ=1.0)</c> and notice the mean
-        and standard deviation are what we expect.
-        Other means and standard deviations can be found by adding arguments.
+			which returns <c>Normal{Float64}(μ=0.0, σ=1.0)</c> and notice the mean and standard deviation are what we expect.
+			Other means and standard deviations can be found by adding arguments.
 			We can plot the normal distribution with
 		</p>
 
-		<p>
-			<cd>
-			<cline>using StatsPlots</cline>
-			<cline>plot(std_normal)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				lines(std_normal)
+			</code>
+		</program>
 
-    <figure xml:id="fig-std-normal">
-      <caption></caption>
-      <image source="plots/prob-random/std-normal.png">
-        <shortdescription>(for accessibility)</shortdescription>
-      </image>
-    </figure>
+		<figure xml:id="fig-std-normal">
+			<caption/>
+			<image source="plots/prob-random/std-normal.png" width="75%">
+				<shortdescription>(for accessibility)</shortdescription>
+			</image>
+		</figure>
 
 		<p>
 			To generate an array of normally distributed values,
 		</p>
 
-		<p>
-			<cd>
-			<cline>random_normals = rand(std_normal,10)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				random_normals = rand(std_normal,10)
+			</code>
+		</program>
 
 		<p>
 			returns
 		</p>
-    <p>
-      <cd>
-        <cline>10-element Vector{Float64}:</cline>
-        <cline>  2.121560382124172</cline>
-        <cline> -0.26224077844309135</cline>
-        <cline>  0.3455010838287982</cline>
-        <cline>  0.44394906831563774</cline>
-        <cline>  0.44133351371484625</cline>
-        <cline> -1.3397752732187238</cline>
-        <cline>  0.21507132788419303</cline>
-        <cline>  0.28927403687088354</cline>
-        <cline> -0.6365687810422291</cline>
-        <cline> -0.8196796137020412</cline>
-      </cd>
-    </p>
+
+		<p>
+			<cd>
+				<cline>10-element Vector{Float64}:</cline>
+				<cline>  2.121560382124172</cline>
+				<cline> -0.26224077844309135</cline>
+				<cline>  0.3455010838287982</cline>
+				<cline>  0.44394906831563774</cline>
+				<cline>  0.44133351371484625</cline>
+				<cline> -1.3397752732187238</cline>
+				<cline>  0.21507132788419303</cline>
+				<cline>  0.28927403687088354</cline>
+				<cline> -0.6365687810422291</cline>
+				<cline> -0.8196796137020412</cline>
+			</cd>
+		</p>
 	</section>
 
 	<section>
 		<title>Other Distributions</title>
+
 		<p>
-			Julia has many other distributions available in the <c>Distributions</c>
-			package and the best place to start is at the <url href="https://juliastats.org/Distributions.jl/stable/" visual="">Distributions package website</url>
+			Julia has many other distributions available in the <c>Distributions</c> package and the best place to start is at
+			the <url href="https://juliastats.org/Distributions.jl/stable/" visual="">Distributions package website</url>
 		</p>
 	</section>
 </chapter>
