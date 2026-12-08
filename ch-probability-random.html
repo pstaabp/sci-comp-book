@@ -36,7 +36,7 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.57"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.57"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.58"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.58"></script><!--** eBookCongig is necessary to configure interactive       **-->
 <!--** Runestone components to run locally in reader's browser **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
@@ -536,7 +536,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-chapter contains-active">
 <div class="toc-title-box"><a href="ch-probability-random.html" class="internal"><span class="codenumber">19</span> <span class="title">Probability Distributions and Pseudorandom Numbers</span></a></div>
 <ul class="structural toc-item-list active" id="ptx-toc-group-ch-probability-random">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-3" class="internal"><span class="codenumber">19.1</span> <span class="title">Basic Defintions</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-3" class="internal"><span class="codenumber">19.1</span> <span class="title">Basic Definitions</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-4" class="internal"><span class="codenumber">19.2</span> <span class="title">Random Variables</span></a></div></li>
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-5" class="internal"><span class="codenumber">19.3</span> <span class="title">Discrete Random Variables</span></a></div>
@@ -561,7 +561,7 @@ eBookConfig.enable_chatcodes =  false;
 <div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8" class="internal"><span class="codenumber">19.6</span> <span class="title">Pseudo Random Number Generator</span></a></div>
 <ul id="ptx-toc-group-ch-probability-random-8" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8-3" class="internal"><span class="codenumber">19.6.1</span> <span class="title">Seeds and Pseudorandom Numbers</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8-4" class="internal"><span class="codenumber">19.6.2</span> <span class="title">Using Julia to simulate the rolling of a	die</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8-4" class="internal"><span class="codenumber">19.6.2</span> <span class="title">Using Julia to simulate the rolling of a die</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8-5" class="internal"><span class="codenumber">19.6.3</span> <span class="title">Coin flips in Julia</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-probability-random.html#ch-probability-random-8-6" class="internal"><span class="codenumber">19.6.4</span> <span class="title">Floating Point random numbers</span></a></div></li>
 </ul>
@@ -1311,22 +1311,22 @@ eBookConfig.enable_chatcodes =  false;
 <section class="introduction" id="ch-probability-random-2">
 <div class="para" id="ch-probability-random-2-1">One big part of scientific computation is the subject of Monte Carlo simulations in which random numbers are used to model some situation. We’ll spend the next part of this course covering this subject.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-2-2">I’m sure you have some sense of what probability is, that is a way to measure the randomness of something or how sure you are that something will happen.  This chapter starts with basic definitions of probability and randomness and then covers both discrete and continuous probability distributions and then continue with a firm mathematical description.  We will take a pause from coding to build up a bit of probability background.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-2-2">I’m sure you have some sense of what probability is, that is a way to measure the randomness of something or how sure you are that something will happen. This chapter starts with basic definitions of probability and randomness and then covers both discrete and continuous probability distributions and then continue with a firm mathematical description. We will take a pause from coding to build up a bit of probability background.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="section" id="ch-probability-random-3">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Basic Defintions</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Basic Definitions</span>
 </h2>
-<div class="para" id="ch-probability-random-3-2">An <dfn class="terminology">experiment</dfn> is something that produces outcomes.  The terminology arises from scientific experiments and may produce images of chemistry labs, however, it is more general than that.  An experiment may be a chemistry lab with measurements, but could be a drug-effectiveness study with tens of thousands of individuals, and also may include flipping a coin.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-3-2">An <dfn class="terminology">experiment</dfn> is something that produces outcomes. The terminology arises from scientific experiments and may produce images of chemistry labs, however, it is more general than that. An experiment may be a chemistry lab with measurements, but could be a drug-effectiveness study with tens of thousands of individuals, and also may include flipping a coin.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="definition definition-like" id="ch-probability-random-3-3"><h3 class="heading">
 <span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Sample Space.</span>
 </h3>
-<div class="para" id="ch-probability-random-3-3-2-1">The <dfn class="terminology">sample space</dfn> of an experiment is the set of  all possible outcomes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-3-3-2-1">The <dfn class="terminology">sample space</dfn> of an experiment is the set of all possible outcomes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Definition 19.1: Sample Space"><a tabindex="-1" href="#ch-probability-random-3-3" title="Copy heading and permalink for Definition 19.1: Sample Space" aria-label="Copy heading and permalink for Definition 19.1: Sample Space">🔗</a></div>
 </article>
-<div class="para" id="ch-probability-random-3-4">In the example drug study, it may be the possible measurable levels in a blood sample of whatever is being analyzed.  In the coin flip it is the set <span class="process-math">\(\{H,T\}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-3-4">In the example drug study, it may be the possible measurable levels in a blood sample of whatever is being analyzed. In the coin flip it is the set <span class="process-math">\(\{H,T\}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="example example-like" id="ex-three-coins"><h3 class="heading">
 <span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Sample Space.</span>
@@ -1386,13 +1386,13 @@ P(A) = \frac{n(A)}{n(S)}
 </div>
 <div class="para" id="ch-probability-random-3-10">where <span class="process-math">\(n(A)\)</span> returns the number of elements in the set/event <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 19.1: Basic Defintions"><a tabindex="-1" href="#ch-probability-random-3" title="Copy heading and permalink for Section 19.1: Basic Defintions" aria-label="Copy heading and permalink for Section 19.1: Basic Defintions">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 19.1: Basic Definitions"><a tabindex="-1" href="#ch-probability-random-3" title="Copy heading and permalink for Section 19.1: Basic Definitions" aria-label="Copy heading and permalink for Section 19.1: Basic Definitions">🔗</a></div>
 </section>
 <section class="section" id="ch-probability-random-4">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Random Variables</span>
 </h2>
-<div class="para" id="ch-probability-random-4-2">We often will need to know what the probability that an event occurs.  Because events correspond to elements of the space, we often examine how every element in the sample space behaves in some way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-4-2">We often will need to know what the probability that an event occurs. Because events correspond to elements of the space, we often examine how every element in the sample space behaves in some way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="definition definition-like" id="ch-probability-random-4-3"><h3 class="heading">
 <span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">.</span>
@@ -1404,17 +1404,17 @@ P(A) = \frac{n(A)}{n(S)}
 <article class="example example-like" id="ch-probability-random-4-4"><h3 class="heading">
 <span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">.</span>
 </h3>
-<div class="para" id="ch-probability-random-4-4-2-1">Let’s consider a six-sided die.  The sample space is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-4-4-2-1">Let’s consider a six-sided die. The sample space is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para logical" id="ch-probability-random-4-4-2-2">
 <div class="displaymath process-math" id="ch-probability-random-4-4-2-2-1">
 \begin{equation*}
-S=\{\text{\drawdie{1}},\text{\drawdie{2}},\text{\drawdie{3}},\text{\drawdie{4}},\text{\drawdie{5}},\text{\drawdie{6}}\}.
+S=\{1,2,3,4,5,6\}.
 \end{equation*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<div class="para" id="ch-probability-random-4-4-2-3">Let <span class="process-math">\(X\)</span> be the number of dots on each die.  Since <span class="process-math">\(X\)</span> is a function from the sample space to the integers (subset of the reals), <span class="process-math">\(X\)</span> is a random variable.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-4-4-2-3">Let <span class="process-math">\(X\)</span> be the number of dots on each die. Since <span class="process-math">\(X\)</span> is a function from the sample space to the integers (subset of the reals), <span class="process-math">\(X\)</span> is a random variable.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Example 19.6: "><a tabindex="-1" href="#ch-probability-random-4-4" title="Copy heading and permalink for Example 19.6: " aria-label="Copy heading and permalink for Example 19.6: ">🔗</a></div>
 </article>
@@ -1428,7 +1428,7 @@ S=\{\text{\drawdie{1}},\text{\drawdie{2}},\text{\drawdie{3}},\text{\drawdie{4}},
 <article class="example example-like" id="ch-probability-random-4-6"><h3 class="heading">
 <span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
-<div class="para" id="ch-probability-random-4-6-1-1">Consider an experiment in which the amount of rain (in either inches or cm) is measured in your hometown on a given day.  The sample space is <span class="process-math">\(\{ x \geq 0 \; | \; x \in \mathbb{R}\}\)</span> or nonnegative real numbers. A random variable for this could simply be the amount of rain in the day.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-4-6-1-1">Consider an experiment in which the amount of rain (in either inches or cm) is measured in your hometown on a given day. The sample space is <span class="process-math">\(\{ x \geq 0 \; | \; x \in \mathbb{R}\}\)</span> or nonnegative real numbers. A random variable for this could simply be the amount of rain in the day.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-4-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Example 19.8"><a tabindex="-1" href="#ch-probability-random-4-6" title="Copy heading and permalink for Example 19.8" aria-label="Copy heading and permalink for Example 19.8">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Section 19.2: Random Variables"><a tabindex="-1" href="#ch-probability-random-4" title="Copy heading and permalink for Section 19.2: Random Variables" aria-label="Copy heading and permalink for Section 19.2: Random Variables">🔗</a></div>
@@ -1438,7 +1438,7 @@ S=\{\text{\drawdie{1}},\text{\drawdie{2}},\text{\drawdie{3}},\text{\drawdie{4}},
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Discrete Random Variables</span>
 </h2>
 <section class="introduction" id="ch-probability-random-5-2">
-<div class="para" id="ch-probability-random-5-2-1">A set is <dfn class="terminology">discrete</dfn> if it either contains finite number of elements or if the number of elements are infinite, they can be ordered (technically mapped to the natural numbers).  This is important because if the sample space is discrete or not will determine how we treat the probabilities.  A random variable is <dfn class="terminology">discrete</dfn> if the sample space is discrete.  The examples above with the coin flip (either 1 or 3 coins) and the dice are examples of discrete random variables.  The random variable in Example \ref{ex:rain} is not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-5-2-1">A set is <dfn class="terminology">discrete</dfn> if it either contains finite number of elements or if the number of elements are infinite, they can be ordered (technically mapped to the natural numbers). This is important because if the sample space is discrete or not will determine how we treat the probabilities. A random variable is <dfn class="terminology">discrete</dfn> if the sample space is discrete. The examples above with the coin flip (either 1 or 3 coins) and the dice are examples of discrete random variables. The random variable in Example \ref{ex:rain} is not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="definition definition-like" id="ch-probability-random-5-2-2"><h3 class="heading">
 <span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
@@ -1463,49 +1463,53 @@ p(x) = 1/6 \qquad \text{for all $x \in \{1,2,3,4,5,6\}$.}
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="ch-probability-random-5-2-4-1-3">We can plot the distribution <span class="process-math">\(p(x)\)</span> with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-4-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
-<div class="para logical" id="ch-probability-random-5-2-4-1-4">
-<pre class="code-display tex2jax_ignore clipboardable">using Plots
-bar(1:6, [1/6 for i=1:6], legend=false)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-4-1-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> 
+</div> <div class="code-box"><pre class="program clipboardable"><code class="language-none">barplot(1:6, [1/6 for i=1:6])
+</code></pre></div> 
 <div class="para" id="ch-probability-random-5-2-4-1-5">which results in the plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-4-1-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
-<figure class="figure figure-like" id="fig-die-dist"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/prob-random/die-dist.png" class="contained" alt="(for accessibility)"></div>
+<figure class="figure figure-like" id="fig-die-dist"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/prob-random/die-dist.png" class="contained" alt="(for accessibility)"></div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.11"><a tabindex="-1" href="#fig-die-dist" title="Copy heading and permalink for Figure 19.11" aria-label="Copy heading and permalink for Figure 19.11">🔗</a></div></figcaption>
 </figure><div class="autopermalink" aria-hidden="true" data-description="Example 19.10"><a tabindex="-1" href="#ch-probability-random-5-2-4" title="Copy heading and permalink for Example 19.10" aria-label="Copy heading and permalink for Example 19.10">🔗</a></div>
 </article>
-<article class="example example-like" id="ch-probability-random-5-2-5"><h3 class="heading">
-<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<article class="note remark-like" id="ch-probability-random-5-2-5"><h3 class="heading">
+<span class="type">Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
-<div class="para" id="ch-probability-random-5-2-5-1-1">Find the probability distribution of a 3-coin flip experiment, where <span class="process-math">\(X\)</span> is the number of heads.  Assume the coin is fair.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-5-2-5-1">Plots in this and later chapters will be done using Makie, generally CairoMakie. To ensure everything is setup correctly at the top of your file/notebook, add the lines:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">using CairoMakie
+CairoMakie.activate!()
+Makie.inline!(true)
+</code></pre></div>
+<div class="para" id="ch-probability-random-5-2-5-3">You can also create these with the <code class="code-inline tex2jax_ignore">Plots.jl</code> package, but the syntax will be different.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Note 19.12"><a tabindex="-1" href="#ch-probability-random-5-2-5" title="Copy heading and permalink for Note 19.12" aria-label="Copy heading and permalink for Note 19.12">🔗</a></div>
+</article>
+<article class="example example-like" id="ch-probability-random-5-2-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="ch-probability-random-5-2-6-1-1">Find the probability distribution of a 3-coin flip experiment, where <span class="process-math">\(X\)</span> is the number of heads. Assume the coin is fair.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="solutions">
-<details id="ch-probability-random-5-2-5-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<details id="ch-probability-random-5-2-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
 <div class="solution solution-like knowl__content">
-<div class="para logical" id="ch-probability-random-5-2-5-2-1">
-<div class="displaymath process-math" id="ch-probability-random-5-2-5-2-1-1">
+<div class="para logical" id="ch-probability-random-5-2-6-2-1">
+<div class="displaymath process-math" id="ch-probability-random-5-2-6-2-1-1">
 \begin{align*}
 p(0) \amp = 1/8 \amp p(1) \amp = 3/8 \amp p(2) \amp = 3/8 \amp p(3) = 1/8
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-5-2-5-2-2">We can plot distribution with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-5-2-6-2-2">We can plot distribution with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-5-2-5-2-3">
-<pre class="code-display tex2jax_ignore clipboardable">using Plots
-bar(0:3, [1/8,3/8,3/8,1/8], legend=false)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-2-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">barplot(0:3, [1/8,3/8,3/8,1/8])
+</code></pre></div>
 <figure class="figure figure-like" id="fig-three-coin-dist"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/prob-random/three-coin-dist.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.13"><a tabindex="-1" href="#fig-three-coin-dist" title="Copy heading and permalink for Figure 19.13" aria-label="Copy heading and permalink for Figure 19.13">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 19.12.1"><a tabindex="-1" href="#ch-probability-random-5-2-5-2" title="Copy heading and permalink for Solution 19.12.1" aria-label="Copy heading and permalink for Solution 19.12.1">🔗</a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.14"><a tabindex="-1" href="#fig-three-coin-dist" title="Copy heading and permalink for Figure 19.14" aria-label="Copy heading and permalink for Figure 19.14">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 19.13.1"><a tabindex="-1" href="#ch-probability-random-5-2-6-2" title="Copy heading and permalink for Solution 19.13.1" aria-label="Copy heading and permalink for Solution 19.13.1">🔗</a></div>
 </div></details>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Example 19.12"><a tabindex="-1" href="#ch-probability-random-5-2-5" title="Copy heading and permalink for Example 19.12" aria-label="Copy heading and permalink for Example 19.12">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 19.13"><a tabindex="-1" href="#ch-probability-random-5-2-6" title="Copy heading and permalink for Example 19.13" aria-label="Copy heading and permalink for Example 19.13">🔗</a></div>
 </article></section>
 <section class="subsection" id="ch-probability-random-5-3">
 <h3 class="heading hide-type">
@@ -1531,7 +1535,7 @@ bar(0:3, [1/8,3/8,3/8,1/8], legend=false)
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="example example-like" id="ch-probability-random-5-3-4"><h4 class="heading">
-<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.15</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h4>
 <div class="para" id="ch-probability-random-5-3-4-1-1">Consider rolling two fair dice and let <span class="process-math">\(X\text{,}\)</span> the random variable be the sum of the number of dots on the dice. Find the probability density function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1553,7 +1557,7 @@ bar(0:3, [1/8,3/8,3/8,1/8], legend=false)
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-5-3-4-2-3">Now to find <span class="process-math">\(p(x)\text{,}\)</span> we need to determine the probability of each of sum of the dice. The values of <span class="process-math">\(x\)</span> can be any integer 2 through 12 and then the probability is the number of the sum over 36.  For example, <span class="process-math">\(p(2)=1/36\)</span> is because the only way to get a 2 is with the results (1,1).  The value of <span class="process-math">\(p(3)=2/36\)</span> because one can get 3 with a (1,2) or a (2,1).  This logic continues for all values from 2 to 12.  The values of <span class="process-math">\(p(x)\)</span> are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-5-3-4-2-3">Now to find <span class="process-math">\(p(x)\text{,}\)</span> we need to determine the probability of each of sum of the dice. The values of <span class="process-math">\(x\)</span> can be any integer 2 through 12 and then the probability is the number of the sum over 36. For example, <span class="process-math">\(p(2)=1/36\)</span> is because the only way to get a 2 is with the results (1,1). The value of <span class="process-math">\(p(3)=2/36\)</span> because one can get 3 with a (1,2) or a (2,1). This logic continues for all values from 2 to 12. The values of <span class="process-math">\(p(x)\)</span> are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-5-3-4-2-4">
 <div class="displaymath process-math" id="ch-probability-random-5-3-4-2-4-1">
@@ -1572,11 +1576,11 @@ p(8) \amp = 5/36 \amp p(9) \amp = 4/36 \amp p(10) \amp = 3/36 \amp p(11) \amp = 
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-5-3-4-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-two-dice-dist"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/prob-random/two-dice-dist.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.15"><a tabindex="-1" href="#fig-two-dice-dist" title="Copy heading and permalink for Figure 19.15" aria-label="Copy heading and permalink for Figure 19.15">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 19.14.1"><a tabindex="-1" href="#ch-probability-random-5-3-4-2" title="Copy heading and permalink for Solution 19.14.1" aria-label="Copy heading and permalink for Solution 19.14.1">🔗</a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.16<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.16"><a tabindex="-1" href="#fig-two-dice-dist" title="Copy heading and permalink for Figure 19.16" aria-label="Copy heading and permalink for Figure 19.16">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 19.15.1"><a tabindex="-1" href="#ch-probability-random-5-3-4-2" title="Copy heading and permalink for Solution 19.15.1" aria-label="Copy heading and permalink for Solution 19.15.1">🔗</a></div>
 </div></details>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Example 19.14"><a tabindex="-1" href="#ch-probability-random-5-3-4" title="Copy heading and permalink for Example 19.14" aria-label="Copy heading and permalink for Example 19.14">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 19.15"><a tabindex="-1" href="#ch-probability-random-5-3-4" title="Copy heading and permalink for Example 19.15" aria-label="Copy heading and permalink for Example 19.15">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Subsection 19.3.1: Properties of a discrete probability distribution"><a tabindex="-1" href="#ch-probability-random-5-3" title="Copy heading and permalink for Subsection 19.3.1: Properties of a discrete probability distribution" aria-label="Copy heading and permalink for Subsection 19.3.1: Properties of a discrete probability distribution">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 19.3: Discrete Random Variables"><a tabindex="-1" href="#ch-probability-random-5" title="Copy heading and permalink for Section 19.3: Discrete Random Variables" aria-label="Copy heading and permalink for Section 19.3: Discrete Random Variables">🔗</a></div>
 </section>
@@ -1588,7 +1592,7 @@ p(8) \amp = 5/36 \amp p(9) \amp = 4/36 \amp p(10) \amp = 3/36 \amp p(11) \amp = 
 <div class="para" id="ch-probability-random-6-2-1">If a random variable is not discrete it is called a <dfn class="terminology">continuous random variable</dfn> and generally occurs if the values it takes on are subsets of the real line. Let’s consider a set <span class="process-math">\(A=\{x \; | \; 0 \leq x \leq 1\}\)</span> or all real numbers between 0 and 1. Events are still subsets of the set <span class="process-math">\(A\text{,}\)</span> however the probability that events occur is the fraction of the set.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="example example-like" id="ch-probability-random-6-2-2"><h3 class="heading">
-<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.16</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.17</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
 <div class="para" id="ch-probability-random-6-2-2-1-1">The following are examples of continuous random variables:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
@@ -1612,7 +1616,7 @@ p(8) \amp = 5/36 \amp p(9) \amp = 4/36 \amp p(10) \amp = 3/36 \amp p(11) \amp = 
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-2-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Example 19.16"><a tabindex="-1" href="#ch-probability-random-6-2-2" title="Copy heading and permalink for Example 19.16" aria-label="Copy heading and permalink for Example 19.16">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 19.17"><a tabindex="-1" href="#ch-probability-random-6-2-2" title="Copy heading and permalink for Example 19.17" aria-label="Copy heading and permalink for Example 19.17">🔗</a></div>
 </article></section>
 <section class="subsection" id="ch-probability-random-6-3">
 <h3 class="heading hide-type">
@@ -1645,7 +1649,7 @@ P(A) = \int_A f(x) \, dx
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Cumulative Distribution Functions</span>
 </h3>
-<div class="para" id="ch-probability-random-6-4-2">Another helpful function of random variables is that of the <dfn class="terminology">cumulative distribution function</dfn> or cdf for a given pdf, <span class="process-math">\(f(x)\text{.}\)</span>  Denote <span class="process-math">\(F(x)\text{,}\)</span> the cdf, which is defined as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-4-2">Another helpful function of random variables is that of the <dfn class="terminology">cumulative distribution function</dfn> or cdf for a given pdf, <span class="process-math">\(f(x)\text{.}\)</span> Denote <span class="process-math">\(F(x)\text{,}\)</span> the cdf, which is defined as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-6-4-3">
 <div class="displaymath process-math" id="ch-probability-random-6-4-3-1">
@@ -1658,14 +1662,14 @@ F(x)  = \int_{-\infty}^x f(t) \, dt
 <div class="para" id="ch-probability-random-6-4-4">or simply the antiderivative. Graphically, if we have a function <span class="process-math">\(f\)</span> as shown below, then <span class="process-math">\(F(x)\)</span> represents the area under the curve to the right of the value <span class="process-math">\(x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-pdf"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="generated/latex-image/fig-pdf-2.svg" role="img" class="contained" alt=""></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.17<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Area under a probability density function.<div class="autopermalink" aria-hidden="true" data-description="Figure 19.17"><a tabindex="-1" href="#fig-pdf" title="Copy heading and permalink for Figure 19.17" aria-label="Copy heading and permalink for Figure 19.17">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.18<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Area under a probability density function.<div class="autopermalink" aria-hidden="true" data-description="Figure 19.18"><a tabindex="-1" href="#fig-pdf" title="Copy heading and permalink for Figure 19.18" aria-label="Copy heading and permalink for Figure 19.18">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="ch-probability-random-6-4-6">Also, since <span class="process-math">\(F\)</span> is the antiderivative, then the cdf can be used to find the probability.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="remark remark-like" id="ch-probability-random-6-4-7"><h4 class="heading">
-<span class="type">Remark</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.18</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Remark</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.19</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h4>
-<div class="para" id="ch-probability-random-6-4-7-1">Let <span class="process-math">\(F(x)\)</span> be a cdf where <span class="process-math">\(f(x)\)</span> is the given pdf of the random variable <span class="process-math">\(X\text{.}\)</span>  The probability can be found using<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-4-7-1">Let <span class="process-math">\(F(x)\)</span> be a cdf where <span class="process-math">\(f(x)\)</span> is the given pdf of the random variable <span class="process-math">\(X\text{.}\)</span> The probability can be found using<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-6-4-7-2">
 <div class="displaymath process-math" id="ch-probability-random-6-4-7-2-1">
@@ -1675,14 +1679,14 @@ P(a \leq X \leq b) = F(b) - F(a)
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-4-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Remark 19.18"><a tabindex="-1" href="#ch-probability-random-6-4-7" title="Copy heading and permalink for Remark 19.18" aria-label="Copy heading and permalink for Remark 19.18">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Remark 19.19"><a tabindex="-1" href="#ch-probability-random-6-4-7" title="Copy heading and permalink for Remark 19.19" aria-label="Copy heading and permalink for Remark 19.19">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Subsection 19.4.2: Cumulative Distribution Functions"><a tabindex="-1" href="#ch-probability-random-6-4" title="Copy heading and permalink for Subsection 19.4.2: Cumulative Distribution Functions" aria-label="Copy heading and permalink for Subsection 19.4.2: Cumulative Distribution Functions">🔗</a></div>
 </section>
 <section class="subsection" id="ch-probability-random-6-5">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.4.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Inverse Cumulative Distribution Functions</span>
 </h3>
-<div class="para" id="ch-probability-random-6-5-2">There are many nice properties of <span class="process-math">\(F(x)\text{,}\)</span> the cdf.  We know:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-5-2">There are many nice properties of <span class="process-math">\(F(x)\text{,}\)</span> the cdf. We know:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-6-5-3">
 <ul class="disc" id="ch-probability-random-6-5-3-1">
@@ -1713,7 +1717,7 @@ P(a \leq X \leq b) = F(b) - F(a)
 </ul>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-6-5-4">where some of these properties are explored in the exercises. The last 2 properties  above result give that the function <span class="process-math">\(F(x)\)</span> is one-to-one and therefore has an inverse.  The function <span class="process-math">\(F^{-1}(x)\)</span> is called the inverse cumulative distribution function. The section above, showed the importance of evaluating a cdf for probabilities.  That is given<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-5-4">where some of these properties are explored in the exercises. The last 2 properties above result give that the function <span class="process-math">\(F(x)\)</span> is one-to-one and therefore has an inverse. The function <span class="process-math">\(F^{-1}(x)\)</span> is called the inverse cumulative distribution function. The section above, showed the importance of evaluating a cdf for probabilities. That is given<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-6-5-5">
 <div class="displaymath process-math" id="ch-probability-random-6-5-5-1">
@@ -1723,12 +1727,12 @@ F(x)  = \int_{-\infty}^x f(t) \, dt
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-6-5-6">evaluating <span class="process-math">\(F(a)\)</span> for a given value of <span class="process-math">\(a\text{.}\)</span>  We will see that it is just as important to solve <span class="process-math">\(F(x)=p\)</span> for <span class="process-math">\(x\text{.}\)</span>  This corresponds to the same plot as above:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-5-6">evaluating <span class="process-math">\(F(a)\)</span> for a given value of <span class="process-math">\(a\text{.}\)</span> We will see that it is just as important to solve <span class="process-math">\(F(x)=p\)</span> for <span class="process-math">\(x\text{.}\)</span> This corresponds to the same plot as above:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-pdf-2"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="generated/latex-image/fig-pdf-2-2.svg" role="img" class="contained" alt=""></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.19<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.19"><a tabindex="-1" href="#fig-pdf-2" title="Copy heading and permalink for Figure 19.19" aria-label="Copy heading and permalink for Figure 19.19">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.20"><a tabindex="-1" href="#fig-pdf-2" title="Copy heading and permalink for Figure 19.20" aria-label="Copy heading and permalink for Figure 19.20">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-probability-random-6-5-8">where given a value of <span class="process-math">\(p\text{,}\)</span> we are seeking <span class="process-math">\(x\text{.}\)</span>  Since <span class="process-math">\(F(x)=p\text{,}\)</span> we also write <span class="process-math">\(x=F^{-1}(p)\text{.}\)</span> The function <span class="process-math">\(F^{-1}(x)\)</span> have the properties:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-6-5-8">where given a value of <span class="process-math">\(p\text{,}\)</span> we are seeking <span class="process-math">\(x\text{.}\)</span> Since <span class="process-math">\(F(x)=p\text{,}\)</span> we also write <span class="process-math">\(x=F^{-1}(p)\text{.}\)</span> The function <span class="process-math">\(F^{-1}(x)\)</span> have the properties:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-6-5-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-6-5-9">
 <ul class="disc" id="ch-probability-random-6-5-9-1">
@@ -1782,7 +1786,7 @@ u(x)  = \begin{cases}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-7-2-6">so the property in <a href="ch-probability-random.html#ch-probability-random-6-3-3-1" class="xref" data-knowl="./knowl/xref/eq-prob-is-one.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 19.2">(19.2)</a> is satisfied.  Also if the set <span class="process-math">\(X\)</span> is defined as above as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-7-2-6">so the property in <a href="ch-probability-random.html#ch-probability-random-6-3-3-1" class="xref" data-knowl="./knowl/xref/eq-prob-is-one.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 19.2">(19.2)</a> is satisfied. Also if the set <span class="process-math">\(X\)</span> is defined as above as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-7-2-7">
 <div class="displaymath process-math" id="ch-probability-random-7-2-7-1">
@@ -1805,14 +1809,14 @@ P(X) = \int_{1/3}^{1/2} 1 \,dx = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}\text{.}
 <div class="para" id="ch-probability-random-7-2-10">Also, a plot of the distribution is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-2-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-uniform"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="generated/latex-image/fig-uniform-2.svg" role="img" class="contained" alt=""></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.20"><a tabindex="-1" href="#fig-uniform" title="Copy heading and permalink for Figure 19.20" aria-label="Copy heading and permalink for Figure 19.20">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.21<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.21"><a tabindex="-1" href="#fig-uniform" title="Copy heading and permalink for Figure 19.21" aria-label="Copy heading and permalink for Figure 19.21">🔗</a></div></figcaption>
 </figure>
 <article class="exercise exercise-like" id="ch-probability-random-7-2-12"><h4 class="heading">
-<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.21</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.22</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h4>
 <div class="para" id="ch-probability-random-7-2-12-1-1">Find the pdf of a uniform distribution that is a positive constant <span class="process-math">\(c\)</span> on <span class="process-math">\(a \leq x \leq b\)</span> and 0 elsewhere. Note, you must find the value of <span class="process-math">\(c\)</span> so the pdf satisfies <a href="ch-probability-random.html#ch-probability-random-6-3-3-1" class="xref" data-knowl="./knowl/xref/eq-prob-is-one.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 19.2">(19.2)</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-2-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Exercise 19.21"><a tabindex="-1" href="#ch-probability-random-7-2-12" title="Copy heading and permalink for Exercise 19.21" aria-label="Copy heading and permalink for Exercise 19.21">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 19.22"><a tabindex="-1" href="#ch-probability-random-7-2-12" title="Copy heading and permalink for Exercise 19.22" aria-label="Copy heading and permalink for Exercise 19.22">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Subsection 19.5.1: Uniform Distribution"><a tabindex="-1" href="#ch-probability-random-7-2" title="Copy heading and permalink for Subsection 19.5.1: Uniform Distribution" aria-label="Copy heading and permalink for Subsection 19.5.1: Uniform Distribution">🔗</a></div>
 </section>
 <section class="subsection" id="ch-probability-random-7-3">
@@ -1821,12 +1825,12 @@ P(X) = \int_{1/3}^{1/2} 1 \,dx = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}\text{.}
 </h3>
 <div class="para" id="ch-probability-random-7-3-2">Probably<details class="ptx-footnote" aria-live="polite" id="ch-probability-random-7-3-2-1"><summary class="ptx-footnote__number" title="Footnote 19.1"><sup> 1 </sup></summary>
 <div class="ptx-footnote__contents" id="ch-probability-random-7-3-2-1">No pun intended.
-</div></details> the most important continuous distribution is the normal distribution (also known as the bell curve) which is symmetric about some center value and tapers off to zero in both directions.  An example is:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></details> the most important continuous distribution is the normal distribution (also known as the bell curve) which is symmetric about some center value and tapers off to zero in both directions. An example is:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-normal"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="generated/latex-image/im-normal.svg" role="img" class="contained" alt=""></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.22<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.22"><a tabindex="-1" href="#fig-normal" title="Copy heading and permalink for Figure 19.22" aria-label="Copy heading and permalink for Figure 19.22">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.23<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.23"><a tabindex="-1" href="#fig-normal" title="Copy heading and permalink for Figure 19.23" aria-label="Copy heading and permalink for Figure 19.23">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-probability-random-7-3-4">The shape of the normal distribution has two important parameters, the mean, <span class="process-math">\(\mu\text{,}\)</span> which is the line of symmetry and the standard deviation, <span class="process-math">\(\sigma\)</span> which determines how spread out it is.  The functional form of the pdf is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-7-3-4">The shape of the normal distribution has two important parameters, the mean, <span class="process-math">\(\mu\text{,}\)</span> which is the line of symmetry and the standard deviation, <span class="process-math">\(\sigma\)</span> which determines how spread out it is. The functional form of the pdf is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-7-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-7-3-5">
 <div class="displaymath process-math" id="ch-probability-random-7-3-5-1">
@@ -1844,7 +1848,7 @@ f(x \, | \, \mu, \sigma) = \frac{1}{\sqrt{2\pi \sigma^2}} e^{-(x-\mu)^2/(2\sigma
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Pseudo Random Number Generator</span>
 </h2>
 <section class="introduction" id="ch-probability-random-8-2">
-<div class="para" id="ch-probability-random-8-2-1">In the next few chapters of the text, we will solving problems with random numbers. Thus far, we talked about flipping coins and rolling dice and we will also see about drawing cards from a shuffled deck.  Since each of these is a physical process, we can’t directly do them, however, we will simulate them with random numbers, and technically on a computer we will use a pseudorandom number generator.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-8-2-1">In the next few chapters of the text, we will solving problems with random numbers. Thus far, we talked about flipping coins and rolling dice and we will also see about drawing cards from a shuffled deck. Since each of these is a physical process, we can’t directly do them, however, we will simulate them with random numbers, and technically on a computer we will use a pseudorandom number generator.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-probability-random-8-2-2">A pseudo-random number generator is a function or procedure that produces a sequence of numbers that behave like random numbers. Let’s examine what this means in terms of the discrete probability with discrete probability space <span class="process-math">\(S=\{1,2,3,4,5,6\}\)</span> which would generate a simulation of rolling a single fair die. If a pseudo-random number generator produces a sequence from this set then the sequence should have the following property:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1901,53 +1905,41 @@ f(x \, | \, \mu, \sigma) = \frac{1}{\sqrt{2\pi \sigma^2}} e^{-(x-\mu)^2/(2\sigma
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Seeds and Pseudorandom Numbers</span>
 </h3>
-<div class="para" id="ch-probability-random-8-3-2">For pseudorandom numbers, the third condition above is not true. In fact, there is a function that generates the next number in the sequence or there is a function <span class="process-math">\(F\)</span> such that <span class="process-math">\(s_{n+1}=F(s_n)\text{,}\)</span> however, it is not evident that there is such a function.  Because pseudorandom numbers are generated with a function, it needs a number to determine the next one.  This starting number is often chosen using the current date/time, however, you can set this, called the seed. In julia, we can set the seed with the <code class="code-inline tex2jax_ignore">Random.seed!</code> function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-8-3-2">For pseudorandom numbers, the third condition above is not true. In fact, there is a function that generates the next number in the sequence or there is a function <span class="process-math">\(F\)</span> such that <span class="process-math">\(s_{n+1}=F(s_n)\text{,}\)</span> however, it is not evident that there is such a function. Because pseudorandom numbers are generated with a function, it needs a number to determine the next one. This starting number is often chosen using the current date/time, however, you can set this, called the seed. In julia, we can set the seed with the <code class="code-inline tex2jax_ignore">Random.seed!</code> function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-8-3-3">
-<pre class="code-display tex2jax_ignore clipboardable">using Random
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">using Random
 Random.seed!(1234)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-probability-random-8-3-4">and any positive integer can be set here. Note: you don’t need to set the seed for random numbers.  It is useful in the case of writing a book in which you hope that the readers will follow along.  In this case, everything should be randomly generated in an identical way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</code></pre></div>
+<div class="para" id="ch-probability-random-8-3-4">and any positive integer can be set here. Note: you don’t need to set the seed for random numbers. It is useful in the case of writing a book in which you hope that the readers will follow along. In this case, everything should be randomly generated in an identical way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsection 19.6.1: Seeds and Pseudorandom Numbers"><a tabindex="-1" href="#ch-probability-random-8-3" title="Copy heading and permalink for Subsection 19.6.1: Seeds and Pseudorandom Numbers" aria-label="Copy heading and permalink for Subsection 19.6.1: Seeds and Pseudorandom Numbers">🔗</a></div>
 </section>
 <section class="subsection" id="ch-probability-random-8-4">
 <h3 class="heading hide-type">
-<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Julia to simulate the rolling of a	die</span>
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Julia to simulate the rolling of a die</span>
 </h3>
 <div class="para" id="ch-probability-random-8-4-2">First, the main commands that are built-in to Julia are listed in the <a class="external" href="https://docs.julialang.org/en/latest/stdlib/Random/#Random-Numbers-1" target="_blank">Julia Manual for Random Numbers</a>. We can generate 10 random numbers between 1 and 6 using<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-8-4-3">
-<pre class="code-display tex2jax_ignore clipboardable">S=rand(1:6,10)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">S=rand(1:6,10)
+</code></pre></div>
 <div class="para" id="ch-probability-random-8-4-4">which returns the array <code class="code-inline tex2jax_ignore">[2, 4, 2, 6, 3, 3, 6, 5, 3, 5] </code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-probability-random-8-4-5">Notice that if you rerun the command, you’ll get a different sequence of random numbers. We can check that this is doing what we expect by checking the probability that we get a 1 (or any other number).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-4-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 19.6.2: Using Julia to simulate the rolling of a	die"><a tabindex="-1" href="#ch-probability-random-8-4" title="Copy heading and permalink for Subsection 19.6.2: Using Julia to simulate the rolling of a	die" aria-label="Copy heading and permalink for Subsection 19.6.2: Using Julia to simulate the rolling of a	die">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 19.6.2: Using Julia to simulate the rolling of a die"><a tabindex="-1" href="#ch-probability-random-8-4" title="Copy heading and permalink for Subsection 19.6.2: Using Julia to simulate the rolling of a die" aria-label="Copy heading and permalink for Subsection 19.6.2: Using Julia to simulate the rolling of a die">🔗</a></div>
 </section>
 <section class="subsection" id="ch-probability-random-8-5">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Coin flips in Julia</span>
 </h3>
-<div class="para" id="ch-probability-random-8-5-2">We can flip coins by selecting a random boolean.  For example, the following will simulate 10 coin flips.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-8-5-2">We can flip coins by selecting a random boolean. For example, the following will simulate 10 coin flips.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-8-5-3">
-<pre class="code-display tex2jax_ignore clipboardable">coins=rand(Bool,10)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">coins=rand(Bool,10)
+</code></pre></div>
+<div class="para" id="ch-probability-random-8-5-4">which returns the array <code class="code-inline tex2jax_ignore">[0, 0, 0, 1, 1, 0, 1, 0, 1, 0]</code> This is a boolean <code class="code-inline tex2jax_ignore">Vector</code>, note the <code class="code-inline tex2jax_ignore">Bool</code> at the beginning. The 1s represent true and 0, false for compactness. Generally, as we did above, we will flip multiple coins and ask questions about the number of heads. We will examine this in the next chapter. If we are interested in unfair coin flips, we can choose randomly from an array where the unfair balance is known. For example,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-probability-random-8-5-4">which returns the array <code class="code-inline tex2jax_ignore">[0, 0, 0, 1, 1, 0, 1, 0, 1, 0]</code> This is a boolean <code class="code-inline tex2jax_ignore">Vector</code>, note the <code class="code-inline tex2jax_ignore">Bool</code> at the beginning. The 1s represent true and 0, false for compactness. Generally, as we did above, we will flip multiple coins and ask questions about the number of heads.  We will examine this in the next chapter. If we are interested in unfair coin flips, we can choose randomly from an array where the unfair balance is known.  For example,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-probability-random-8-5-5">
-<pre class="code-display tex2jax_ignore clipboardable">rand([false,false,false,true,true],10)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">rand([false,false,false,true,true],10)
+</code></pre></div>
 <div class="para" id="ch-probability-random-8-5-6">gives 10 coin flips or the array <code class="code-inline tex2jax_ignore">[0 ,0 ,0 ,1 ,1 ,1 ,1 ,1 ,0 ,0]</code> as a weighted coin where <span class="process-math">\(P(H)=2/5\)</span> and <span class="process-math">\(P(T)=3/5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsection 19.6.3: Coin flips in Julia"><a tabindex="-1" href="#ch-probability-random-8-5" title="Copy heading and permalink for Subsection 19.6.3: Coin flips in Julia" aria-label="Copy heading and permalink for Subsection 19.6.3: Coin flips in Julia">🔗</a></div>
@@ -1956,7 +1948,7 @@ Random.seed!(1234)
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.6.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Floating Point random numbers</span>
 </h3>
-<div class="para" id="ch-probability-random-8-6-2">For continuous random variable, like the uniform distribution or the Normal distribution, there are some different properties of the pseudo random number generate.  Assume that the floating point number is in the range <span class="process-math">\(0 &lt; x &lt; 1\text{.}\)</span> Then the sequence <span class="process-math">\((a_1,a_2,a_3, \ldots)\)</span> is random if<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-probability-random-8-6-2">For continuous random variable, like the uniform distribution or the Normal distribution, there are some different properties of the pseudo random number generate. Assume that the floating point number is in the range <span class="process-math">\(0 &lt; x &lt; 1\text{.}\)</span> Then the sequence <span class="process-math">\((a_1,a_2,a_3, \ldots)\)</span> is random if<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-8-6-3">
 <ul class="disc" id="ch-probability-random-8-6-3-1">
@@ -1975,11 +1967,8 @@ Random.seed!(1234)
 </div>
 <div class="para" id="ch-probability-random-8-6-4">To generate an array of 20 random numbers distributed uniformly on <span class="process-math">\([0,1)\text{,}\)</span> type<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-8-6-5">
-<pre class="code-display tex2jax_ignore clipboardable">S=rand(20)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">S=rand(20)
+</code></pre></div>
 <div class="para" id="ch-probability-random-8-6-6">which returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-8-6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-8-6-7">
@@ -2016,36 +2005,23 @@ Random.seed!(1234)
 </h2>
 <div class="para" id="ch-probability-random-9-2">The normal distribution is the most important continuous distributions. We can investigate it with the <code class="code-inline tex2jax_ignore">Distributions</code> package in julia:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-9-3">
-<pre class="code-display tex2jax_ignore clipboardable">using Distributions
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">using Distributions
+</code></pre></div>
 <div class="para" id="ch-probability-random-9-4">To produce a standard normal (mean of 0, standard deviation of 1),<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-9-5">
-<pre class="code-display tex2jax_ignore clipboardable">std_normal = Normal()
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">std_normal = Normal()
+</code></pre></div>
 <div class="para" id="ch-probability-random-9-6">which returns <code class="code-inline tex2jax_ignore">Normal{Float64}(μ=0.0, σ=1.0)</code> and notice the mean and standard deviation are what we expect. Other means and standard deviations can be found by adding arguments. We can plot the normal distribution with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-9-7">
-<pre class="code-display tex2jax_ignore clipboardable">using StatsPlots
-plot(std_normal)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="fig-std-normal"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/prob-random/std-normal.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.23<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.23"><a tabindex="-1" href="#fig-std-normal" title="Copy heading and permalink for Figure 19.23" aria-label="Copy heading and permalink for Figure 19.23">🔗</a></div></figcaption>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">lines(std_normal)
+</code></pre></div>
+<figure class="figure figure-like" id="fig-std-normal"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/prob-random/std-normal.png" class="contained" alt="(for accessibility)"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">19.24<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 19.24"><a tabindex="-1" href="#fig-std-normal" title="Copy heading and permalink for Figure 19.24" aria-label="Copy heading and permalink for Figure 19.24">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="ch-probability-random-9-9">To generate an array of normally distributed values,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-probability-random-9-10">
-<pre class="code-display tex2jax_ignore clipboardable">random_normals = rand(std_normal,10)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">random_normals = rand(std_normal,10)
+</code></pre></div>
 <div class="para" id="ch-probability-random-9-11">returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-probability-random-9-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-probability-random-9-12">
