@@ -36,8 +36,8 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.58"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.58"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -48,24 +48,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.6';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -606,7 +595,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-poker.html#ch-poker-5" class="internal"><span class="codenumber">21.3</span> <span class="title">Probabilities of Other Hands</span></a></div>
 <ul id="ptx-toc-group-ch-poker-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helping Functions for the Poker Hands</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helper Functions for the Poker Hands</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-4" class="internal"><span class="codenumber">21.3.2</span> <span class="title">Building a Royal Flush function</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-5" class="internal"><span class="codenumber">21.3.3</span> <span class="title">Building a Two Pair function</span></a></div></li>
 </ul>
@@ -643,12 +632,12 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-ch-algorithm-analysis" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-4" class="internal"><span class="codenumber">23.1</span> <span class="title">Big-O Notation</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-horner" class="internal"><span class="codenumber">23.2.1</span> <span class="title">Horner’s Form</span></a></div></li>
 <li class="toc-item toc-subsection">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
 </li>
 </ul>
 </li>
@@ -668,26 +657,30 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-6" class="internal"><span class="codenumber">24.4</span> <span class="title">Examining and Improving the Time</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-splitting" class="internal"><span class="codenumber">24.5</span> <span class="title">Binary Splitting Algorithm</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-search-implementation" class="internal"><span class="codenumber">24.6</span> <span class="title">Implementing Binary Splitting</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the series to lots of terms</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the exponential series</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div>
+<ul id="ptx-toc-group-ch-more-speed-10" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10-3" class="internal"><span class="codenumber">24.8.1</span> <span class="title">Analyzing Operations with Big Integers</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-collections.html" class="internal"><span class="codenumber">25</span> <span class="title">Collections, Sets and Dictionaries</span></a></div>
 <ul id="ptx-toc-group-ch-collections" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Sets</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.3</span> <span class="title">Dictionaries</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.4</span> <span class="title">User-created collections</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-8" class="internal"><span class="codenumber">25.5</span> <span class="title">Iterable Collection</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Refresher on the Vector Basics</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sec-sets" class="internal"><span class="codenumber">25.3</span> <span class="title">Sets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.4</span> <span class="title">Dictionaries</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.5</span> <span class="title">User-created collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Iterable Collection</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Indexable Collection</span></a></div>
-<ul id="ptx-toc-group-ch-collections-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-3" class="internal"><span class="codenumber">25.6.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-4" class="internal"><span class="codenumber">25.6.2</span> <span class="title">Indexing on other collections</span></a></div></li>
+<div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Indexable Collection</span></a></div>
+<ul id="ptx-toc-group-ch-collections-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-3" class="internal"><span class="codenumber">25.7.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-4" class="internal"><span class="codenumber">25.7.2</span> <span class="title">Indexing on other collections</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-11" class="internal"><span class="codenumber">25.8</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -720,10 +713,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-4" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
-<ul id="ptx-toc-group-ch-dates-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-5" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
+<ul id="ptx-toc-group-ch-dates-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -734,53 +727,54 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-6" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
-<ul id="ptx-toc-group-ch-dates-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-7" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
+<ul id="ptx-toc-group-ch-dates-7" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-time-zone" class="internal"><span class="codenumber">27.5</span> <span class="title">Time Zones</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-8" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-utc" class="internal"><span class="codenumber">27.5</span> <span class="title">Coordinated Universal Time and Time Zones</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-9" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-strings.html" class="internal"><span class="codenumber">28</span> <span class="title">Using Strings</span></a></div>
 <ul id="ptx-toc-group-ch-strings" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-parsing-strings" class="internal"><span class="codenumber">28.1</span> <span class="title">Parsing Strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-4" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-simple-pattern-match-string" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-12" class="internal"><span class="codenumber">28.9</span> <span class="title">Summary of Strings</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-regexp.html" class="internal"><span class="codenumber">29</span> <span class="title">Regular Expressions</span></a></div>
 <ul id="ptx-toc-group-ch-regexp" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-3" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,13 +1169,21 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-chapter contains-active">
 <div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">53</span> <span class="title">Creating a Polynomial Module</span></a></div>
 <ul class="structural toc-item-list active" id="ptx-toc-group-ch-polynomial">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">53.1</span> <span class="title">Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">53.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-rethinking-polynomials" class="internal"><span class="codenumber">53.1</span> <span class="title">Rethinking the Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-structure" class="internal"><span class="codenumber">53.2</span> <span class="title">Creating a new Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
+<ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -1311,11 +1313,11 @@ eBookConfig.enable_chatcodes =  false;
 <section class="introduction" id="ch-polynomial-2">
 <div class="para" id="ch-polynomial-2-1">This chapter aims to walk through the steps of creating a reasonably complex module for polynomials. This builds on the parametric data type first introduced using polynomials in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>, the modules and test suite in <a href="ch-modules.html" class="internal" title="Chapter 26: Creating Modules and using Unit Tests">Chapter 26</a> and the ability to parse strings found in <a href="ch-regexp.html" class="internal" title="Chapter 29: Regular Expressions">Chapter 29</a>. The goal is to use all of these pieces to build up to a module that has quite a bit of functionality of polynomials.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
-<section class="section" id="sec-poly-module">
+<section class="section" id="sec-rethinking-polynomials">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Module</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Rethinking the Polynomial Structure</span>
 </h2>
-<div class="para" id="sec-poly-module-2">Recall that the beginning of creating a Polynomial module was shown in  <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>. This simple one could look like this:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-module-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-rethinking-polynomials-2">Recall that the beginning of creating a Polynomial module was shown in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>. We had something like:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">module Poly
 export Polynomial
@@ -1327,75 +1329,248 @@ function Base.show(io::IO, p::Polynomial)
 end
 end # of the module Poly
 </code></pre></div>
-<div class="para" id="sec-poly-module-4">Note we have called the module <code class="code-inline tex2jax_ignore">Poly</code> to not get ourselves confused over the struct <code class="code-inline tex2jax_ignore">Polynomial</code>. We also developed code for the sum, difference and constant multiplication of polynomials.  We have added these to a module in <a class="external" href="external/code/Poly.jl" target="_blank">Poly.jl</a>.  Download this file and add it to an appropriate directory.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-module-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-rethinking-polynomials-4">We have spent numerous chapters in this text discussing speed/efficiency and we should revisit the ideas here before moving on. Although this appears to be a nice way to store a polynomial, if we have the polynomial <span class="process-math">\(90x^{1000}\text{,}\)</span> this structure would require a array of length 1001 with the first 1000 elements 0. This is not efficient. In thinking this through, there are a number of options to store the coefficients:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">using Revise
-includet("Poly.jl")
-using .Poly
+<div class="para logical" id="sec-rethinking-polynomials-5">
+<dl class="description-list narrow">
+<dt id="sec-rethinking-polynomials-5-1-1">Dict<div class="autopermalink" aria-hidden="true" data-description="Item: Dict"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-1" title="Copy heading and permalink for Item: Dict" aria-label="Copy heading and permalink for Item: Dict">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="sec-rethinking-polynomials-5-1-1-2">Recall in <a href="ch-collections.html#sect-dictionaries" class="internal" title="Section 25.4: Dictionaries">Section 25.4</a> that we introduced a Dictionary or Dict that has a set of keys and values. This would be a <code class="code-inline tex2jax_ignore">Dict{Int,T&lt;Number}</code>, where all coefficients have the same type. This seems ideal for this situation in that a polynomial like <span class="process-math">\(3x^2+2x+1\)</span> could be represented like <code class="code-inline tex2jax_ignore">Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1)</code>. A polynomial like <span class="process-math">\(90x^{1000}\)</span> could be represented by <code class="code-inline tex2jax_ignore">Dict(1000 =&gt; 90</code>).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec-rethinking-polynomials-5-1-1-3">After exploring this, however, the keys of the Dict (which are the powers in the polynomial) are stored as a Set and it is important that the power get sorted before operations are done. Because of this, a Dict may not be the best way to store the coefficients.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt id="sec-rethinking-polynomials-5-1-2">Vector of Tuples<div class="autopermalink" aria-hidden="true" data-description="Item: Vector of Tuples"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-2" title="Copy heading and permalink for Item: Vector of Tuples" aria-label="Copy heading and permalink for Item: Vector of Tuples">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="sec-rethinking-polynomials-5-1-2-2">The next idea is that we can store the powers and coefficients as tuples and then store all powers/coefficients in a Vector or more specific as a <code class="code-inline tex2jax_ignore">Vector{Tuple{Int,T&lt;:Number}}</code>. The two polynomials above can be stored as <code class="code-inline tex2jax_ignore">[(2,3),(1,2),(0,1)]</code> and <code class="code-inline tex2jax_ignore">[(1000,90)]</code>. Tuples are immutable which generally speeds up the calculations, however performing calculations would require searching through the vector for the coefficient of a given power. We could sort the array on increasing or decreasing powers, which would help, but there’s still a lot of overhead to this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt id="sec-rethinking-polynomials-5-1-3">Dict plus a power Vector<div class="autopermalink" aria-hidden="true" data-description="Item: Dict plus a power Vector"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-3" title="Copy heading and permalink for Item: Dict plus a power Vector" aria-label="Copy heading and permalink for Item: Dict plus a power Vector">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="sec-rethinking-polynomials-5-1-3-2">A Dict is very nice in terms of looking up coefficients for a power as discussed above, so I thought that if I store the powers in a vector, then I could have the best of both worlds. This would make a Polynomial look like:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">struct Polynomial{T&lt;Number}
+  coeffs::Dict{Int,T}
+  powers::Vector{Int}
+end
 </code></pre></div>
-<div class="para" id="sec-poly-module-6">where it is important that we use the <code class="code-inline tex2jax_ignore">includet</code> function from the <code class="code-inline tex2jax_ignore">Revise</code> package. Recall that this allows us to update the package and then reuse structs and functions in the package without restarting the kernel. Test that this is working with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-module-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-rethinking-polynomials-5-1-3-4">And our examples above would look like <code class="code-inline tex2jax_ignore">coeffs=Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1); powers = [0,1,2]</code> and <code class="code-inline tex2jax_ignore">coeffs=Dict(1000=&lt; 90); powers = [1000]</code> I thought this was the answer, however I didn’t like the facts that the powers were stored in two locations. I ran this idea past my friend Gemini. In response they recommended the next idea.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">p1 = Polynomial([1,2,3])
+</dd>
+<dt id="sec-rethinking-polynomials-5-1-4">Two vectors<div class="autopermalink" aria-hidden="true" data-description="Item: Two vectors"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-4" title="Copy heading and permalink for Item: Two vectors" aria-label="Copy heading and permalink for Item: Two vectors">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="sec-rethinking-polynomials-5-1-4-2">In this case, one vector would store the powers and one the coefficients. This would look like<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">struct Polynomial{T&lt;Number}
+  coeffs::Vector{T}
+  powers::Vector{Int}
+end
 </code></pre></div>
-<div class="para" id="sec-poly-module-8">and you shouldn’t get any errors and see the output <code class="code-inline tex2jax_ignore">1 x^0 + 2 x^1 + 3 x^2</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-module-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-rethinking-polynomials-5-1-4-4">and our two examples would be encoded with <code class="code-inline tex2jax_ignore">coeffs = [3,2,1]; powers = [0,1,2]</code> and then other like <code class="code-inline tex2jax_ignore">coeffs=[90]; powers = [1000]</code>.  I liked this, so explore this with one twist below.  I think that polynomials will be immutable, so if there is a way to fix these arrays and maybe speed things up.  The<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5-1-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.1: Polynomial Module"><a tabindex="-1" href="#sec-poly-module" title="Copy heading and permalink for Section 53.1: Polynomial Module" aria-label="Copy heading and permalink for Section 53.1: Polynomial Module">🔗</a></div>
+</dd>
+</dl>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-rethinking-polynomials-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.1: Rethinking the Polynomial Structure"><a tabindex="-1" href="#sec-rethinking-polynomials" title="Copy heading and permalink for Section 53.1: Rethinking the Polynomial Structure" aria-label="Copy heading and permalink for Section 53.1: Rethinking the Polynomial Structure">🔗</a></div>
+</section>
+<section class="section" id="sec-poly-structure">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Creating a new Polynomial Structure</span>
+</h2>
+<div class="para" id="sec-poly-structure-2">The following is a new <code class="code-inline tex2jax_ignore">struct</code> that will use this new data structure:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">struct Polynomial{T&lt;:Number}
+  terms::Vector{Tuple{Int, T}}
+
+  # Only accepts an already-promoted Vector{Tuple{Int, T}} where T is explicitly passed
+  function Polynomial{T}(c::Vector{Tuple{Int, T}}) where T&lt;:Number
+      for term in terms
+          term[1] &gt;= 0 || error("all powers must be nonnegative")
+      end
+      new{T}(c)
+  end
+end
+
+# Outer constructor for any vector of (power, coefficient) tuples
+function Polynomial(c::AbstractVector{&lt;:Tuple{Integer, Number}})
+    T = isempty(c) ? Float64 : reduce(promote_type, typeof(term[2]) for term in c)
+    return Polynomial{T}([(Int(term[1]), convert(T, term[2])) for term in c])
+end
+
+# Outer constructor for a dense vector of coefficients
+function Polynomial(c::AbstractVector{&lt;:Number})
+    T = isempty(c) ? Float64 : reduce(promote_type, typeof.(c))
+    return Polynomial{T}([(i - 1, convert(T, c[i])) for i in eachindex(c)])
+end
+
+
+function Base.show(io::IO, p::Polynomial)
+    print(io, strip(reduce((str, term) -&gt;
+        "$str $(term[1]==0 ? "" : "+") $(term[2]) x^$(term[1])", p.terms, init="")))
+end
+</code></pre></div>
+<div class="para" id="sec-poly-structure-4">Let’s look at this in more detail:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="sec-poly-structure-5">
+<ul class="disc" id="sec-poly-structure-5-1">
+<li id="sec-poly-structure-5-1-1">
+<div class="para" id="sec-poly-structure-5-1-1-1">
+<em class="emphasis">Line 3</em>: the coefficients are stored in the field <code class="code-inline tex2jax_ignore">coeffs</code> as a Vector of Tuples of some subtype of Number. When the Polynomial is created, that will determine the type.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-poly-structure-5-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="sec-poly-structure-5-1-2">
+<div class="para" id="sec-poly-structure-5-1-2-1">The inner constructor on lines 5-10 are used to check that all powers are nonnegative or else an error occurs. Recall that the <code class="code-inline tex2jax_ignore">new</code>function just fills the fields. That is this sets <code class="code-inline tex2jax_ignore">coeffs</code> equal to <code class="code-inline tex2jax_ignore">c</code>. Also, note that because it is of the form <code class="code-inline tex2jax_ignore">Polynomial{T}</code> at the beginning the type needs to be defined to use this. Since typically we don’t want to define this, but rather have julia determine it, we use the outer constructors to do this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-poly-structure-5-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="sec-poly-structure-5-1-3">
+<div class="para" id="sec-poly-structure-5-1-3-1">Lines 14-17 is the outer constructor that is a vector of tuples. Line 15 determines the type and if there are multiple types, of coefficients, then promotion is done. Line 16 then calls the inner constructor of type <code class="code-inline tex2jax_ignore">T</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-poly-structure-5-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="sec-poly-structure-5-1-4">
+<div class="para" id="sec-poly-structure-5-1-4-1">Lines 20-23 is the outer constructor that uses an vector numbers as the coefficients of the polynomial. Again, the type is determined and promotion is done if needed.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-poly-structure-5-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="sec-poly-structure-5-1-5">
+<div class="para" id="sec-poly-structure-5-1-5-1">Lines 26-29 is a simple <code class="code-inline tex2jax_ignore">Base.show</code>. We will implement a better one below<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-poly-structure-5-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec-poly-structure-6">Before going on, let’s test what we have. The following just tests that valid polynomials return the correct type and if we put in anything with a negative power, we get an error.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec-poly-structure-7">We can construct a polynomial as before with a vector of coefficients like:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">Polynomial([(0,1),(1,2),(2,3)])
+</code></pre></div>
+<div class="para" id="sec-poly-structure-9">and the output should be <code class="code-inline tex2jax_ignore">1 x^0 + 2 x^1 + 3 x^2</code>. We can also produce the polynomial <span class="process-math">\(90x^{1000}\)</span> with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">Polynomial([(1000,90)])
+</code></pre></div>
+<div class="para" id="sec-poly-structure-11">And a simple test of the vector of coefficients is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">Polynomial([1//2,2//3,3//4])
+</code></pre></div>
+<div class="para" id="sec-poly-structure-13">where rational numbers have been used this time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-poly-structure-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.2: Creating a new Polynomial Structure"><a tabindex="-1" href="#sec-poly-structure" title="Copy heading and permalink for Section 53.2: Creating a new Polynomial Structure" aria-label="Copy heading and permalink for Section 53.2: Creating a new Polynomial Structure">🔗</a></div>
 </section>
 <section class="section" id="sec-test-poly">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing the Polynomial Module</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing the Polynomial Module</span>
 </h2>
 <div class="para" id="sec-test-poly-2">We are going to start testing the module immediately. Here’s a fair straightforward test suite that just creates the polynomial and tests each are the correct type:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">using .Poly
-using Test
-function isequal(x::Polynomial,y::Polynomial)
-    return x.coeffs == y.coeffs
-end
-## test the creation of polynomials
-poly1 = Polynomial([1,2,3])
-poly2 = Polynomial([1.0,2.0,3.0])
-poly3 = Polynomial([2//3,3//4,5//8])
-poly4 = Polynomial([im,2+0im,3-2im,-im])
-poly5 = Polynomial([n for n=1:6])
-poly6 = Polynomial([1,1.5,2//3])
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">using Test
+
+## test the creation polynomials
+
+poly1a = Polynomial([1, 2, 3])
+poly1b = Polynomial([(0,1),(1,2),(2,3)])
+poly2a = Polynomial([1.0, 2.0, 3.0])
+poly2b = Polynomial([(0,1.0),(1,2.0),(2,3.0)])
+poly3a = Polynomial([2//3, 3//4, 5//8])
+poly3b = Polynomial([(0,2//3),(1,3//4),(2,5//8)])
+poly4a = Polynomial([im, 2+0im, 3-2im, -im])
+poly4b = Polynomial([(0,im),(1,2+0im),(2,3-2im),(3,-im)])
+poly5a = Polynomial([n for n=1:6])
+poly5b = Polynomial([(n-1,n) for n=1:6])
+poly6a = Polynomial([1, 1.5, 2//3])
+poly6b = Polynomial([(0,1),(1,1.5),(2,2//3)])
+
 @testset "Creating a Polynomial as a Vector of Coefficients" begin
-  @test isa(poly1, Polynomial)
-  @test typeof(poly1) == Polynomial{Int64}
-  @test isa(poly2, Polynomial)
-  @test typeof(poly2) == Polynomial{Float64}
-  @test isa(poly3, Polynomial)
-  @test typeof(poly3) == Polynomial{Rational{Int64}}
-  @test isa(poly4, Polynomial)
-  @test typeof(poly4) == Polynomial{Complex{Int64}}
-  @test isa(poly5, Polynomial)
-  @test typeof(poly5) == Polynomial{Int64}
-  @test isa(poly6, Polynomial)
-  @test typeof(poly6) == Polynomial{Float64}
+    @test isa(poly1a, Polynomial)
+    @test typeof(poly1a) == Polynomial{Int64}
+    @test isa(poly1b, Polynomial)
+    @test typeof(poly1b) == Polynomial{Int64}
+    @test isa(poly2a, Polynomial)
+    @test typeof(poly2a) == Polynomial{Float64}
+    @test isa(poly2b, Polynomial)
+    @test typeof(poly2b) == Polynomial{Float64}
+    @test isa(poly3a, Polynomial)
+    @test typeof(poly3a) == Polynomial{Rational{Int64}}
+    @test isa(poly3b, Polynomial)
+    @test typeof(poly3b) == Polynomial{Rational{Int64}}
+    @test isa(poly4a, Polynomial)
+    @test typeof(poly4a) == Polynomial{Complex{Int64}}
+    @test isa(poly4b, Polynomial)
+    @test typeof(poly4b) == Polynomial{Complex{Int64}}
+    @test isa(poly5a, Polynomial)
+    @test typeof(poly5a) == Polynomial{Int64}
+    @test isa(poly5b, Polynomial)
+    @test typeof(poly5b) == Polynomial{Int64}
+    @test isa(poly6a, Polynomial)
+    @test typeof(poly6a) == Polynomial{Float64}
+    @test isa(poly6b, Polynomial)
+    @test typeof(poly6b) == Polynomial{Float64}
+    @test typeof(poly5a) == Polynomial{Int64}
+    @test isa(poly6a, Polynomial)
+    @test typeof(poly6a) == Polynomial{Float64}
+end
+
+@testset "Base.show" begin
+    @test string(poly1a) == "1 x^0 + 2 x^1 + 3 x^2"
+    @test string(poly2a) == "1.0 x^0 + 2.0 x^1 + 3.0 x^2"
+    @test string(poly3a) == "2//3 x^0 + 3//4 x^1 + 5//8 x^2"
 end
 </code></pre></div>
-<div class="para" id="sec-test-poly-4">We have a much more extensive test file in <a class="external" href="external/code/test-polynomial.jl" target="_blank">test-polynomial.jl</a>. Download this and add it to the same directory that you have put <code class="code-inline tex2jax_ignore">Poly.jl</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-test-poly-4">Running this with <code class="code-inline tex2jax_ignore">include("test-poly01.jl")</code> results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-test-poly-5">
-<pre class="code-display tex2jax_ignore clipboardable">include("test-polynomial.jl")
+<pre class="code-display tex2jax_ignore clipboardable">Test Summary:                                     | Pass  Total  Time
+Creating a Polynomial as a Vector of Coefficients |   27     27  0.0s
+Test Summary: | Pass  Total  Time
+Base.show     |    3      3  0.0s
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-test-poly-6">where this time we use the <code class="code-inline tex2jax_ignore">include</code> command. We don’t need the <code class="code-inline tex2jax_ignore">includet</code> since this is not a module that needs to be tracked. Upon running this, you should see:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-test-poly-6">This test code creates 6 polynomials of different types and then tests that each is the correct type. Note that for <code class="code-inline tex2jax_ignore">poly6a</code> and <code class="code-inline tex2jax_ignore">poly6b</code>, the coefficients is a mix of integers, floats and rationals, but Julia automatically changes it to an array of Floats.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-test-poly-7">
-<pre class="code-display tex2jax_ignore clipboardable">Test Summary:                                     | Pass  Total  Time
-Creating a Polynomial as a Vector of Coefficients |   12     12  0.2s
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.3: Testing the Polynomial Module"><a tabindex="-1" href="#sec-test-poly" title="Copy heading and permalink for Section 53.3: Testing the Polynomial Module" aria-label="Copy heading and permalink for Section 53.3: Testing the Polynomial Module">🔗</a></div>
+</section>
+<section class="section" id="sec-polynomial-operations">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Operations</span>
+</h2>
+<section class="introduction" id="sec-polynomial-operations-2">
+<div class="para" id="sec-polynomial-operations-2-1">Because we changed the internal structure of the polynomial in this chapter, we need to refactor the operations between polynomials. We will look at scalar multiplication, addition and subtraction, multiplication and then long division using this new structure.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-polynomial-operations-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="sec-polynomial-operations-3">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Scalar Multiplication</span>
+</h3>
+<div class="para" id="sec-polynomial-operations-3-2">We will start with the simplest operation of scalar multiplication. For each term in the polynomial, we multiply the coefficient by the number. This can be done with the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-polynomial-operations-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-test-poly-8">This test code creates 6 polynomials of different types and then tests that each is the correct type. Note that for <code class="code-inline tex2jax_ignore">poly6</code>, the array of coefficients is a mix of integers, floats and rationals, but Julia automatically changes it to an array of Floats.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-test-poly-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function *(c::Number, p::Polynomial{&lt;:Number})
+    Polynomial([(term[1],c*term[2]) for term in p.terms])
+end
+</code></pre></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 53.4.1: Scalar Multiplication"><a tabindex="-1" href="#sec-polynomial-operations-3" title="Copy heading and permalink for Subsection 53.4.1: Scalar Multiplication" aria-label="Copy heading and permalink for Subsection 53.4.1: Scalar Multiplication">🔗</a></div>
+</section>
+<section class="subsection" id="sec-polynomial-operations-4">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Addition and Subtraction of Polynomials</span>
+</h3>
+<div class="para" id="sec-polynomial-operations-4-2">Next, we add and subtract two polynomials. We’ll start with addition and then leverage the scalar multiplication we just wrote to easily do subtraction.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-polynomial-operations-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.2: Testing the Polynomial Module"><a tabindex="-1" href="#sec-test-poly" title="Copy heading and permalink for Section 53.2: Testing the Polynomial Module" aria-label="Copy heading and permalink for Section 53.2: Testing the Polynomial Module">🔗</a></div>
+<div class="para" id="sec-polynomial-operations-4-3">For addition, we determine what powers exist between the two polynomials.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-polynomial-operations-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 53.4.2: Addition and Subtraction of Polynomials"><a tabindex="-1" href="#sec-polynomial-operations-4" title="Copy heading and permalink for Subsection 53.4.2: Addition and Subtraction of Polynomials" aria-label="Copy heading and permalink for Subsection 53.4.2: Addition and Subtraction of Polynomials">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 53.4: Polynomial Operations"><a tabindex="-1" href="#sec-polynomial-operations" title="Copy heading and permalink for Section 53.4: Polynomial Operations" aria-label="Copy heading and permalink for Section 53.4: Polynomial Operations">🔗</a></div>
 </section>
 <section class="section" id="sect-test-poly-string">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing the Stringification</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing the Stringification</span>
 </h2>
 <div class="para" id="sect-test-poly-string-2">The other part of the code that we have included in the module is that of the <code class="code-inline tex2jax_ignore">Base.show</code> command. Recall that this is usually called when producing output, however it is also called when a polynomial is wrapped with the <code class="code-inline tex2jax_ignore">string</code> method. For example,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-test-poly-string-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1439,33 +1614,33 @@ end
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Task 53.1.b"><a tabindex="-1" href="#sect-test-poly-string-7-2" title="Copy heading and permalink for Task 53.1.b" aria-label="Copy heading and permalink for Task 53.1.b">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Exercise 53.1"><a tabindex="-1" href="#sect-test-poly-string-7" title="Copy heading and permalink for Exercise 53.1" aria-label="Copy heading and permalink for Exercise 53.1">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Section 53.3: Testing the Stringification"><a tabindex="-1" href="#sect-test-poly-string" title="Copy heading and permalink for Section 53.3: Testing the Stringification" aria-label="Copy heading and permalink for Section 53.3: Testing the Stringification">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Section 53.5: Testing the Stringification"><a tabindex="-1" href="#sect-test-poly-string" title="Copy heading and permalink for Section 53.5: Testing the Stringification" aria-label="Copy heading and permalink for Section 53.5: Testing the Stringification">🔗</a></div>
 </section>
-<section class="section" id="ch-polynomial-6">
+<section class="section" id="ch-polynomial-8">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Test Driven Development</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Test Driven Development</span>
 </h2>
-<div class="para" id="ch-polynomial-6-2">The standard for developing code today falls into what is called <dfn class="terminology">Test Driven Development</dfn> or <dfn class="terminology">TDD</dfn>. In short, this means that before any code is written, the test suites are created. For developers that have never done this before, it is very difficult way to develop because developers typically just want to write code--why test? We’ll show how this is done for the rest of the chapter and show how it can be beneficial.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-8-2">The standard for developing code today falls into what is called <dfn class="terminology">Test Driven Development</dfn> or <dfn class="terminology">TDD</dfn>. In short, this means that before any code is written, the test suites are created. For developers that have never done this before, it is very difficult way to develop because developers typically just want to write code--why test? We’ll show how this is done for the rest of the chapter and show how it can be beneficial.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-polynomial-6-3">Although we have already written a little code, we will switch to writing tests before writing code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-8-3">Although we have already written a little code, we will switch to writing tests before writing code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.4: Test Driven Development"><a tabindex="-1" href="#ch-polynomial-6" title="Copy heading and permalink for Section 53.4: Test Driven Development" aria-label="Copy heading and permalink for Section 53.4: Test Driven Development">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.6: Test Driven Development"><a tabindex="-1" href="#ch-polynomial-8" title="Copy heading and permalink for Section 53.6: Test Driven Development" aria-label="Copy heading and permalink for Section 53.6: Test Driven Development">🔗</a></div>
 </section>
-<section class="section" id="ch-polynomial-7">
+<section class="section" id="ch-polynomial-9">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Tests for Addition, Subtraction and Multiplication</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Tests for Addition, Subtraction and Multiplication</span>
 </h2>
-<div class="para" id="ch-polynomial-7-2">We first start with tests for Addition, subtraction, scalar multiplication and polynomial multiplication. We have already written this code earlier, but we’ll write the tests before including the code. We’ll start with handling polynomials with integer coefficients. If we start with the following polynomials<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-9-2">We first start with tests for Addition, subtraction, scalar multiplication and polynomial multiplication. We have already written this code earlier, but we’ll write the tests before including the code. We’ll start with handling polynomials with integer coefficients. If we start with the following polynomials<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-polynomial-7-3">
+<div class="para logical" id="ch-polynomial-9-3">
 <pre class="code-display tex2jax_ignore clipboardable">poly10 = Polynomial([1, 2, 3])
 poly11 = Polynomial([-2,1,0,1])
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-7-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-polynomial-7-4">then we can run tests on these with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-7-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-9-4">then we can run tests on these with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-polynomial-7-5">
+<div class="para logical" id="ch-polynomial-9-5">
 <pre class="code-display tex2jax_ignore clipboardable">@testset "Addition, Subtraction, Multiplication and Constant Multiplication" begin
   @test poly10+poly11 == Polynomial([-1,3,3,1])
   @test poly11-poly10 == Polynomial([-3,-1,-3,1])
@@ -1473,26 +1648,26 @@ poly11 = Polynomial([-2,1,0,1])
   @test poly10*poly11 == Polynomial([-2,-3,-4,4,3])
 end
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-7-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-polynomial-7-6">and recall that the polynomial multiplication is performed using distribution (extended FOIL).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-7-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-9-6">and recall that the polynomial multiplication is performed using distribution (extended FOIL).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.5: Tests for Addition, Subtraction and Multiplication"><a tabindex="-1" href="#ch-polynomial-7" title="Copy heading and permalink for Section 53.5: Tests for Addition, Subtraction and Multiplication" aria-label="Copy heading and permalink for Section 53.5: Tests for Addition, Subtraction and Multiplication">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.7: Tests for Addition, Subtraction and Multiplication"><a tabindex="-1" href="#ch-polynomial-9" title="Copy heading and permalink for Section 53.7: Tests for Addition, Subtraction and Multiplication" aria-label="Copy heading and permalink for Section 53.7: Tests for Addition, Subtraction and Multiplication">🔗</a></div>
 </section>
-<section class="section" id="ch-polynomial-8">
+<section class="section" id="ch-polynomial-10">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Creating tests for string constructors</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Creating tests for string constructors</span>
 </h2>
-<div class="para" id="ch-polynomial-8-2">Although we have a constructor for creating a polynomial from the coefficients, it’s also nice to have a constructor that parses a string. For example, if we have<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-10-2">Although we have a constructor for creating a polynomial from the coefficients, it’s also nice to have a constructor that parses a string. For example, if we have<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-10-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-polynomial-8-3">
+<div class="para logical" id="ch-polynomial-10-3">
 <pre class="code-display tex2jax_ignore clipboardable">poly21 = Polynomial("-3+10x-5x^4")
 poly22 = Polynomial("x^2+2x+3")
 poly23 = Polynomial("2x-1")
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-10-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-polynomial-8-4">and then include the following tests at the bottom of the test file:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-10-4">and then include the following tests at the bottom of the test file:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-10-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@testset "Creating a Polynomial from a string with integer coefficients" begin
   @test isa(poly21, Polynomial)
@@ -1506,7 +1681,7 @@ poly23 = Polynomial("2x-1")
   @test isequal(poly23, Polynomial([-1,2]))
 end
 </code></pre></div>
-<div class="para" id="ch-polynomial-8-6">We would like to handle polynomials with coefficients of other types: floats, rational and complex numbers. We construct the following polynomials:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-10-6">We would like to handle polynomials with coefficients of other types: floats, rational and complex numbers. We construct the following polynomials:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-10-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">poly31 = Polynomial([1.0, 2.0, 3.0])
 poly32 = Polynomial([0,4.0,0,-1.0])
@@ -1527,17 +1702,17 @@ poly54 = Polynomial("(3-2im)x^2+(2+im)x+im")
 poly55 = Polynomial("im+x^2")
 poly56 = Polynomial("4x^3+3imx^2+2x+im")
 </code></pre></div>
-<div class="para" id="ch-polynomial-8-8">After defining these, each of these should then be tested for constructions and other operations (stringification, addition, subtraction and multiplication). All of these can be found <em class="emphasis">here</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-8-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-10-8">After defining these, each of these should then be tested for constructions and other operations (stringification, addition, subtraction and multiplication). All of these can be found <em class="emphasis">here</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-10-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.6: Creating tests for string constructors"><a tabindex="-1" href="#ch-polynomial-8" title="Copy heading and permalink for Section 53.6: Creating tests for string constructors" aria-label="Copy heading and permalink for Section 53.6: Creating tests for string constructors">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.8: Creating tests for string constructors"><a tabindex="-1" href="#ch-polynomial-10" title="Copy heading and permalink for Section 53.8: Creating tests for string constructors" aria-label="Copy heading and permalink for Section 53.8: Creating tests for string constructors">🔗</a></div>
 </section>
-<section class="section" id="ch-polynomial-9">
+<section class="section" id="ch-polynomial-11">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing polynomial evaluation</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">53.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing polynomial evaluation</span>
 </h2>
-<div class="para" id="ch-polynomial-9-2">The last set of tests that we are going to develop are those of polynomial evaluation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-9-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-polynomial-11-2">The last set of tests that we are going to develop are those of polynomial evaluation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-polynomial-11-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 53.7: Testing polynomial evaluation"><a tabindex="-1" href="#ch-polynomial-9" title="Copy heading and permalink for Section 53.7: Testing polynomial evaluation" aria-label="Copy heading and permalink for Section 53.7: Testing polynomial evaluation">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 53.9: Testing polynomial evaluation"><a tabindex="-1" href="#ch-polynomial-11" title="Copy heading and permalink for Section 53.9: Testing polynomial evaluation" aria-label="Copy heading and permalink for Section 53.9: Testing polynomial evaluation">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 53: Creating a Polynomial Module"><a tabindex="-1" href="#ch-polynomial" title="Copy heading and permalink for Chapter 53: Creating a Polynomial Module" aria-label="Copy heading and permalink for Chapter 53: Creating a Polynomial Module">🔗</a></div>
 </section>
 </div>

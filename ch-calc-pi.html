@@ -36,8 +36,8 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.58"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.58"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -48,24 +48,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.6';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -606,7 +595,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-poker.html#ch-poker-5" class="internal"><span class="codenumber">21.3</span> <span class="title">Probabilities of Other Hands</span></a></div>
 <ul id="ptx-toc-group-ch-poker-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helping Functions for the Poker Hands</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helper Functions for the Poker Hands</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-4" class="internal"><span class="codenumber">21.3.2</span> <span class="title">Building a Royal Flush function</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-5" class="internal"><span class="codenumber">21.3.3</span> <span class="title">Building a Two Pair function</span></a></div></li>
 </ul>
@@ -643,12 +632,12 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-ch-algorithm-analysis" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-4" class="internal"><span class="codenumber">23.1</span> <span class="title">Big-O Notation</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-horner" class="internal"><span class="codenumber">23.2.1</span> <span class="title">Horner’s Form</span></a></div></li>
 <li class="toc-item toc-subsection">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
 </li>
 </ul>
 </li>
@@ -668,26 +657,30 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-6" class="internal"><span class="codenumber">24.4</span> <span class="title">Examining and Improving the Time</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-splitting" class="internal"><span class="codenumber">24.5</span> <span class="title">Binary Splitting Algorithm</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-search-implementation" class="internal"><span class="codenumber">24.6</span> <span class="title">Implementing Binary Splitting</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the series to lots of terms</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the exponential series</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div>
+<ul id="ptx-toc-group-ch-more-speed-10" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10-3" class="internal"><span class="codenumber">24.8.1</span> <span class="title">Analyzing Operations with Big Integers</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-collections.html" class="internal"><span class="codenumber">25</span> <span class="title">Collections, Sets and Dictionaries</span></a></div>
 <ul id="ptx-toc-group-ch-collections" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Sets</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.3</span> <span class="title">Dictionaries</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.4</span> <span class="title">User-created collections</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-8" class="internal"><span class="codenumber">25.5</span> <span class="title">Iterable Collection</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Refresher on the Vector Basics</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sec-sets" class="internal"><span class="codenumber">25.3</span> <span class="title">Sets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.4</span> <span class="title">Dictionaries</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.5</span> <span class="title">User-created collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Iterable Collection</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Indexable Collection</span></a></div>
-<ul id="ptx-toc-group-ch-collections-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-3" class="internal"><span class="codenumber">25.6.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-4" class="internal"><span class="codenumber">25.6.2</span> <span class="title">Indexing on other collections</span></a></div></li>
+<div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Indexable Collection</span></a></div>
+<ul id="ptx-toc-group-ch-collections-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-3" class="internal"><span class="codenumber">25.7.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-4" class="internal"><span class="codenumber">25.7.2</span> <span class="title">Indexing on other collections</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-11" class="internal"><span class="codenumber">25.8</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -720,10 +713,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-4" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
-<ul id="ptx-toc-group-ch-dates-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-5" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
+<ul id="ptx-toc-group-ch-dates-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -734,53 +727,54 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-6" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
-<ul id="ptx-toc-group-ch-dates-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-7" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
+<ul id="ptx-toc-group-ch-dates-7" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-time-zone" class="internal"><span class="codenumber">27.5</span> <span class="title">Time Zones</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-8" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-utc" class="internal"><span class="codenumber">27.5</span> <span class="title">Coordinated Universal Time and Time Zones</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-9" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-strings.html" class="internal"><span class="codenumber">28</span> <span class="title">Using Strings</span></a></div>
 <ul id="ptx-toc-group-ch-strings" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-parsing-strings" class="internal"><span class="codenumber">28.1</span> <span class="title">Parsing Strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-4" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-simple-pattern-match-string" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-12" class="internal"><span class="codenumber">28.9</span> <span class="title">Summary of Strings</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-regexp.html" class="internal"><span class="codenumber">29</span> <span class="title">Regular Expressions</span></a></div>
 <ul id="ptx-toc-group-ch-regexp" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-3" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,13 +1169,21 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">53</span> <span class="title">Creating a Polynomial Module</span></a></div>
 <ul id="ptx-toc-group-ch-polynomial" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">53.1</span> <span class="title">Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">53.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-rethinking-polynomials" class="internal"><span class="codenumber">53.1</span> <span class="title">Rethinking the Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-structure" class="internal"><span class="codenumber">53.2</span> <span class="title">Creating a new Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
+<ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter contains-active">

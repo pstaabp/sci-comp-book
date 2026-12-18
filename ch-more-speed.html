@@ -36,8 +36,8 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.58"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.58"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -48,24 +48,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.6';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -606,7 +595,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-poker.html#ch-poker-5" class="internal"><span class="codenumber">21.3</span> <span class="title">Probabilities of Other Hands</span></a></div>
 <ul id="ptx-toc-group-ch-poker-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helping Functions for the Poker Hands</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helper Functions for the Poker Hands</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-4" class="internal"><span class="codenumber">21.3.2</span> <span class="title">Building a Royal Flush function</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-5" class="internal"><span class="codenumber">21.3.3</span> <span class="title">Building a Two Pair function</span></a></div></li>
 </ul>
@@ -643,12 +632,12 @@ eBookConfig.enable_chatcodes =  false;
 <ul id="ptx-toc-group-ch-algorithm-analysis" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-4" class="internal"><span class="codenumber">23.1</span> <span class="title">Big-O Notation</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-horner" class="internal"><span class="codenumber">23.2.1</span> <span class="title">Horner’s Form</span></a></div></li>
 <li class="toc-item toc-subsection">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
 </li>
 </ul>
 </li>
@@ -668,26 +657,30 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-6" class="internal"><span class="codenumber">24.4</span> <span class="title">Examining and Improving the Time</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-splitting" class="internal"><span class="codenumber">24.5</span> <span class="title">Binary Splitting Algorithm</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-search-implementation" class="internal"><span class="codenumber">24.6</span> <span class="title">Implementing Binary Splitting</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the series to lots of terms</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the exponential series</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div>
+<ul id="ptx-toc-group-ch-more-speed-10" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10-3" class="internal"><span class="codenumber">24.8.1</span> <span class="title">Analyzing Operations with Big Integers</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-collections.html" class="internal"><span class="codenumber">25</span> <span class="title">Collections, Sets and Dictionaries</span></a></div>
 <ul id="ptx-toc-group-ch-collections" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Sets</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.3</span> <span class="title">Dictionaries</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.4</span> <span class="title">User-created collections</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-8" class="internal"><span class="codenumber">25.5</span> <span class="title">Iterable Collection</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Refresher on the Vector Basics</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sec-sets" class="internal"><span class="codenumber">25.3</span> <span class="title">Sets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.4</span> <span class="title">Dictionaries</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.5</span> <span class="title">User-created collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Iterable Collection</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Indexable Collection</span></a></div>
-<ul id="ptx-toc-group-ch-collections-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-3" class="internal"><span class="codenumber">25.6.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-4" class="internal"><span class="codenumber">25.6.2</span> <span class="title">Indexing on other collections</span></a></div></li>
+<div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Indexable Collection</span></a></div>
+<ul id="ptx-toc-group-ch-collections-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-3" class="internal"><span class="codenumber">25.7.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-4" class="internal"><span class="codenumber">25.7.2</span> <span class="title">Indexing on other collections</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-11" class="internal"><span class="codenumber">25.8</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -720,10 +713,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-4" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
-<ul id="ptx-toc-group-ch-dates-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-5" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
+<ul id="ptx-toc-group-ch-dates-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -734,53 +727,54 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-6" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
-<ul id="ptx-toc-group-ch-dates-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-7" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
+<ul id="ptx-toc-group-ch-dates-7" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-time-zone" class="internal"><span class="codenumber">27.5</span> <span class="title">Time Zones</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-8" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-utc" class="internal"><span class="codenumber">27.5</span> <span class="title">Coordinated Universal Time and Time Zones</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-9" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-strings.html" class="internal"><span class="codenumber">28</span> <span class="title">Using Strings</span></a></div>
 <ul id="ptx-toc-group-ch-strings" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-parsing-strings" class="internal"><span class="codenumber">28.1</span> <span class="title">Parsing Strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-4" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-simple-pattern-match-string" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-12" class="internal"><span class="codenumber">28.9</span> <span class="title">Summary of Strings</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-regexp.html" class="internal"><span class="codenumber">29</span> <span class="title">Regular Expressions</span></a></div>
 <ul id="ptx-toc-group-ch-regexp" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-3" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,13 +1169,21 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">53</span> <span class="title">Creating a Polynomial Module</span></a></div>
 <ul id="ptx-toc-group-ch-polynomial" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">53.1</span> <span class="title">Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">53.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-rethinking-polynomials" class="internal"><span class="codenumber">53.1</span> <span class="title">Rethinking the Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-structure" class="internal"><span class="codenumber">53.2</span> <span class="title">Creating a new Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
+<ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -1320,7 +1322,7 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <div class="para" id="sec-speed-int-float-3">Consider the following code which basically adds and subtracts some random integers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">@btime let 
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@btime let 
   local s = 0
   for i=1:100_000
     s += rand(1:10) 
@@ -1340,7 +1342,7 @@ end
 </article>
 <div class="para" id="sec-speed-int-float-7">If we adapt the code above to using Float64, with the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">@btime let 
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@btime let 
   local s = 0.0
   for i=1:100_000
     s += rand(1.0:10.0) 
@@ -1349,35 +1351,45 @@ end
   s
 end
 </code></pre></div>
-<div class="para" id="sec-speed-int-float-9">This results in <code class="code-inline tex2jax_ignore">-1651.0</code> in <code class="code-inline tex2jax_ignore">445.208 μs</code>. Notice that this is about twice as slow as same loop with integers. This means that if floating points are used, then you should expect slower code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-speed-int-float-9">This results in <code class="code-inline tex2jax_ignore">-1651.0</code> in <code class="code-inline tex2jax_ignore">292.708 μs</code>. This is nearly as fast as using integers. Modern CPU chips have made floating point operations quite fast and as you can see nearly the same an Integer code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-speed-int-float-10">Next, let’s look at BigInts and see how they are affected. If we update this loop above with the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">        @btime let 
-          local s = big(0)
-          for i=1:100_000
-            s += big(rand(1:10))
-            s -= big(rand(1:10))
-          end
-          s
-end
-</code></pre></div>
-<div class="para" id="sec-speed-int-float-12">the result was <code class="code-inline tex2jax_ignore">-2134</code> and took <code class="code-inline tex2jax_ignore">8.382 ms</code>. Recall that since a ms is 1000 times longer than a μs, this code runs about 25 times slower. Because there is some extra code (mainly the <code class="code-inline tex2jax_ignore">big</code> command), this may not mean that multiplying BigInts is 25 times slower than an Int64.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="sec-speed-int-float-13">If we increase the size of the BigInts, we also see a slowdown:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">@btime let 
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@btime let 
+  local a = big(1)
+  local b = big(10)
   local s = big(0)
   for i=1:100_000
-    s += rand(big(1):big(10)^100)
-    s -= rand(big(1):big(10)^100)
+    s += rand(a:b)
+    s -= rand(a:b)
   end
   s
 end
 </code></pre></div>
-<div class="para" id="sec-speed-int-float-15">and this returns a very large number in about <code class="code-inline tex2jax_ignore">48.712 ms</code> another factor of 6 slower. This is basically because BigInts can grow as needed and because of this, there aren’t the efficiencies that we see in a fixed precision integer like <code class="code-inline tex2jax_ignore">Int64</code>. Additionally, there is built-in code to handle 64-bit integers and there isn’t for things like BigInt.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-speed-int-float-12">the result was <code class="code-inline tex2jax_ignore">-2134</code> and took <code class="code-inline tex2jax_ignore">17.985 ms</code>. Recall that since a ms is 1000 times longer than a μs, this code runs about 60 times slower.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 24.1: Speed of Ints, Floats, BigInts and BigFloats"><a tabindex="-1" href="#sec-speed-int-float" title="Copy heading and permalink for Section 24.1: Speed of Ints, Floats, BigInts and BigFloats" aria-label="Copy heading and permalink for Section 24.1: Speed of Ints, Floats, BigInts and BigFloats">🔗</a></div>
+<div class="para" id="sec-speed-int-float-13">If we increase the size of the BigInts, we also see a slowdown:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@btime let 
+  local a = big(1)
+  local b = big(10)^1000
+  local s = big(0)
+  for i=1:100_000
+    s += rand(a:b)
+    s -= rand(a:b)
+  end
+  s
+end
+</code></pre></div>
+<div class="para" id="sec-speed-int-float-15">and this returns a very large number in about <code class="code-inline tex2jax_ignore">50.278 ms</code> another factor of 3 slower. This is basically because BigInts can grow as needed and because of this, there aren’t the efficiencies that we see in a fixed precision integer like <code class="code-inline tex2jax_ignore">Int64</code>. Additionally, most CPUs have hardware to handle 64-bit integers and there isn’t for things like BigInt.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="remark remark-like" id="sec-speed-int-float-16"><h3 class="heading">
+<span class="type">Remark</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="sec-speed-int-float-16-1">The take-home lesson from this is to stick to Int64 or Float64 if speed is a concern and your calculations can handle the size of numbers that fit in these.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-speed-int-float-16-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Remark 24.2"><a tabindex="-1" href="#sec-speed-int-float-16" title="Copy heading and permalink for Remark 24.2" aria-label="Copy heading and permalink for Remark 24.2">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Section 24.1: Speed of Ints, Floats, BigInts and BigFloats"><a tabindex="-1" href="#sec-speed-int-float" title="Copy heading and permalink for Section 24.1: Speed of Ints, Floats, BigInts and BigFloats" aria-label="Copy heading and permalink for Section 24.1: Speed of Ints, Floats, BigInts and BigFloats">🔗</a></div>
 </section>
 <section class="section" id="sec-calculating-e">
 <h2 class="heading hide-type">
@@ -1420,7 +1432,7 @@ end
 </code></pre></div>
 <div class="para" id="sec-calculating-e-9">which returns <code class="code-inline tex2jax_ignore">2.7312660577649694e-8</code> so we get about 7 digits of accuracy with 10 terms. Since the rest of this chapter will be interested in the the accuracy of calculating e, we will use the function<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-calculating-e-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">function num_digits_e(approx::T) where T &lt;: Real
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function num_digits_e(approx::T) where T &lt;: Real
   local e_val = exp(one(T))
   approx == e_val ? floor(Int, log10(2)*precision(approx)) : floor(Int, -log10(abs(approx - e_val)))
 end
@@ -1453,7 +1465,7 @@ end
 </div>
 <div class="para" id="sec-calculating-e-18">and the error gives the fix for this in that we wrap the <code class="code-inline tex2jax_ignore">k</code> with a <code class="code-inline tex2jax_ignore">big</code> or<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-calculating-e-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="listing figure-like" id="list-calc-e"><figcaption><span class="type">Listing</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Code for calculating <span class="process-math">\(e\)</span><div class="autopermalink" aria-hidden="true" data-description="Listing 24.2: Code for calculating e"><a tabindex="-1" href="#list-calc-e" title="Copy heading and permalink for Listing 24.2: Code for calculating e" aria-label="Copy heading and permalink for Listing 24.2: Code for calculating e">🔗</a></div></figcaption><div class="listing__contents"><div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function calc_e(n::Integer)
+<figure class="listing figure-like" id="list-calc-e"><figcaption><span class="type">Listing</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Code for calculating <span class="process-math">\(e\)</span><div class="autopermalink" aria-hidden="true" data-description="Listing 24.3: Code for calculating e"><a tabindex="-1" href="#list-calc-e" title="Copy heading and permalink for Listing 24.3: Code for calculating e" aria-label="Copy heading and permalink for Listing 24.3: Code for calculating e">🔗</a></div></figcaption><div class="listing__contents"><div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function calc_e(n::Integer)
   sum = big(1.0)
   for k=1:n
     sum += 1/factorial(big(k))
@@ -1468,7 +1480,7 @@ end
 </code></pre></div>
 <div class="para" id="sec-calculating-e-22">and now running with <code class="code-inline tex2jax_ignore">num_digits_e(calc_e(30))</code> gives 33, indicating that 30 terms of the taylor series results in 33 digits of accuracy. We can get a good idea the convergence of this series to <span class="process-math">\(e\)</span> with the following table:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-calculating-e-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<figure class="table table-like" id="sec-calculating-e-23"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Convergence of Taylor Series to <span class="process-math">\(e\)</span><div class="autopermalink" aria-hidden="true" data-description="Table 24.3: Convergence of Taylor Series to e"><a tabindex="-1" href="#sec-calculating-e-23" title="Copy heading and permalink for Table 24.3: Convergence of Taylor Series to e" aria-label="Copy heading and permalink for Table 24.3: Convergence of Taylor Series to e">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<figure class="table table-like" id="sec-calculating-e-23"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Convergence of Taylor Series to <span class="process-math">\(e\)</span><div class="autopermalink" aria-hidden="true" data-description="Table 24.4: Convergence of Taylor Series to e"><a tabindex="-1" href="#sec-calculating-e-23" title="Copy heading and permalink for Table 24.4: Convergence of Taylor Series to e" aria-label="Copy heading and permalink for Table 24.4: Convergence of Taylor Series to e">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
 <tr>
 <td class="l m b0 r0 l0 t0 lines">10</td>
 <td class="l m b0 r0 l0 t0 lines">7</td>
@@ -1565,18 +1577,18 @@ end
 <div class="para" id="subsec-big-float-precision-8">and this returns <code class="code-inline tex2jax_ignore">159</code>. Only within the <code class="code-inline tex2jax_ignore">do-end</code> is the precision 1024.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-big-float-precision-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="exercise exercise-like" id="subsec-big-float-precision-9"><h4 class="heading">
-<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h4>
 <article class="task exercise-like" id="subsec-big-float-precision-9-1"><h5 class="heading"><span class="codenumber">(a)</span></h5>
 <div class="para" id="subsec-big-float-precision-9-1-1-1">Change the precision to <code class="code-inline tex2jax_ignore">2^12</code> and determine experimentally (meaning just try some values until you find the result) the number of terms to the nearest 100 with at least 1000 terms of accuracy.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-big-float-precision-9-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 24.4.a"><a tabindex="-1" href="#subsec-big-float-precision-9-1" title="Copy heading and permalink for Task 24.4.a" aria-label="Copy heading and permalink for Task 24.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 24.5.a"><a tabindex="-1" href="#subsec-big-float-precision-9-1" title="Copy heading and permalink for Task 24.5.a" aria-label="Copy heading and permalink for Task 24.5.a">🔗</a></div>
 </article>
 <article class="task exercise-like" id="subsec-big-float-precision-9-2"><h5 class="heading"><span class="codenumber">(b)</span></h5>
 <div class="para" id="subsec-big-float-precision-9-2-1-1">How much time does it take to find this result. Using the <code class="code-inline tex2jax_ignore">@btime</code> macro from <code class="code-inline tex2jax_ignore">BenchmarkTools</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-big-float-precision-9-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Task 24.4.b"><a tabindex="-1" href="#subsec-big-float-precision-9-2" title="Copy heading and permalink for Task 24.4.b" aria-label="Copy heading and permalink for Task 24.4.b">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Exercise 24.4"><a tabindex="-1" href="#subsec-big-float-precision-9" title="Copy heading and permalink for Exercise 24.4" aria-label="Copy heading and permalink for Exercise 24.4">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 24.5.b"><a tabindex="-1" href="#subsec-big-float-precision-9-2" title="Copy heading and permalink for Task 24.5.b" aria-label="Copy heading and permalink for Task 24.5.b">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Exercise 24.5"><a tabindex="-1" href="#subsec-big-float-precision-9" title="Copy heading and permalink for Exercise 24.5" aria-label="Copy heading and permalink for Exercise 24.5">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Subsection 24.3.1: Setting the Precision of a BigFloat"><a tabindex="-1" href="#subsec-big-float-precision" title="Copy heading and permalink for Subsection 24.3.1: Setting the Precision of a BigFloat" aria-label="Copy heading and permalink for Subsection 24.3.1: Setting the Precision of a BigFloat">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 24.3: Details of BigFloats"><a tabindex="-1" href="#sec-big-float-detail" title="Copy heading and permalink for Section 24.3: Details of BigFloats" aria-label="Copy heading and permalink for Section 24.3: Details of BigFloats">🔗</a></div>
 </section>
@@ -1591,13 +1603,13 @@ end
   num_digits_e(e1)
 end
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-4">My computer showed that it took <code class="code-inline tex2jax_ignore">2.172 ms</code> to get this. We would like to improve the speed, but let’s be careful. Note that the timing is on three separate tasks 1) setting the precision 2) calculating <span class="process-math">\(e\)</span> and 3) determining the number of digits. If we really just interested in the speed of calculating <span class="process-math">\(e\text{,}\)</span> let’s time that only.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-4">My computer showed that it took <code class="code-inline tex2jax_ignore">973.833 μs</code> to get this. We would like to improve the speed, but let’s be careful. Note that the timing is on three separate tasks 1) setting the precision 2) calculating <span class="process-math">\(e\)</span> and 3) determining the number of digits. If we really just interested in the speed of calculating <span class="process-math">\(e\text{,}\)</span> let’s time that only.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">setprecision(2^12) do 
   @btime e1 = calc_e(500)
 end
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-6">And the result was <code class="code-inline tex2jax_ignore">1.764 ms</code>, implying that calculating the number of digits is about <code class="code-inline tex2jax_ignore">0.4 ms</code>. <details class="ptx-footnote" aria-live="polite" id="ch-more-speed-6-6-3"><summary class="ptx-footnote__number" title="Footnote 24.2"><sup> 2 </sup></summary>
+<div class="para" id="ch-more-speed-6-6">And the result was <code class="code-inline tex2jax_ignore">852.750 μs</code>, implying that calculating the number of digits is about <code class="code-inline tex2jax_ignore">100 μs</code>. <details class="ptx-footnote" aria-live="polite" id="ch-more-speed-6-6-3"><summary class="ptx-footnote__number" title="Footnote 24.2"><sup> 2 </sup></summary>
 <div class="ptx-footnote__contents" id="ch-more-speed-6-6-3">If you just time the <code class="code-inline tex2jax_ignore">num_digits</code> line, this would give you a sense of that.
 </div></details><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1607,16 +1619,16 @@ end
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">@btime factorial(big(500))
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-10">which results in 1.288 μs on my computer. This isn’t too long, but not trivial either, remembering that you have 500 calculations. Also, since there is also the reciprocal of this, timing the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-10">which results in 541.889 ns on my computer. This isn’t too long, but not trivial either, remembering that you have 500 calculations. Also, since there is also the reciprocal of this, timing the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">@btime 1/factorial(big(500))
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-12">results in <code class="code-inline tex2jax_ignore">1.462 μs</code>, and it’s same to assume that the division was about 200 μs. As we saw above, division with BigFloats is expensive.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-12">results in <code class="code-inline tex2jax_ignore">643.107 ns</code>, and it’s same to assume that the division was about 100 ns. As we saw above, division with BigFloats is expensive.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-more-speed-6-13">We will show a method to improve the calculations of the factorial and will do something similar for the division later in this chapter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-more-speed-6-14">
-<div class="para">Notice that in the for loop of <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.2: Code for calculating e">Listing 24.2</a>, each term calculates the full factorial in that if we known the previous factorial, we can use this to calculate the current one. <details class="ptx-footnote" aria-live="polite" id="ch-more-speed-6-14-2"><summary class="ptx-footnote__number" title="Footnote 24.3"><sup> 3 </sup></summary>
+<div class="para">Notice that in the for loop of <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.3: Code for calculating e">Listing 24.3</a>, each term calculates the full factorial in that if we known the previous factorial, we can use this to calculate the current one. <details class="ptx-footnote" aria-live="polite" id="ch-more-speed-6-14-2"><summary class="ptx-footnote__number" title="Footnote 24.3"><sup> 3 </sup></summary>
 <div class="ptx-footnote__contents" id="ch-more-speed-6-14-2">This is how we calculated the factorial recursively  in <a href="ch-intro-functions.html#sect-recursion" class="internal" title="Section 4.9: Recursive Functions">Section 4.9</a>, however, here we are not doing it recursively, which we have noted is slow.
 </div></details> Basically, we can use the property that</div>
 <div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/list-calc-e.html ./knowl/xref/sect-recursion.html" id="ch-more-speed-6-14-3">
@@ -1626,7 +1638,7 @@ n! = n (n-1)!
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-more-speed-6-15">We can update the function in <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.2: Code for calculating e">Listing 24.2</a> to<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-15">We can update the function in <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.3: Code for calculating e">Listing 24.3</a> to<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function calc_e2(n::Integer)
   sum = big(1.0)
@@ -1645,7 +1657,7 @@ end
   num_digits_e(e1)
 end
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-19">the results on my computer is <code class="code-inline tex2jax_ignore">1.452 ms</code> and I got about 18% faster than that in <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.2: Code for calculating e">Listing 24.2</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-19">the results on my computer is <code class="code-inline tex2jax_ignore">718.375 μs</code> and I got about 18% faster than that in <a href="ch-more-speed.html#list-calc-e" class="xref" data-knowl="./knowl/xref/list-calc-e.html" data-reveal-label="Reveal" data-close-label="Close" title="Listing 24.3: Code for calculating e">Listing 24.3</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-more-speed-6-20">This is better, but one other thing to notice is that in each step in the loop of the function <code class="code-inline tex2jax_ignore">calc_e2</code>, there is a multiplication (line 5), a division (line 6) and an addition (line 6). We can cut this down to two operations with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1666,11 +1678,43 @@ end
   num_digits_e(e1)
 end
 </code></pre></div>
-<div class="para" id="ch-more-speed-6-24">results in 305.333 μs, quite a speed up and in fact more than 80% faster than the original.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-6-24">results in 129.167 μs, quite a speed up and in fact more than 80% faster than the original.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-more-speed-6-25">This seems like the best that we can do, however, one thing that makes this “slow” is that there is floating point division throughout the algorithm. The next section will eliminate this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-6-25" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 24.4: Examining and Improving the Time"><a tabindex="-1" href="#ch-more-speed-6" title="Copy heading and permalink for Section 24.4: Examining and Improving the Time" aria-label="Copy heading and permalink for Section 24.4: Examining and Improving the Time">🔗</a></div>
+<article class="exercise exercise-like" id="ex-e-100-000"><h3 class="heading">
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="ex-e-100-000-1-1">Scale up the calculation of <span class="process-math">\(e\)</span> to 100,000 digits. You will need to first determine the precision needed, then the number of terms needed.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-e-100-000-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex-e-100-000-2-1">
+<div class="para">First, recall that we can use <a href="ch-more-speed.html#eq-decimal-to-binary" class="xref" data-knowl="./knowl/xref/eq-decimal-to-binary.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.3">(24.3)</a> to do this calculation and that is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-decimal-to-binary.html" id="ex-e-100-000-2-1-2">
+\begin{equation*}
+b = \frac{d-1}{\log_{10}(2)} = \frac{99999}{0.30103} \approx 332189
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex-e-100-000-2-2">and to determine the power of 2 that this needs, take the log based two of this to get 18.34. Let’s round this up to 19 and use <span class="process-math">\(2^{19}\)</span> binary digits.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex-e-100-000-2-3">Next, let’s determine the number of terms needed. Since we are using Taylor Series to calculate <span class="process-math">\(e\text{,}\)</span> there is a analytic formula, but let’s just scale up a bit and test. Increasing the number of terms up and testing the number of digits gotten, I found that 300,000 terms resulted in more than 100,000 digits of accuracy. The code<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">setprecision(2^19) do 
+  e1 = @btime calc_e3(30000)
+  num_digits_e(e1)
+end
+</code></pre></div>
+<div class="para" id="ex-e-100-000-2-5">reports 121291 digits in 998.072 ms.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 24.6.1"><a tabindex="-1" href="#ex-e-100-000-2" title="Copy heading and permalink for Solution 24.6.1" aria-label="Copy heading and permalink for Solution 24.6.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.6"><a tabindex="-1" href="#ex-e-100-000" title="Copy heading and permalink for Exercise 24.6" aria-label="Copy heading and permalink for Exercise 24.6">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Section 24.4: Examining and Improving the Time"><a tabindex="-1" href="#ch-more-speed-6" title="Copy heading and permalink for Section 24.4: Examining and Improving the Time" aria-label="Copy heading and permalink for Section 24.4: Examining and Improving the Time">🔗</a></div>
 </section>
 <section class="section" id="sec-binary-splitting">
 <h2 class="heading hide-type">
@@ -1686,42 +1730,33 @@ s = \sum_{k=0}^{\infty} S_k
 <div class="para">where <span class="process-math">\(S_k\)</span> is a rational number of the form</div>
 <div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/ch-calc-pi.html" id="sec-binary-splitting-2-3">
 \begin{equation*}
-S_k = S_{k-1} \cdot \frac{P_k L_k}{Q_k}
+S_k = S_{k-1} \cdot \frac{P_k}{Q_k}
 \end{equation*}
 </div>
-<div class="para">where <span class="process-math">\(P_k, Q_k\)</span> and <span class="process-math">\(L_k\)</span> are integers for all <span class="process-math">\(k\text{.}\)</span> Although it seems that we could combine <span class="process-math">\(P_k\)</span> and <span class="process-math">\(L_k\text{,}\)</span> in general, <span class="process-math">\(L_k\)</span> can be a linear term of the form <span class="process-math">\(\ell_0 + \ell_1 k\text{,}\)</span> <details class="ptx-footnote" aria-live="polite" id="sec-binary-splitting-2-11"><summary class="ptx-footnote__number" title="Footnote 24.4"><sup> 4 </sup></summary>
-<div class="ptx-footnote__contents" id="sec-binary-splitting-2-11">In <a href="ch-calc-pi.html" class="internal" title="Chapter 54: Calculating the digits of \pi">Chapter 54</a>, we will revisit this method with a linear term.
-</div></details> but will consider this to be 1 simplicity in the rest of this chapter.</div>
+<div class="para">where <span class="process-math">\(P_k\)</span> and <span class="process-math">\(Q_k\)</span> are integers for all <span class="process-math">\(k\text{.}\)</span><details class="ptx-footnote" aria-live="polite" id="sec-binary-splitting-2-7"><summary class="ptx-footnote__number" title="Footnote 24.4"><sup> 4 </sup></summary>
+<div class="ptx-footnote__contents" id="sec-binary-splitting-2-7">The technique described here is general enough to handle a term <span class="process-math">\(P_k(\ell_0 + \ell_1 k)/Q_k\text{,}\)</span> but for simplicity we just use the form here instead. In <a href="ch-calc-pi.html" class="internal" title="Chapter 54: Calculating the digits of \pi">Chapter 54</a>, we will revisit this method with a linear term.
+</div></details>
+</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-binary-splitting-3">
-<div class="para">We also define</div>
+<div class="para">We’re going to show that we can take a partial sum of this, split it and combine it efficiently. Define</div>
 <div class="displaymath process-math" id="sec-binary-splitting-3-1">
 \begin{equation*}
-T_k = P_k L_k.
+s_{a..b} = \sum_{k=a}^{b-1} \frac{P_k}{Q_k}.
 \end{equation*}
 </div>
-<div class="para">This is the numerator of the series but as we take partial sums, it will represent the overall numerator of the partial sum with the product of the <span class="process-math">\(Q_i\)</span> terms as the overall denominator.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-binary-splitting-4">
-<div class="para">We’re going to show that we can take a partial sum of this, split it and combine it efficiently. So define</div>
-<div class="displaymath process-math" id="sec-binary-splitting-4-1">
-\begin{equation*}
-s_{a..b} = \sum_{k=a}^{b-1} \frac{P(k)}{Q(k)}.
-\end{equation*}
-</div>
-<div class="para">to be the partial sum on <span class="process-math">\([a,b)\text{,}\)</span> so not including <span class="process-math">\(b\text{.}\)</span> The power of this method comes from splitting <span class="process-math">\(s_p\)</span> into a left and right parts. If <span class="process-math">\(a \lt m \lt b\text{,}\)</span> then</div>
-<div class="displaymath process-math" id="sec-binary-splitting-4-6">
+<div class="para">to be the partial sum on <span class="process-math">\([a,b)\text{,}\)</span> so not including <span class="process-math">\(b\text{.}\)</span> The power of this method comes from splitting <span class="process-math">\(s_{a..b}\)</span> into a left and right parts. If <span class="process-math">\(a \lt m \lt b\text{,}\)</span> then</div>
+<div class="displaymath process-math" id="sec-binary-splitting-3-6">
 \begin{equation*}
 s_{a..b} = s_{a..m} + s_{m..b}
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-binary-splitting-5">
-<div class="para">Consider a four-term partial sum:</div>
-<div class="displaymath process-math" id="sec-binary-splitting-5-1">
+<div class="para logical" id="sec-binary-splitting-4">
+<div class="para">To be more precise, let’s take a 4-term sum as an example:</div>
+<div class="displaymath process-math" id="sec-binary-splitting-4-1">
 \begin{align}
 s_{0..4} \amp = S_0 + S_1 + S_2 + S_3 \notag\\
 \amp = \frac{P_0}{Q_0} + \frac{P_1 P_0}{Q_1 Q_0} + \frac{P_2 P_1 P_0}{Q_2 Q_1 Q_0} 
@@ -1730,11 +1765,11 @@ s_{0..4} \amp = S_0 + S_1 + S_2 + S_3 \notag\\
 \amp = \frac{Q_1 P_0 + P_1 P_0}{Q_1 Q_0} + \frac{P_1 P_0}{Q_1 Q_0} \left(\frac{P_2 Q_3 + P_2 P_3}{Q_3 Q_2} \right)\tag{24.4}
 \end{align}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-binary-splitting-6">
+<div class="para logical" id="sec-binary-splitting-5">
 <div class="para">This was written as two terms to help understand the splitting. Define</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-splitting-1.html" id="sec-binary-splitting-6-1">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-splitting-1.html" id="sec-binary-splitting-5-1">
 \begin{align*}
 P_L \amp = P_0 P_1 \amp \amp \text{or in general the product of numerators on the left} \\
 Q_L \amp = Q_0 Q_1 \amp \amp \text{or in general the product of denominators on the left} \\
@@ -1745,44 +1780,44 @@ T_R  \amp = Q_3P_2 + P_2 P_3 \amp \amp \text{or in general the numerator on the 
 \end{align*}
 </div>
 <div class="para">so the above sum can be written as</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-splitting-1.html" id="sec-binary-splitting-6-2">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-splitting-1.html" id="sec-binary-splitting-5-2">
 \begin{equation*}
 s_{0..4} = \frac{T_L}{Q_L} + \frac{P_L}{Q_L} \cdot \frac{T_R}{Q_R}
 \end{equation*}
 </div>
-<div class="para">but in fact, it doesn’t matter the number of terms this is the key to splitting. Also notice that this formula works for both the first term and the term in parentheses of <a href="ch-more-speed.html#sec-binary-splitting-5-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>, so in generally this is performed recursively.</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para">but in fact, it doesn’t matter the number of terms this is the key to splitting. Also notice that this formula works for both the first term and the term in parentheses of <a href="ch-more-speed.html#sec-binary-splitting-4-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>, so in generally this is performed recursively.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-binary-splitting-7">
+<div class="para logical" id="sec-binary-splitting-6">
 <div class="para">Let’s look at an example of this. Recall that the Taylor Series of <span class="process-math">\(\tan^{-1} x\)</span> can be written</div>
-<div class="displaymath process-math" id="sec-binary-splitting-7-2">
+<div class="displaymath process-math" id="sec-binary-splitting-6-2">
 \begin{equation*}
 \tan^{-1} x = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{2k+1}
 \end{equation*}
 </div>
-<div class="para">and for simplification, we will examine this for <span class="process-math">\(x=1\)</span> so</div>
-<div class="displaymath process-math" id="sec-binary-splitting-7-4">
+<div class="para">and we’ll evaluate it at <span class="process-math">\(x=1\)</span> or</div>
+<div class="displaymath process-math" id="sec-binary-splitting-6-4">
 \begin{equation*}
 s = \tan^{-1} (1) = \sum_{k=0}^{\infty} (-1)^k \frac{1}{2k+1}
 \end{equation*}
 </div>
 <div class="para">and the first few terms are</div>
-<div class="displaymath process-math" id="sec-binary-splitting-7-5">
+<div class="displaymath process-math" id="sec-binary-splitting-6-5">
 \begin{equation*}
 s = S_0 + S_1 + S_2 + S_3 + \cdots = \frac{1}{1} - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-binary-splitting-8">
+<div class="para logical" id="sec-binary-splitting-7">
 <div class="para">First, note that we required the series to have the form:</div>
-<div class="displaymath process-math" id="sec-binary-splitting-8-1">
+<div class="displaymath process-math" id="sec-binary-splitting-7-1">
 \begin{equation*}
 S_k = S_{k-1} \cdot \frac{P_k}{Q_k}
 \end{equation*}
 </div>
 <div class="para">and the arctangent series doesn’t look like this form. However, note that</div>
-<div class="displaymath process-math" id="sec-binary-splitting-8-2">
+<div class="displaymath process-math" id="sec-binary-splitting-7-2">
 \begin{align*}
 S_0 \amp = 1 \\
 S_1\amp = -\frac{1}{3} = -\frac{1}{3} S_0 \\
@@ -1798,12 +1833,12 @@ S_k = -\frac{2k-1}{2k+1} S_{k-1}\tag{24.5}
 </div>
 <div class="para">and we will take <span class="process-math">\(Q_k\)</span> to be positive, so let it be <span class="process-math">\(2k+1\)</span> with <span class="process-math">\(P_k = -(2k-1)\text{.}\)</span>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="generated/latex-image/sec-binary-splitting-9.svg" role="img" class="contained" alt=""></div>
-<div class="para logical" id="sec-binary-splitting-10">
+<div class="image-box" style="width: 80%; margin-left: 10%; margin-right: 10%;"><img src="generated/latex-image/sec-binary-splitting-8.svg" role="img" class="contained" alt=""></div>
+<div class="para logical" id="sec-binary-splitting-9">
 <div class="para">We will find the values of each of the leaves. We use <span class="process-math">\(P_0=Q_0=1\)</span> for the first term and <a href="ch-more-speed.html#eq-binary-relation" class="xref" data-knowl="./knowl/xref/eq-binary-relation.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.5">(24.5)</a> for the rest, so</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-binary-relation.html" id="sec-binary-splitting-10-3">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-binary-relation.html" id="sec-binary-splitting-9-3">
 \begin{align}
 P_0 \amp = 1 \amp Q_0 \amp = 1 \amp T_0 \amp =  1\notag\\
 P_1 \amp = -1 \amp Q_1 \amp = 3 \amp  T_1 \amp =  -1\notag\\
@@ -1811,46 +1846,47 @@ P_2 \amp = -3 \amp Q_2 \amp = 5 \amp T_2 \amp =  -3\notag\\
 P_3 \amp = -5 \amp Q_3 \amp = 7 \amp T_3 \amp = -5\tag{24.6}
 \end{align}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-binary-splitting-11">
+<div class="para logical" id="sec-binary-splitting-10">
 <div class="para">The next level up is found with the equations in ???</div>
-<div class="displaymath process-math" id="sec-binary-splitting-11-1">
+<div class="displaymath process-math" id="sec-binary-splitting-10-1">
 \begin{align}
 P_{0..2} \amp = P_0 P_1 = -1 \amp Q_{0..2} \amp = Q_0 Q_1 =  3 \amp
 T_{0..2} =  \amp T_0 Q_1 + P_0 T_1  = 2 \notag\\
-P_{2..4} \amp = P_2 P_3 = 5 \amp Q_{2..4} \amp = Q_2 Q_3 = 35 \amp
+P_{2..4} \amp = P_2 P_3 = 15 \amp Q_{2..4} \amp = Q_2 Q_3 = 35 \amp
 T_{2..4} =  \amp T_2 Q_3 + P_2 T_3  = -6 \tag{24.7}
 \end{align}
 </div>
 <div class="para">and the last operation is</div>
-<div class="displaymath process-math" id="sec-binary-splitting-11-2">
+<div class="displaymath process-math" id="sec-binary-splitting-10-2">
 \begin{align*}
 P_{0..4} \amp = P_{0..2} P_{2..4} = -15  \amp
 Q_{0..4} = \amp Q_{0..2} Q_{2..4} = 105 \\
-T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(35)  + (- 1)(-6) = 76
+T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} \\
+\amp = 2(35)  + (- 1)(-6) = 76 
 \end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="sec-binary-splitting-11">
+<div class="para">And the result is</div>
+<div class="displaymath process-math" id="sec-binary-splitting-11-1">
+\begin{equation*}
+s_{0..4} = \frac{T_{0..4}}{Q_{0..4}} = \frac{76}{105}
+\end{equation*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-binary-splitting-12">
-<div class="para">And the result is</div>
-<div class="displaymath process-math" id="sec-binary-splitting-12-1">
-\begin{equation*}
-v = \frac{T_{0..4}}{Q_{0..4}} = \frac{76}{105}
-\end{equation*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-binary-splitting-13">
 <div class="para">Recall that this is the first four terms of the series and</div>
-<div class="displaymath process-math" id="sec-binary-splitting-13-1">
+<div class="displaymath process-math" id="sec-binary-splitting-12-1">
 \begin{equation*}
 1-\frac{1}{3} + \frac{1}{5} - \frac{1}{7} = \frac{76}{105}
 \end{equation*}
 </div>
 <div class="para">the same result. Also note that the intermediate steps can be written as</div>
-<div class="displaymath process-math" id="sec-binary-splitting-13-2">
+<div class="displaymath process-math" id="sec-binary-splitting-12-2">
 \begin{align*}
 \frac{T_{0..2}}{Q_{0..2}} \amp = \frac{2}{3} \amp
 \frac{P_{0..2}}{Q_{0..2}} \frac{T_{2..4}}{Q_{2..4}} \amp = \frac{-1}{3} \frac{-6}{35} = \frac{2}{35}
@@ -1858,12 +1894,12 @@ v = \frac{T_{0..4}}{Q_{0..4}} = \frac{76}{105}
 </div>
 <div class="para">and the first result is the first two terms or <span class="process-math">\(1-1/3\)</span> and the second result the sum of the 3rd and 4th terms of the series or <span class="process-math">\(1/5-1/7\text{.}\)</span>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-binary-splitting-14">When we checked the partial sum of the 3rd and 4th terms, we need to scale the fraction <span class="process-math">\(T_{2..4}/Q_{2..4}\)</span> by the fraction <span class="process-math">\(P_{0..2}/Q_{0..2}\)</span> because ????<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-splitting-13">When we checked the partial sum of the 3rd and 4th terms, we need to scale the fraction <span class="process-math">\(T_{2..4}/Q_{2..4}\)</span> by the fraction <span class="process-math">\(P_{0..2}/Q_{0..2}\)</span> because ????<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-splitting-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="exercise exercise-like" id="ex-bin-split-exp"><h3 class="heading">
-<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
 <div class="para" id="ex-bin-split-exp-1-1">Use binary splitting to find the first four terms of the series for <span class="process-math">\(e^x\)</span> when <span class="process-math">\(x=1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-bin-split-exp-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1934,10 +1970,10 @@ T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(6) + (1)(4) = 16
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-bin-split-exp-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Solution 24.5.1"><a tabindex="-1" href="#ex-bin-split-exp-2" title="Copy heading and permalink for Solution 24.5.1" aria-label="Copy heading and permalink for Solution 24.5.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 24.7.1"><a tabindex="-1" href="#ex-bin-split-exp-2" title="Copy heading and permalink for Solution 24.7.1" aria-label="Copy heading and permalink for Solution 24.7.1">🔗</a></div>
 </div></details>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.5"><a tabindex="-1" href="#ex-bin-split-exp" title="Copy heading and permalink for Exercise 24.5" aria-label="Copy heading and permalink for Exercise 24.5">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.7"><a tabindex="-1" href="#ex-bin-split-exp" title="Copy heading and permalink for Exercise 24.7" aria-label="Copy heading and permalink for Exercise 24.7">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Section 24.5: Binary Splitting Algorithm"><a tabindex="-1" href="#sec-binary-splitting" title="Copy heading and permalink for Section 24.5: Binary Splitting Algorithm" aria-label="Copy heading and permalink for Section 24.5: Binary Splitting Algorithm">🔗</a></div>
 </section>
 <section class="section" id="sec-binary-search-implementation">
@@ -1946,7 +1982,7 @@ T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(6) + (1)(4) = 16
 </h2>
 <div class="para" id="sec-binary-search-implementation-2">The previous section explains how binary splitting was used to rewrite a partial sum of an infinite series. We will now implement this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-binary-search-implementation-3">The key to this is to write the splitting in <a href="ch-more-speed.html#sec-binary-splitting-5-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>. At each stage, we want to calculate the terms <span class="process-math">\(P, Q\)</span> and <span class="process-math">\(T\text{.}\)</span> However, at the lowest level (that is, the leaves of the tree), we need to use the arctan series for this. If we define<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-3">The key to this is to write the splitting in <a href="ch-more-speed.html#sec-binary-splitting-4-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>. At each stage, we want to calculate the terms <span class="process-math">\(P, Q\)</span> and <span class="process-math">\(T\text{.}\)</span> However, at the lowest level (that is, the leaves of the tree), we need to use the arctan series for this. If we define<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">arctan_terms(k) = k== 0 ? (P=1, Q=1, T=1) : (P=-1*(2k-1), Q= 2k+1, T=-1*(2k-1))
 </code></pre></div>
@@ -1965,7 +2001,7 @@ T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(6) + (1)(4) = 16
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-binary-search-implementation-9">which is what we was saw in <a href="ch-more-speed.html#sec-binary-splitting-10-3" class="xref" data-knowl="./knowl/xref/eq-splitting-example-leaves.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.6">(24.6)</a>. Next, we write the splitting term as a recursive formula:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-9">which is what we was saw in <a href="ch-more-speed.html#sec-binary-splitting-9-3" class="xref" data-knowl="./knowl/xref/eq-splitting-example-leaves.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.6">(24.6)</a>. Next, we write the splitting term as a recursive formula:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function binary_split(a::Integer, b::Integer, init::Function)
   if b - a == 1
@@ -1978,7 +2014,7 @@ T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(6) + (1)(4) = 16
   end
 end
 </code></pre></div>
-<div class="para" id="sec-binary-search-implementation-11">This takes in the min and max of the terms and the initialization formula. The first branch of the if statement returns the series if there is only one term (when <span class="process-math">\(b-a=1\)</span> ) otherwise, it splits the terms in half, and calls <code class="code-inline tex2jax_ignore">binary_split</code> recursively on each halves. The return on line 8 is the formula in <a href="ch-more-speed.html#sec-binary-splitting-5-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-11">This takes in the min and max of the terms and the initialization formula. The first branch of the if statement returns the series if there is only one term (when <span class="process-math">\(b-a=1\)</span> ) otherwise, it splits the terms in half, and calls <code class="code-inline tex2jax_ignore">binary_split</code> recursively on each halves. The return on line 8 is the formula in <a href="ch-more-speed.html#sec-binary-splitting-4-1" class="xref" data-knowl="./knowl/xref/eq-splitting-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.4">(24.4)</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-binary-search-implementation-12">The initialization was tested above. The next level can be found with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1991,7 +2027,7 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-binary-search-implementation-16">which is the results from <a href="ch-more-speed.html#sec-binary-splitting-11-1" class="xref" data-knowl="./knowl/xref/ex-splitting-ex-level-2.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.7">(24.7)</a>. The four-term partial sum can be found with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-16">which is the results from <a href="ch-more-speed.html#sec-binary-splitting-10-1" class="xref" data-knowl="./knowl/xref/ex-splitting-ex-level-2.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.7">(24.7)</a>. The four-term partial sum can be found with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">four_terms = binary_split(0, 4, arctan_terms)
 </code></pre></div>
@@ -2005,16 +2041,16 @@ end
 <div class="para" id="sec-binary-search-implementation-20">and again this was the result from above. The exact value of the partial sum can be written as <code class="code-inline tex2jax_ignore">four_terms.T//four_terms.Q</code> and a floating point approximation is <code class="code-inline tex2jax_ignore">four_terms.T/four_terms.Q</code><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="exercise exercise-like" id="sec-binary-search-implementation-21"><h3 class="heading">
-<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
-<div class="para" id="sec-binary-search-implementation-21-1-1">Reproduce the four terms of <span class="process-math">\(e\)</span> that you found by hand in <a href="ch-more-speed.html#ex-bin-split-exp" class="xref" data-knowl="./knowl/xref/ex-bin-split-exp.html" data-reveal-label="Reveal" data-close-label="Close" title="Exercise 24.5">Exercise 24.5</a> using the code in this section. Note: you will need to write a <code class="code-inline tex2jax_ignore">exp_terms</code> function that finds the values of the leaves.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-21-1-1">Reproduce the four terms of <span class="process-math">\(e\)</span> that you found by hand in <a href="ch-more-speed.html#ex-bin-split-exp" class="xref" data-knowl="./knowl/xref/ex-bin-split-exp.html" data-reveal-label="Reveal" data-close-label="Close" title="Exercise 24.7">Exercise 24.7</a> using the code in this section. Note: you will need to write a <code class="code-inline tex2jax_ignore">exp_terms</code> function that finds the values of the leaves.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="solutions">
 <details id="sec-binary-search-implementation-21-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
 <div class="solution solution-like knowl__content">
 <div class="para" id="sec-binary-search-implementation-21-2-1">We start with the initialization function for the leaves or<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">exp_terms = arctan_terms(k) = k== 0 ? (P=1, Q=1, T=1) : (P=1, Q=k, T=1)
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">exp_terms(k::Integer) = k== 0 ? (P=1, Q=1, T=1) : (P=1, Q=k, T=1)
 </code></pre></div>
 <div class="para" id="sec-binary-search-implementation-21-2-3">The leaves are calculated with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -2053,27 +2089,29 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-2-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Solution 24.6.1"><a tabindex="-1" href="#sec-binary-search-implementation-21-2" title="Copy heading and permalink for Solution 24.6.1" aria-label="Copy heading and permalink for Solution 24.6.1">🔗</a></div>
+<div class="para" id="sec-binary-search-implementation-21-2-15">And recall that the exact value of the partial sum can be written as <code class="code-inline tex2jax_ignore">four_terms.T//four_terms.Q</code> and in this case is <span class="process-math">\(\frac{16}{6} = \frac{8}{3}\text{,}\)</span> which is identical to the result we found by hand in <a href="ch-more-speed.html#ex-bin-split-exp" class="xref" data-knowl="./knowl/xref/ex-bin-split-exp.html" data-reveal-label="Reveal" data-close-label="Close" title="Exercise 24.7">Exercise 24.7</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-binary-search-implementation-21-2-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 24.8.1"><a tabindex="-1" href="#sec-binary-search-implementation-21-2" title="Copy heading and permalink for Solution 24.8.1" aria-label="Copy heading and permalink for Solution 24.8.1">🔗</a></div>
 </div></details>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.6"><a tabindex="-1" href="#sec-binary-search-implementation-21" title="Copy heading and permalink for Exercise 24.6" aria-label="Copy heading and permalink for Exercise 24.6">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.8"><a tabindex="-1" href="#sec-binary-search-implementation-21" title="Copy heading and permalink for Exercise 24.8" aria-label="Copy heading and permalink for Exercise 24.8">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Section 24.6: Implementing Binary Splitting"><a tabindex="-1" href="#sec-binary-search-implementation" title="Copy heading and permalink for Section 24.6: Implementing Binary Splitting" aria-label="Copy heading and permalink for Section 24.6: Implementing Binary Splitting">🔗</a></div>
 </section>
 <section class="section" id="ch-more-speed-9">
 <h2 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extending the series to lots of terms</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Extending the exponential series</span>
 </h2>
-<div class="para" id="ch-more-speed-9-2">The sections above were used to demonstrate how to perform binary splitting on a series. Each of the examples used 4 terms so numbers weren’t overwhelming. However, we hope to use this for quite a few terms for practical use. We also return to the series for <span class="process-math">\(e\)</span> so we can compare to results at the beginning of the section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-9-2">The sections above were used to demonstrate how to perform binary splitting on a series. Each of the examples used 4 terms so numbers weren’t overwhelming. However, we hope to use this for quite a few terms for practical use. We also return to the series for <span class="process-math">\(e\)</span> so we can compare to results at the beginning of the section. Make sure that you finish the exercise above before continuing.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-more-speed-9-3">In short, with the <code class="code-inline tex2jax_ignore">binary_search</code> function that we wrote above, we just need to call that function with more terms. We will use a power of 2 since binary splitting is most efficient for that (see in the next section for why).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-9-3">In short, with the <code class="code-inline tex2jax_ignore">binary_split</code> function that we wrote above, we just need to call that function with more terms. We will use a power of 2 since binary splitting is most efficient for that (see in the next section for why).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-more-speed-9-4">For an example that is large but not too large, let try<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">binary_split(0,64,exp_terms)
 </code></pre></div>
-<div class="para" id="ch-more-speed-9-6">which returns <code class="code-inline tex2jax_ignore">(P = 1, Q = 1585267068834414592, T = -2674445815446327044)</code>. The value of <span class="process-math">\(P\)</span> is expected since all values of <span class="process-math">\(P\)</span> are 1 and this is the product of them. However, the other two are odd. <span class="process-math">\(Q\)</span> should be a factorial and after <span class="process-math">\(5\text{,}\)</span> the factorial should end in a 0. And <span class="process-math">\(T\)</span> is negative is strange. There are no negatives in any of the formulas, so where did those get introduced?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-9-6">which returns <code class="code-inline tex2jax_ignore">(P = 1, Q = 1585267068834414592, T = -2674445815446327044)</code>. The value of <span class="process-math">\(P\)</span> is expected since all values of <span class="process-math">\(P\)</span> are 1 and this is the product of them. However, the other two are odd. <span class="process-math">\(Q\)</span> should be a factorial and after <span class="process-math">\(5\text{,}\)</span> the factorial should end in a 0. And <span class="process-math">\(T\)</span> being negative is strange. There are no negatives in any of the formulas, so where did those get introduced?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-more-speed-9-7">The answer as we have seen before in this book is that there was Overflow. We mentioned that <span class="process-math">\(Q\)</span> will be a factorial and that grows quickly and overflows around 50. So let’s just shift to bigs and this is simply done with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-9-7">The answer as we have seen before in this book is that there was Overflow. We mentioned that <span class="process-math">\(Q\)</span> will be a factorial and that grows quickly and overflows with <code class="code-inline tex2jax_ignore">Int64</code> around 50. So let’s just shift to big ints and this is simply done with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">e64 = binary_split(big(0),big(64),exp_terms)
 </code></pre></div>
@@ -2095,38 +2133,64 @@ end
 <div class="para" id="ch-more-speed-9-13">And we can use <code class="code-inline tex2jax_ignore">num_digits_e(e64.T/e64.Q)</code> function to see how accuracy this is. The result is <code class="code-inline tex2jax_ignore">77</code>, which you should notice is the limit of the default BigFloat. We didn’t specify the precision of the BigFloat anywhere, so the default of 256 binary digits is used.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="note remark-like" id="ch-more-speed-9-14"><h3 class="heading">
-<span class="type">Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
 <div class="para" id="ch-more-speed-9-14-1">Although we are using a different technique to calculate the partial sum, the result for a given number of terms should be exactly the same that we did using a for loop above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-14-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Note 24.7"><a tabindex="-1" href="#ch-more-speed-9-14" title="Copy heading and permalink for Note 24.7" aria-label="Copy heading and permalink for Note 24.7">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Note 24.9"><a tabindex="-1" href="#ch-more-speed-9-14" title="Copy heading and permalink for Note 24.9" aria-label="Copy heading and permalink for Note 24.9">🔗</a></div>
 </article>
 <div class="para" id="ch-more-speed-9-15">Above, we were interesting in calculating this to about 1000 digits and noted that we needed precision of <span class="process-math">\(2^{12}\)</span> for the BigFloats and needed about 500 terms. So if we use this precision with <span class="process-math">\(2^9=512\)</span> terms then we should be comparable to above:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">setprecision(2^12) do
   e_approx = @btime let
-    a = binary_split(big(0), big(128), exp_terms)
+    a = binary_split(big(0), big(512), exp_terms)
     a.T/a.Q
   end
   num_digits_e(e_approx)
 end
 </code></pre></div>
-<div class="para" id="ch-more-speed-9-17">results in <code class="code-inline tex2jax_ignore">1166</code> digits of accuracy in <code class="code-inline tex2jax_ignore">115.041 μs</code>, more than 50% faster than the fastest for-loop implementation above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-more-speed-9-17">results in <code class="code-inline tex2jax_ignore">1166</code> digits of accuracy in <code class="code-inline tex2jax_ignore">225.625 μs</code>, which is actually a little slower than above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="note remark-like" id="ch-more-speed-9-18"><h3 class="heading">
-<span class="type">Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">Note</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
 <div class="para" id="ch-more-speed-9-18-1">The code above might look strange because of the <code class="code-inline tex2jax_ignore">let</code> block inside and perhaps the order of terms inside and around it. If you were not timing the calculation, I would not use a <code class="code-inline tex2jax_ignore">let</code> block, but since you would like to know how much time the two lines (3 and 4) are using, we need to time those two and the easiest is as you see above. We put the <code class="code-inline tex2jax_ignore">@btime</code> macro in front of the <code class="code-inline tex2jax_ignore">let</code> because the <code class="code-inline tex2jax_ignore">let</code> block is being timed. Then the <code class="code-inline tex2jax_ignore">e_approx = </code> is the result of the <code class="code-inline tex2jax_ignore">let</code> block.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-18-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Note 24.8"><a tabindex="-1" href="#ch-more-speed-9-18" title="Copy heading and permalink for Note 24.8" aria-label="Copy heading and permalink for Note 24.8">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Section 24.7: Extending the series to lots of terms"><a tabindex="-1" href="#ch-more-speed-9" title="Copy heading and permalink for Section 24.7: Extending the series to lots of terms" aria-label="Copy heading and permalink for Section 24.7: Extending the series to lots of terms">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Note 24.10"><a tabindex="-1" href="#ch-more-speed-9-18" title="Copy heading and permalink for Note 24.10" aria-label="Copy heading and permalink for Note 24.10">🔗</a></div>
+</article>
+<div class="para" id="ch-more-speed-9-19">In <a href="ch-more-speed.html#ex-e-100-000" class="xref" data-knowl="./knowl/xref/ex-e-100-000.html" data-reveal-label="Reveal" data-close-label="Close" title="Exercise 24.6">Exercise 24.6</a>, we calculated <span class="process-math">\(e\)</span> using series to 100,000 terms. We can reproduce this using binary splitting. We need <span class="process-math">\(2^{19}\)</span> binary digits and about 30,000 terms, and since binary splitting uses the same series, we can using these as well with the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">  setprecision(2^19) do
+    approx_e = @btime let
+        bs_e = binary_split(big(0), big(2)^15, exp_terms)
+        approx_e = bs_e.T/bs_e.Q
+    end
+    num_digits_e(approx_e)
+end
+</code></pre></div>
+<div class="para" id="ch-more-speed-9-21">where <span class="process-math">\(2^{15}\)</span> was used because <span class="process-math">\(\log_2(30000)\approx 14.87\text{,}\)</span> so we round up to 15. This results in 133,733 digits of accuracy (which is a bit more than we used above) in 19.081 ms, which is 98% faster than the above algorithm. Recall that we we found about 1000 digits of accuracy, the two algorithm were comparable, as the number of digits increases, the binary splitting one is much preferred. We’ll see why this happens in the next section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-9-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Section 24.7: Extending the exponential series"><a tabindex="-1" href="#ch-more-speed-9" title="Copy heading and permalink for Section 24.7: Extending the exponential series" aria-label="Copy heading and permalink for Section 24.7: Extending the exponential series">🔗</a></div>
 </section>
 <section class="section" id="ch-more-speed-10">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Algorithmic Analysis of Binary Splitting</span>
 </h2>
-<div class="para" id="ch-more-speed-10-2"><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-10-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
-<div class="autopermalink" aria-hidden="true" data-description="Section 24.8: Algorithmic Analysis of Binary Splitting"><a tabindex="-1" href="#ch-more-speed-10" title="Copy heading and permalink for Section 24.8: Algorithmic Analysis of Binary Splitting" aria-label="Copy heading and permalink for Section 24.8: Algorithmic Analysis of Binary Splitting">🔗</a></div>
+<section class="introduction" id="ch-more-speed-10-2">
+<div class="para" id="ch-more-speed-10-2-1">In this section we analysis the binary splitting algorithm in this section. This is more complex that other algorithms that we saw in <a href="ch-algorithm-analysis.html" class="internal" title="Chapter 23: Algorithm Analysis">Chapter 23</a> in that we are concerned with two parameters, <span class="process-math">\(d\)</span> the number of binary digits that we store as well as <span class="process-math">\(n\text{,}\)</span> the number of levels of the the binary splitting that we are doing. For example, in the example just completed above, <span class="process-math">\(d=2^19\)</span> for the number of binary digits stored and <span class="process-math">\(n=15\text{,}\)</span> the number of levels of splitting used. (NEED TO REWRITE--INTS don’t have d digits stored).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-10-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="ch-more-speed-10-3">
+<h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.8.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Analyzing Operations with Big Integers</span>
+</h3>
+<div class="para" id="ch-more-speed-10-3-2">With the size of the integers that we are using, analyzing the resulting size is important for each step in that there is time associated with addition and multiplication. The important part of this is the merge given in <a href="ch-linear-regression.html#ch-linear-regression-3-14-1" class="xref" data-knowl="./knowl/xref/eq-lr-sums.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 42.4">(42.4)</a>. The terms <span class="process-math">\(P_L, Q_L, P_R, Q_R\)</span> are each a single multiplication. Then the terms <span class="process-math">\(T_L\)</span> and <span class="process-math">\(T_R\)</span> are each the sum of two terms.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-10-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-more-speed-10-3-3">There are few different ways to perform multiplication of integers. The simplest is often called <em class="emphasis">schoolbook multiplication</em>, which is the column algorithm learned in elementary school. If each number is <code class="code-inline tex2jax_ignore">d</code> digits, then the multiplication is <span class="process-math">\(O(d^2)\)</span> operations. There are more efficient operations, like Karatsuba multiplication when is <span class="process-math">\(O(d^{log_2(3)})\)</span> operations. Therefore the merge operation is four of these operations, which doesn’t change the order.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-10-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-more-speed-10-3-4">However, note that the size of the integer of each multiplication doubles the number of store digits. So each of the resulting terms are <span class="process-math">\(2d\)</span> digits for the next step.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-more-speed-10-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 24.8.1: Analyzing Operations with Big Integers"><a tabindex="-1" href="#ch-more-speed-10-3" title="Copy heading and permalink for Subsection 24.8.1: Analyzing Operations with Big Integers" aria-label="Copy heading and permalink for Subsection 24.8.1: Analyzing Operations with Big Integers">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 24.8: Algorithmic Analysis of Binary Splitting"><a tabindex="-1" href="#ch-more-speed-10" title="Copy heading and permalink for Section 24.8: Algorithmic Analysis of Binary Splitting" aria-label="Copy heading and permalink for Section 24.8: Algorithmic Analysis of Binary Splitting">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 24: More about Calculation Times"><a tabindex="-1" href="#ch-more-speed" title="Copy heading and permalink for Chapter 24: More about Calculation Times" aria-label="Copy heading and permalink for Chapter 24: More about Calculation Times">🔗</a></div>
 </section>
 </div>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="exercise exercise-like"><h2 class="heading">
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">24.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h2>
+<div class="para">Scale up the calculation of <span class="process-math">\(e\)</span> to 100,000 digits. You will need to first determine the precision needed, then the number of terms needed.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">First, recall that we can use <a href="ch-more-speed.html#eq-decimal-to-binary" class="xref" data-knowl="./knowl/xref/eq-decimal-to-binary.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 24.3">(24.3)</a> to do this calculation and that is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-decimal-to-binary.html">
+\begin{equation*}
+b = \frac{d-1}{\log_{10}(2)} = \frac{99999}{0.30103} \approx 332189
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">and to determine the power of 2 that this needs, take the log based two of this to get 18.34. Let’s round this up to 19 and use <span class="process-math">\(2^{19}\)</span> binary digits.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Next, let’s determine the number of terms needed. Since we are using Taylor Series to calculate <span class="process-math">\(e\text{,}\)</span> there is a analytic formula, but let’s just scale up a bit and test. Increasing the number of terms up and testing the number of digits gotten, I found that 300,000 terms resulted in more than 100,000 digits of accuracy. The code<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">setprecision(2^19) do 
+  e1 = @btime calc_e3(30000)
+  num_digits_e(e1)
+end
+</code></pre></div>
+<div class="para">reports 121291 digits in 998.072 ms.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-e-100-000-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 24.6.1"><a tabindex="-1" href="#ex-e-100-000-2" title="Copy heading and permalink for Solution 24.6.1" aria-label="Copy heading and permalink for Solution 24.6.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 24.6"><a tabindex="-1" href="#ex-e-100-000" title="Copy heading and permalink for Exercise 24.6" aria-label="Copy heading and permalink for Exercise 24.6">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="ch-more-speed.html#ex-e-100-000">In Context</a></span>
+</body>
+</html>

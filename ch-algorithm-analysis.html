@@ -36,8 +36,8 @@ lang: "en-US",
 <meta name="twitter:description" content="Coding mathematics using Julia">
 <meta property="og:description" content="Coding mathematics using Julia">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.58"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.58"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -48,24 +48,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.6';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -606,7 +595,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-poker.html#ch-poker-5" class="internal"><span class="codenumber">21.3</span> <span class="title">Probabilities of Other Hands</span></a></div>
 <ul id="ptx-toc-group-ch-poker-5" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helping Functions for the Poker Hands</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-3" class="internal"><span class="codenumber">21.3.1</span> <span class="title">Helper Functions for the Poker Hands</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-4" class="internal"><span class="codenumber">21.3.2</span> <span class="title">Building a Royal Flush function</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-poker.html#ch-poker-5-5" class="internal"><span class="codenumber">21.3.3</span> <span class="title">Building a Two Pair function</span></a></div></li>
 </ul>
@@ -643,12 +632,12 @@ eBookConfig.enable_chatcodes =  false;
 <ul class="structural toc-item-list active" id="ptx-toc-group-ch-algorithm-analysis">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-4" class="internal"><span class="codenumber">23.1</span> <span class="title">Big-O Notation</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation" class="internal"><span class="codenumber">23.2</span> <span class="title">Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation" class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-horner" class="internal"><span class="codenumber">23.2.1</span> <span class="title">Horner’s Form</span></a></div></li>
 <li class="toc-item toc-subsection">
-<div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
-<ul id="ptx-toc-group-ch-algorithm-analysis-5-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#ch-algorithm-analysis-5-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4" class="internal"><span class="codenumber">23.2.2</span> <span class="title">Benchmarking Polynomial Evaluation</span></a></div>
+<ul id="ptx-toc-group-sect-poly-evaluation-4" class="structural toc-item-list"><li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="ch-algorithm-analysis.html#sect-poly-evaluation-4-3" class="internal"><span class="codenumber">23.2.2.1</span> <span class="title">Horner’s Form</span></a></div></li></ul>
 </li>
 </ul>
 </li>
@@ -668,26 +657,30 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-6" class="internal"><span class="codenumber">24.4</span> <span class="title">Examining and Improving the Time</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-splitting" class="internal"><span class="codenumber">24.5</span> <span class="title">Binary Splitting Algorithm</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#sec-binary-search-implementation" class="internal"><span class="codenumber">24.6</span> <span class="title">Implementing Binary Splitting</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the series to lots of terms</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-9" class="internal"><span class="codenumber">24.7</span> <span class="title">Extending the exponential series</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10" class="internal"><span class="codenumber">24.8</span> <span class="title">Algorithmic Analysis of Binary Splitting</span></a></div>
+<ul id="ptx-toc-group-ch-more-speed-10" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-more-speed.html#ch-more-speed-10-3" class="internal"><span class="codenumber">24.8.1</span> <span class="title">Analyzing Operations with Big Integers</span></a></div></li></ul>
+</li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-collections.html" class="internal"><span class="codenumber">25</span> <span class="title">Collections, Sets and Dictionaries</span></a></div>
 <ul id="ptx-toc-group-ch-collections" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Sets</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.3</span> <span class="title">Dictionaries</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.4</span> <span class="title">User-created collections</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-8" class="internal"><span class="codenumber">25.5</span> <span class="title">Iterable Collection</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-4" class="internal"><span class="codenumber">25.1</span> <span class="title">Refresher on the Vector Basics</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-5" class="internal"><span class="codenumber">25.2</span> <span class="title">Abstract Collection and Iteration</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sec-sets" class="internal"><span class="codenumber">25.3</span> <span class="title">Sets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-dictionaries" class="internal"><span class="codenumber">25.4</span> <span class="title">Dictionaries</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#sect-user-defined-collection" class="internal"><span class="codenumber">25.5</span> <span class="title">User-created collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Iterable Collection</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-collections.html#ch-collections-9" class="internal"><span class="codenumber">25.6</span> <span class="title">Indexable Collection</span></a></div>
-<ul id="ptx-toc-group-ch-collections-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-3" class="internal"><span class="codenumber">25.6.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-9-4" class="internal"><span class="codenumber">25.6.2</span> <span class="title">Indexing on other collections</span></a></div></li>
+<div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Indexable Collection</span></a></div>
+<ul id="ptx-toc-group-ch-collections-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-3" class="internal"><span class="codenumber">25.7.1</span> <span class="title">Listing of Methods for Indexable Collection</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10-4" class="internal"><span class="codenumber">25.7.2</span> <span class="title">Indexing on other collections</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-10" class="internal"><span class="codenumber">25.7</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-collections.html#ch-collections-11" class="internal"><span class="codenumber">25.8</span> <span class="title">Summary of Abstract Collections</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -720,10 +713,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-4" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
-<ul id="ptx-toc-group-ch-dates-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-4-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-5" class="internal"><span class="codenumber">27.2</span> <span class="title">Times during a Day</span></a></div>
+<ul id="ptx-toc-group-ch-dates-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-3" class="internal"><span class="codenumber">27.2.1</span> <span class="title">Parsing and Formatting Times</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-5-4" class="internal"><span class="codenumber">27.2.2</span> <span class="title">Details of Time types</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -734,53 +727,54 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-dates.html#ch-dates-6" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
-<ul id="ptx-toc-group-ch-dates-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-6-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
+<div class="toc-title-box"><a href="ch-dates.html#ch-dates-7" class="internal"><span class="codenumber">27.4</span> <span class="title">Arithmetic with Dates and Times and Comparisons</span></a></div>
+<ul id="ptx-toc-group-ch-dates-7" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-3" class="internal"><span class="codenumber">27.4.1</span> <span class="title">Durations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-7-4" class="internal"><span class="codenumber">27.4.2</span> <span class="title">Compound Periods</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-time-zone" class="internal"><span class="codenumber">27.5</span> <span class="title">Time Zones</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-8" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#sect-utc" class="internal"><span class="codenumber">27.5</span> <span class="title">Coordinated Universal Time and Time Zones</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-dates.html#ch-dates-9" class="internal"><span class="codenumber">27.6</span> <span class="title">Summary of Dates and Times</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-strings.html" class="internal"><span class="codenumber">28</span> <span class="title">Using Strings</span></a></div>
 <ul id="ptx-toc-group-ch-strings" class="structural toc-item-list">
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-parsing-strings" class="internal"><span class="codenumber">28.1</span> <span class="title">Parsing Strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-4" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-5" class="internal"><span class="codenumber">28.2</span> <span class="title">Loading a file of strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-6" class="internal"><span class="codenumber">28.3</span> <span class="title">Strings of Unicode Characters</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-7" class="internal"><span class="codenumber">28.4</span> <span class="title">Strings are indexable, really?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-8" class="internal"><span class="codenumber">28.5</span> <span class="title">Strings are immutable</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-9" class="internal"><span class="codenumber">28.6</span> <span class="title">Splitting up a String</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-10" class="internal"><span class="codenumber">28.7</span> <span class="title">Writing functions with string arguments</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#sect-simple-pattern-match-string" class="internal"><span class="codenumber">28.8</span> <span class="title">Simple Pattern Matching in Strings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-strings.html#ch-strings-12" class="internal"><span class="codenumber">28.9</span> <span class="title">Summary of Strings</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-regexp.html" class="internal"><span class="codenumber">29</span> <span class="title">Regular Expressions</span></a></div>
 <ul id="ptx-toc-group-ch-regexp" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-3" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.1</span> <span class="title">Motivating Example: parsing a polynomial</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-4" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-4-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.2</span> <span class="title">Basic Regular Expressions</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-5" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-3" class="internal"><span class="codenumber">29.2.1</span> <span class="title">Character Class and Ranges</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-4" class="internal"><span class="codenumber">29.2.2</span> <span class="title">Optional sets of characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-5" class="internal"><span class="codenumber">29.2.3</span> <span class="title">Digits and alphabetic characters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5-6" class="internal"><span class="codenumber">29.2.4</span> <span class="title">Quantifiers</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-5" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-6" class="internal"><span class="codenumber">29.3</span> <span class="title">Extracting substrings with Regular Expressions</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-7" class="internal"><span class="codenumber">29.4</span> <span class="title">Matching integers and decimals</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-9" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,13 +1169,21 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-polynomial.html" class="internal"><span class="codenumber">53</span> <span class="title">Creating a Polynomial Module</span></a></div>
 <ul id="ptx-toc-group-ch-polynomial" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-module" class="internal"><span class="codenumber">53.1</span> <span class="title">Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.2</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-6" class="internal"><span class="codenumber">53.4</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-7" class="internal"><span class="codenumber">53.5</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-rethinking-polynomials" class="internal"><span class="codenumber">53.1</span> <span class="title">Rethinking the Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-structure" class="internal"><span class="codenumber">53.2</span> <span class="title">Creating a new Polynomial Structure</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-test-poly" class="internal"><span class="codenumber">53.3</span> <span class="title">Testing the Polynomial Module</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
+<ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -1329,7 +1331,7 @@ eBookConfig.enable_chatcodes =  false;
 <div class="autopermalink" aria-hidden="true" data-description="Objectives 23"><a tabindex="-1" href="#ch-algorithm-analysis-2" title="Copy heading and permalink for Objectives 23" aria-label="Copy heading and permalink for Objectives 23">🔗</a></div>
 </article>
 <section class="introduction" id="ch-algorithm-analysis-3">
-<div class="para" id="ch-algorithm-analysis-3-1">This chapter will be a brief introduction to the analysis of algorithms.  As we have already seen in the past couple of chapters, timing algorithms is a decent way to determining how well they run, however sometimes a more in-depth analysis is needed. We will cover what is called big-O notation and analyze a few algorithms here.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-3-1">This chapter will be a brief introduction to the analysis of algorithms. As we have already seen in the past couple of chapters, timing algorithms is a decent way to determining how well they run, however sometimes a more in-depth analysis is needed. We will cover what is called big-O notation and analyze a few algorithms here.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="section" id="ch-algorithm-analysis-4">
 <h2 class="heading hide-type">
@@ -1351,7 +1353,7 @@ eBookConfig.enable_chatcodes =  false;
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Definition 23.1"><a tabindex="-1" href="#def-big-o" title="Copy heading and permalink for Definition 23.1" aria-label="Copy heading and permalink for Definition 23.1">🔗</a></div>
 </article>
-<div class="para" id="ch-algorithm-analysis-4-3">For example, let <span class="process-math">\(f(n) = 3n^2-2n+6\text{.}\)</span>  This function is <span class="process-math">\(O(n^2)\)</span> because<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-4-3">For example, let <span class="process-math">\(f(n) = 3n^2-2n+6\text{.}\)</span> This function is <span class="process-math">\(O(n^2)\)</span> because<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-algorithm-analysis-4-4">
 <div class="displaymath process-math" id="ch-algorithm-analysis-4-4-1">
@@ -1398,32 +1400,32 @@ eBookConfig.enable_chatcodes =  false;
 </article><div class="autopermalink" aria-hidden="true" data-description="Exercise 23.2"><a tabindex="-1" href="#ch-algorithm-analysis-4-6" title="Copy heading and permalink for Exercise 23.2" aria-label="Copy heading and permalink for Exercise 23.2">🔗</a></div>
 </article><div class="autopermalink" aria-hidden="true" data-description="Section 23.1: Big-O Notation"><a tabindex="-1" href="#ch-algorithm-analysis-4" title="Copy heading and permalink for Section 23.1: Big-O Notation" aria-label="Copy heading and permalink for Section 23.1: Big-O Notation">🔗</a></div>
 </section>
-<section class="section" id="ch-algorithm-analysis-5">
+<section class="section" id="sect-poly-evaluation">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Evaluation</span>
 </h2>
-<section class="introduction" id="ch-algorithm-analysis-5-2">
-<div class="para" id="ch-algorithm-analysis-5-2-1">An example that we will see again in <a href="ch-comp-types.html" class="internal" title="Chapter 12: Creating New Data Types in Julia">Chapter 12</a>, it that of evaluating a polynomial. If<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="introduction" id="sect-poly-evaluation-2">
+<div class="para" id="sect-poly-evaluation-2-1">Recall that in <a href="ch-comp-types.html" class="internal" title="Chapter 12: Creating New Data Types in Julia">Chapter 12</a>, we defined a Polynomial type and it is helpful to evaluate a polynomial. If<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-2-2">
+<div class="para logical" id="sect-poly-evaluation-2-2">
 <div class="displaymath process-math" id="eq-poly">
 \begin{equation}
 p(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n\tag{23.1}
 \end{equation}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-2-3">If we evaluate the polynomial as is counting powers as repeated multiplication, then the number of additions is <span class="process-math">\(n\)</span> and the number of multiplication is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-2-3">If we evaluate the polynomial as is counting powers as repeated multiplication, then the number of additions is <span class="process-math">\(n\)</span> and the number of multiplication is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-2-4">
-<div class="displaymath process-math" id="ch-algorithm-analysis-5-2-4-1">
+<div class="para logical" id="sect-poly-evaluation-2-4">
+<div class="displaymath process-math" id="sect-poly-evaluation-2-4-1">
 \begin{equation*}
 M(n) = 1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-2-5">This shows that polynomial evaluation is <span class="process-math">\(O(n^2)\)</span> since <span class="process-math">\(\lim_{n \rightarrow \infty} M(n)/n^2 = 1/2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-2-5">This shows that polynomial evaluation is <span class="process-math">\(O(n^2)\)</span> since <span class="process-math">\(\lim_{n \rightarrow \infty} M(n)/n^2 = 1/2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="subsection" id="sect-horner">
 <h3 class="heading hide-type">
@@ -1443,207 +1445,181 @@ p(x) = a_0 + x(a_1 + x(a_2 + x(a_3 \cdots + a_n x)))\tag{23.2}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Subsection 23.2.1: Horner’s Form"><a tabindex="-1" href="#sect-horner" title="Copy heading and permalink for Subsection 23.2.1: Horner’s Form" aria-label="Copy heading and permalink for Subsection 23.2.1: Horner’s Form">🔗</a></div>
 </section>
-<section class="subsection" id="ch-algorithm-analysis-5-4">
+<section class="subsection" id="sect-poly-evaluation-4">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.2.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Benchmarking Polynomial Evaluation</span>
 </h3>
-<section class="introduction" id="ch-algorithm-analysis-5-4-2">
-<div class="para" id="ch-algorithm-analysis-5-4-2-1">Let’s actually see some actual data in this.  First, the polynomial evaluation can be written as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="introduction" id="sect-poly-evaluation-4-2">
+<div class="para" id="sect-poly-evaluation-4-2-1">We’re going to benchmark polynomial evaluation using both the standard form in <a href="ch-algorithm-analysis.html#eq-poly" class="xref" data-knowl="./knowl/xref/eq-poly.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 23.1">(23.1)</a> and <a href="ch-algorithm-analysis.html#eq-horner" class="xref" data-knowl="./knowl/xref/eq-horner.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 23.2">(23.2)</a> to determine if in fact the order looks correct. Let’s start with the standard polynomial evaluation. First, let’s look at a different implementation than that in <a href="ch-comp-types.html#sect-poly-parametric" class="internal" title="Section 12.3: Polynomials: A parametric data type">Section 12.3</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sect-poly-evaluation-4-2-2">If the coefficients are stored in the vector <code class="code-inline tex2jax_ignore">coeffs</code>, then the following will perform polynomial evaluation at <code class="code-inline tex2jax_ignore">x</code> using the function <code class="code-inline tex2jax_ignore">pow</code> to perform the power by repeated multiplication.<details class="ptx-footnote" aria-live="polite" id="sect-poly-evaluation-4-2-2-4"><summary class="ptx-footnote__number" title="Footnote 23.1"><sup> 1 </sup></summary>
+<div class="ptx-footnote__contents" id="sect-poly-evaluation-4-2-2-4">This is used to make the point, not to do efficient evaluation.
+</div></details><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function poly1(coeffs::Vector{T}, x::S) where {T &lt;: Number, S &lt;: Number}
-  local sum = zero(T)
-  function pow(x::T,n::Int) where T &lt;: Number
-    local prod = one(T)
-    for j=1:n
-      prod *=x
-    end
-    prod
-  end
-  for n=1:length(coeffs)
-    sum += coeffs[n]*pow(x,n-1)
-  end
-  sum
+	local sum = zero(T)
+	function pow(x::T,n::Int) where T &lt;: Number
+		local prod = one(T)
+		for j=1:n
+			prod *=x
+		end
+		prod
+	end
+	for n=1:length(coeffs)
+		sum += coeffs[n]*pow(x,n-1)
+	end
+	sum
 end
 </code></pre></div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-3">where the <code class="code-inline tex2jax_ignore">where {T &lt;: Number, S &lt;: Number}</code> will be explained in <a href="ch-adv-functions.html" class="internal" title="Chapter 11: Advanced Function Features of Julia">Chapter 11</a>, but this allows any subtype of Number to be taken.  Also, we have defined the power to be repeated multiplication using a for loop, since Julia’s power function is quite efficient--we want to show the results from above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-4">To test this, first we will use <code class="code-inline tex2jax_ignore">BigFloat</code>s as the coefficients to slow down the operations a bit, otherwise it is hard to measure the time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-4">To test this, first we will use <code class="code-inline tex2jax_ignore">BigFloat</code>s as the coefficients to slow down the operations a bit, otherwise it is hard to measure the time.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-5">Let’s do some testing and we’ll need the <code class="code-inline tex2jax_ignore">BenchmarkTools</code> and <code class="code-inline tex2jax_ignore">CairoMakie</code> (for plotting). We also need <code class="code-inline tex2jax_ignore">Random</code> to set the seed and <code class="code-inline tex2jax_ignore">LsqFit</code> to fit the data we’ll generate to a curve. Make sure these are downloaded and installed, then run:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-5">
-<div class="para">Let’s do some testing and we’ll need the <code class="code-inline tex2jax_ignore">BenchmarkTools</code> and <code class="code-inline tex2jax_ignore">CairoMakie</code> (for plotting). We also need <code class="code-inline tex2jax_ignore">Random</code> to set the seed and <code class="code-inline tex2jax_ignore">LsqFit</code> to fit the data we’ll generate to a curve.</div>
-<pre class="code-display tex2jax_ignore clipboardable">using BenchmarkTools, CairoMakie, Random, LsqFit
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">using BenchmarkTools, CairoMakie, Random, LsqFit
 CairoMakie.activate!()
-Random.seed!(132)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+Random.seed!(1234)
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-7">The following will time using the <code class="code-inline tex2jax_ignore">@belapsed</code> macro which returns the amount of time a function takes given in seconds. This is needed because we need to store the result. Note that in the previous chapters we’ve used the <code class="code-inline tex2jax_ignore">@btime</code> macro which times the function and gives additional information as well as the return value. We are only interested in the amount of time in this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<article class="remark remark-like" id="ch-algorithm-analysis-5-4-2-6"><h4 class="heading">
-<span class="type">Remark</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
-</h4>
-<div class="para" id="ch-algorithm-analysis-5-4-2-6-1">There are a few plots in this section and we will be using a package called <code class="code-inline tex2jax_ignore">Makie</code> to do the plots.  We will explore this in detail in <a href="ch-plotting-makie.html" class="internal" title="Chapter 14: Using Makie for Plots">Chapter 14</a>, however, copying the code to produce the plots is sufficient for this chapter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Remark 23.3"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-6" title="Copy heading and permalink for Remark 23.3" aria-label="Copy heading and permalink for Remark 23.3">🔗</a></div>
-</article>
-<div class="para" id="ch-algorithm-analysis-5-4-2-7">The following will time using the <code class="code-inline tex2jax_ignore">@belapsed</code> macro which returns the amount of time a function takes given in seconds. This is needed because we need to store the result. Note that in the previous chapters we’ve used the <code class="code-inline tex2jax_ignore">@btime</code> macro which times the function and gives additional information as well as the return value.  We are only interested in the amount of time in this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-8">
-<pre class="code-display tex2jax_ignore clipboardable">time = zeros(351)
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">time = zeros(351)
 r = 1:50:351
 for i=r
-  coeffs = rand(i+1)
-  time[i] = @belapsed poly1($coeffs,1/3)
+	coeffs = rand(i+1)
+	time[i] = @belapsed poly1($coeffs,1/3)
 end
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-9">which will take quite a bit time. After this runs, if we create a scatter plot with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-9">which will take quite a bit time.  After this runs, if we create a scatter plot with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-10">
-<pre class="code-display tex2jax_ignore clipboardable">fig, ax = scatter(r,time[r])
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">scatter(r,time[r])
+</code></pre></div>
 <figure class="figure figure-like" id="fig-poly-eval"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="external/plots/algorithm-analysis/plot01.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.4"><a tabindex="-1" href="#fig-poly-eval" title="Copy heading and permalink for Figure 23.4" aria-label="Copy heading and permalink for Figure 23.4">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Plot of times to evaluate a polynomial of degree 1, 51, ..., 351<div class="autopermalink" aria-hidden="true" data-description="Figure 23.3"><a tabindex="-1" href="#fig-poly-eval" title="Copy heading and permalink for Figure 23.3" aria-label="Copy heading and permalink for Figure 23.3">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-5-4-2-12">Hopefully visually you can see that it appears to be nonlinear and perhaps you can see that it is may be quadratic.  We will fit a quadratic to these points by first defining the model as a quadratic:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-12">Hopefully visually you can see that it appears to be nonlinear and perhaps you can see that it is may be quadratic. We will fit a quadratic to these points by first defining the model as a quadratic:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-13">
-<pre class="code-display tex2jax_ignore clipboardable">model(t, p) = @. p[1]+p[2]*t+p[3]*t^2
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">model(t, p) = @. p[1]+p[2]*t+p[3]*t^2
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-14">where broadcasting using <code class="code-inline tex2jax_ignore">@.</code> that was explained in <a href="ch-arrays.html#sect-broadcasting" class="internal" title="Section 6.5: Element by Element Operations (Broadcasting)">Section 6.5</a> and then fit the data to the model with:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-14">where broadcasting using <code class="code-inline tex2jax_ignore">@.</code> that was explained in <a href="ch-arrays.html#sect-broadcasting" class="internal" title="Section 6.5: Element by Element Operations (Broadcasting)">Section 6.5</a> and then fit the data to the model with:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fit = curve_fit(model, r, time[r], [1e-8,1e-8,1e-8])
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-16">and note that the output will not be particularly helpful. The arguments for this function are the model that has to have a form similar to what we suggested, the next two are the data that we are trying to fit and the last are some initial guesses. These are sometimes hard to determine.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-15">
-<pre class="code-display tex2jax_ignore clipboardable">fit = curve_fit(model, r, time[r], [1e-8,1e-8,1e-8])
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-17">The results that we are looking for are the best-fit parameters and these can be found with <code class="code-inline tex2jax_ignore">fit.param</code>:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-16">and note that the output will not be particularly helpful.  What we are looking for are the best-fit parameters and these can be found with <code class="code-inline tex2jax_ignore">fit.param</code> and the results are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-17">
+<div class="para logical" id="sect-poly-evaluation-4-2-18">
 <pre class="code-display tex2jax_ignore clipboardable">3-element Vector{Float64}:
   6.636565666123923e-7
  -3.7652064597589e-8
   6.108561075647983e-10
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-18">These are all small, however, the important thing to determine is if they are possibly zero.  We can use the confidence interval of each is found with <code class="code-inline tex2jax_ignore">confidence_interval(fit, 0.05)</code> which returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-19">These are all small, however, the important thing to determine is if they are possibly zero. We can use the confidence interval of each is found with <code class="code-inline tex2jax_ignore">confidence_interval(fit, 0.05)</code> which returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-19">
+<div class="para logical" id="sect-poly-evaluation-4-2-20">
 <pre class="code-display tex2jax_ignore clipboardable">3-element Vector{Tuple{Float64, Float64}}:
   (-8.762753517690063e-7, 2.203588484993791e-6)
   (-5.8097027280678223e-8, -1.7207101914499782e-8)
   (5.549847084532201e-10, 6.667275066763765e-10)
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-20">These show the 95%-confidence intervals for the three parameters. We are looking for the largest non-zero term, which is the third one.  Since the above fits all three terms, we will redo the fit with only the third term as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-21">These show the 95%-confidence intervals for the three parameters. We are looking for the largest non-zero term, which is the third one. Since the above fits all three terms, we will redo the fit with only the third term as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-21">
+<div class="para logical" id="sect-poly-evaluation-4-2-22">
 <pre class="code-display tex2jax_ignore clipboardable">model2(t,p) = @. p[1]*t^2
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-22">
-<div class="para">and then fit the data with</div>
-<pre class="code-display tex2jax_ignore clipboardable">fit2 = curve_fit(model2, r, time[r], [1.0])
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-23">and then fit the data with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-2-23">
-<div class="para">We can add the curve to the plot above with:</div>
-<pre class="code-display tex2jax_ignore clipboardable">lines!(ax, 0:225,t-&gt;fit2.param[1]*t^2)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fit2 = curve_fit(model2, r, time[r], [1.0])
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-25">We can produce a plot with the curve together with the data with the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-25" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-2-24">which is the following plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fig, ax = scatter(r,time[r])
+lines!(ax, 0:375,t-&gt;fit2.param[1]*t^2)
+fig
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-2-27">or<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-27" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-fit2"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/plot02.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.5"><a tabindex="-1" href="#fig-poly-fit2" title="Copy heading and permalink for Figure 23.5" aria-label="Copy heading and permalink for Figure 23.5">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.4"><a tabindex="-1" href="#fig-poly-fit2" title="Copy heading and permalink for Figure 23.4" aria-label="Copy heading and permalink for Figure 23.4">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-5-4-2-26">and although it doesn’t look like a perfect fit, it does appear to be quadratic.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-2-26" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-2-29">and although it doesn’t look like a perfect fit, it does appear to be quadratic.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-2-29" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
-<section class="subsubsection" id="ch-algorithm-analysis-5-4-3">
+<section class="subsubsection" id="sect-poly-evaluation-4-3">
 <h4 class="heading hide-type">
 <span class="type">Subsubsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.2.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Horner’s Form</span>
 </h4>
-<div class="para" id="ch-algorithm-analysis-5-4-3-2">We will compare this to Horner’s form, which we can write in Julia as:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-2">As mentioned above, there is also Horner’s form of the polynomial as defined in <a href="ch-algorithm-analysis.html#eq-horner" class="xref" data-knowl="./knowl/xref/eq-horner.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 23.2">(23.2)</a> that we can write in Julia with:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function horner(coeffs::Vector{T},x::S) where {T &lt;: Number, S &lt;: Number}
-  local result = coeffs[end]
-  for i=length(coeffs)-1:-1:1
-    result = x*result+coeffs[i]
-  end
-  result
+	local result = coeffs[end]
+	for i=length(coeffs)-1:-1:1
+		result = x*result+coeffs[i]
+	end
+	result
 end
 </code></pre></div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-4">and then similar to above, we will time this method for different lengths:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-4">and then similar to above, we will time this method for different lengths:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">htime = zeros(351)
+<div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">horner_time = zeros(351)
 r = 1:50:351
 for i=r
-  coeffs = rand(i)
-  htime[i] = @belapsed horner($coeffs,10/3)
+	coeffs = rand(i)
+	horner_time[i] = @belapsed horner($coeffs,10/3)
 end
 </code></pre></div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-6">and plot the results:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-6">and plot the results:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-3-7">
-<pre class="code-display tex2jax_ignore clipboardable">scatter(r,htime[r])
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-8">which results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">scatter(r,horner_time[r])
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-3-8">which results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-fit3"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/plot03.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.6"><a tabindex="-1" href="#fig-poly-fit3" title="Copy heading and permalink for Figure 23.6" aria-label="Copy heading and permalink for Figure 23.6">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.5"><a tabindex="-1" href="#fig-poly-fit3" title="Copy heading and permalink for Figure 23.5" aria-label="Copy heading and permalink for Figure 23.5">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-5-4-3-10">and this look much more linear than the previous one.  For this model, we’ll fit a linear function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-10">and this look much more linear than the previous one. For this model, we’ll fit a linear function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-3-11">
-<pre class="code-display tex2jax_ignore clipboardable">fit3 = curve_fit((t,p) -&gt; p[1].*t, r, htime[r], [1e-8])
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fit3 = curve_fit((t,p) -&gt; p[1].*t, r, horner_time[r], [1e-8])
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-3-12">and if you’re interested in the value of the parameter (slope of the line), <code class="code-inline tex2jax_ignore">fit3.param</code> returns <code class="code-inline tex2jax_ignore">9.19033757341972e-10</code>. Looking at it visually, let’s add the plot of the line to the scatter plot above with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">lines!(ax, 1:360, t-&gt;fit3.params[1]*t)
+</code></pre></div>
+<div class="para logical" id="sect-poly-evaluation-4-3-14">
+<pre class="code-display tex2jax_ignore clipboardable">
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-12">and if you’re interested in the value of the parameter (slope of the line), <code class="code-inline tex2jax_ignore">fit3.param</code> returns <code class="code-inline tex2jax_ignore">1.8253874361922209e-9</code>.  Looking at it visually, let’s add the plot of the line to the scatter plot above with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-3-13">
-<pre class="code-display tex2jax_ignore clipboardable">lines!(ax, 1:360, t-&gt;fit3.params[1]*t)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-14">and this results in the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-15">and this results in the following plot:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-poly-fit4"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/plot04.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.7"><a tabindex="-1" href="#fig-poly-fit4" title="Copy heading and permalink for Figure 23.7" aria-label="Copy heading and permalink for Figure 23.7">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.6"><a tabindex="-1" href="#fig-poly-fit4" title="Copy heading and permalink for Figure 23.6" aria-label="Copy heading and permalink for Figure 23.6">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-5-4-3-16">Overall, these results show that the time taken to evaluate a polynomial using Horner’s form, is <span class="process-math">\(O(n)\text{.}\)</span>  This evidence shows that Horner’s form of the polynomial is much faster and putting these two scatter plots together with:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sect-poly-evaluation-4-3-17">Overall, these results show that the time taken to evaluate a polynomial using Horner’s form, is <span class="process-math">\(O(n)\text{.}\)</span> This evidence shows that Horner’s form of the polynomial is much faster and putting these two scatter plots together with:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-5-4-3-17">
-<pre class="code-display tex2jax_ignore clipboardable">fig, ax =  scatter(r, time[r])
-scatter!(ax, r, htime[r])
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fig, ax = scatter(r, horner_time[r])
+lines!(ax,1:351,t-&gt;fit3.param[1]*t)
 fig
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-algorithm-analysis-5-4-3-18">and the results are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</code></pre></div>
+<div class="para" id="sect-poly-evaluation-4-3-19">and the results are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sect-poly-evaluation-4-3-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-compare-to-horner"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/plot05.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.8"><a tabindex="-1" href="#fig-compare-to-horner" title="Copy heading and permalink for Figure 23.8" aria-label="Copy heading and permalink for Figure 23.8">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Subsubsection 23.2.2.1: Horner’s Form"><a tabindex="-1" href="#ch-algorithm-analysis-5-4-3" title="Copy heading and permalink for Subsubsection 23.2.2.1: Horner’s Form" aria-label="Copy heading and permalink for Subsubsection 23.2.2.1: Horner’s Form">🔗</a></div>
-</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 23.2.2: Benchmarking Polynomial Evaluation"><a tabindex="-1" href="#ch-algorithm-analysis-5-4" title="Copy heading and permalink for Subsection 23.2.2: Benchmarking Polynomial Evaluation" aria-label="Copy heading and permalink for Subsection 23.2.2: Benchmarking Polynomial Evaluation">🔗</a></div>
-</section><div class="autopermalink" aria-hidden="true" data-description="Section 23.2: Polynomial Evaluation"><a tabindex="-1" href="#ch-algorithm-analysis-5" title="Copy heading and permalink for Section 23.2: Polynomial Evaluation" aria-label="Copy heading and permalink for Section 23.2: Polynomial Evaluation">🔗</a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.7"><a tabindex="-1" href="#fig-compare-to-horner" title="Copy heading and permalink for Figure 23.7" aria-label="Copy heading and permalink for Figure 23.7">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Subsubsection 23.2.2.1: Horner’s Form"><a tabindex="-1" href="#sect-poly-evaluation-4-3" title="Copy heading and permalink for Subsubsection 23.2.2.1: Horner’s Form" aria-label="Copy heading and permalink for Subsubsection 23.2.2.1: Horner’s Form">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Subsection 23.2.2: Benchmarking Polynomial Evaluation"><a tabindex="-1" href="#sect-poly-evaluation-4" title="Copy heading and permalink for Subsection 23.2.2: Benchmarking Polynomial Evaluation" aria-label="Copy heading and permalink for Subsection 23.2.2: Benchmarking Polynomial Evaluation">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 23.2: Polynomial Evaluation"><a tabindex="-1" href="#sect-poly-evaluation" title="Copy heading and permalink for Section 23.2: Polynomial Evaluation" aria-label="Copy heading and permalink for Section 23.2: Polynomial Evaluation">🔗</a></div>
 </section>
 <section class="section" id="ch-algorithm-analysis-6">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Interpreting big-O results</span>
 </h2>
-<div class="para" id="ch-algorithm-analysis-6-2">Typically algorithms grows as some function of  <span class="process-math">\(n\text{,}\)</span> which is a measure of the size of the problem.  Determining the order of the algorithm can be tricky although we can use numerics like above to find the timing of algorithms for various sizes of the problem.  Then doing some data-fitting, we can often find the order of the algorithm.  We’ll see another example of this in the next section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-6-2">Typically algorithms grows as some function of <span class="process-math">\(n\text{,}\)</span> which is a measure of the size of the problem. Determining the order of the algorithm can be tricky although we can use numerics like above to find the timing of algorithms for various sizes of the problem. Then doing some data-fitting, we can often find the order of the algorithm. We’ll see another example of this in the next section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-6-3">Understanding different orders is helpful and this means understanding how functions grow.  Here are a bunch of standard algorithm functions and their plots:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-6-3">Understanding different orders is helpful and this means understanding how functions grow. Here are a bunch of standard algorithm functions and their plots:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">fig = Figure()
 ax = Axis(fig[1,1])
@@ -1662,7 +1638,7 @@ fig
 <div class="para" id="ch-algorithm-analysis-6-5">And the result is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-o-of-n-compare"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/plot06.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.9"><a tabindex="-1" href="#fig-o-of-n-compare" title="Copy heading and permalink for Figure 23.9" aria-label="Copy heading and permalink for Figure 23.9">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.8"><a tabindex="-1" href="#fig-o-of-n-compare" title="Copy heading and permalink for Figure 23.8" aria-label="Copy heading and permalink for Figure 23.8">🔗</a></div></figcaption>
 </figure>
 <div class="para" id="ch-algorithm-analysis-6-7">This would basically show that if there are choices of algorithms, to use an algorithm with a lower order in that for large values of problem size will run faster.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1672,7 +1648,7 @@ fig
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Data to determine Algorithm order</span>
 </h2>
-<div class="para" id="ch-algorithm-analysis-7-2">Typically, the best way to analyze an algorithm is to determine the number of operations as a function of <span class="process-math">\(n\text{,}\)</span> however, let’s look at this as a data analysis problem.  As an example, we’ll look at this as the Fast Fourier Transform, discussed in Chapter \ref{ch:complex}.  This is a classic example of improving an algorithm to change the order.  For this we need the <code class="code-inline tex2jax_ignore">FFTW</code> package, which you probably need to add and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-7-2">Typically, the best way to analyze an algorithm is to determine the number of operations as a function of <span class="process-math">\(n\text{,}\)</span> however, let’s look at this as a data analysis problem. As an example, we’ll look at this as the Fast Fourier Transform, discussed in Chapter \ref{ch:complex}. This is a classic example of improving an algorithm to change the order. For this we need the <code class="code-inline tex2jax_ignore">FFTW</code> package, which you probably need to add and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-algorithm-analysis-7-3">
 <pre class="code-display tex2jax_ignore clipboardable"> using FFTW </pre>
@@ -1683,30 +1659,24 @@ fig
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">times3 = Float64[]
 sizes3 = [2^n for n=10:18]
 for size in sizes3
-  x=rand(size)
-  t = @belapsed fft($x)
-  push!(times3,t)
+	x=rand(size)
+	t = @belapsed fft($x)
+	push!(times3,t)
 end
 </code></pre></div>
 <div class="para" id="ch-algorithm-analysis-7-6">which calculates the FFT for sizes <code class="code-inline tex2jax_ignore">2^10</code> to <code class="code-inline tex2jax_ignore">2^18</code> and stores the results in the variable <code class="code-inline tex2jax_ignore">times</code>. Then, let’s plot the results with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-7-7">
-<pre class="code-display tex2jax_ignore clipboardable">scatter(sizes3,times3, legend = false)
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">scatter(sizes3,times3, legend = false)
+</code></pre></div>
 <div class="para" id="ch-algorithm-analysis-7-8">which results in the plot<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <figure class="figure figure-like" id="fig-fft"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="external/plots/algorithm-analysis/fftw.png" class="contained" alt="(for accessibility)"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 23.10"><a tabindex="-1" href="#fig-fft" title="Copy heading and permalink for Figure 23.10" aria-label="Copy heading and permalink for Figure 23.10">🔗</a></div></figcaption>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Scatter plot of times for FFT calculations on random vectors.<div class="autopermalink" aria-hidden="true" data-description="Figure 23.9"><a tabindex="-1" href="#fig-fft" title="Copy heading and permalink for Figure 23.9" aria-label="Copy heading and permalink for Figure 23.9">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-7-10">Since it appears to be growing more that linearly, let’s try the functions <code class="code-inline tex2jax_ignore">t*log(t)</code> and <code class="code-inline tex2jax_ignore">t^2</code>.  Fitting a curve to both of these is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-7-10">Since it appears to be growing more that linearly, let’s try the functions <code class="code-inline tex2jax_ignore">t*log(t)</code> and <code class="code-inline tex2jax_ignore">t^2</code>. Fitting a curve to both of these is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-7-11">
-<pre class="code-display tex2jax_ignore clipboardable">fit_fft = curve_fit((t,p) -&gt; p[1].*t.*log.(t)+p[2].*t.^2,sizes3, times3, [1e-4,1e-4])
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fit_fft = curve_fit((t,p) -&gt; p[1].*t.*log.(t)+p[2].*t.^2,sizes3, times3, [1e-4,1e-4])
+</code></pre></div>
 <div class="para" id="ch-algorithm-analysis-7-12">and a confidence interval of the parameters are found with <code class="code-inline tex2jax_ignore">confidence_interval(fit_fft)</code> resulting in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-algorithm-analysis-7-13">
@@ -1716,40 +1686,30 @@ end
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-algorithm-analysis-7-14">Although both are exclusively positive, the second interval is nearly zero--values near <span class="process-math">\(10^{-15}\)</span> are often actually 0 and just due to roundoff error.  Therefore, we will only use the first term in the model or <span class="process-math">\(t*log(t)\text{.}\)</span>  Trying a new function fit with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-7-14">Although both are exclusively positive, the second interval is nearly zero--values near <span class="process-math">\(10^{-15}\)</span> are often actually 0 and just due to roundoff error. Therefore, we will only use the first term in the model or <span class="process-math">\(t*log(t)\text{.}\)</span> Trying a new function fit with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-7-15">
-<pre class="code-display tex2jax_ignore clipboardable">fit_fft2 = curve_fit((t,p) -&gt; @. p[1]*t*log(t), sizes3, times3, [1e-4]) 
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">it_fft2 = curve_fit((t,p) -&gt; @. p[1]*t*log(t), sizes3, times3, [1e-4])
+</code></pre></div>
 <div class="para" id="ch-algorithm-analysis-7-16">The confidence interval of the parameters is found with <code class="code-inline tex2jax_ignore">confidence_interval(fit3)</code> and the results are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="ch-algorithm-analysis-7-17">
-<pre class="code-display tex2jax_ignore clipboardable">1-element Vector{Tuple{Float64, Float64}}: (8.197426904649365e-10, 8.695061786080083e-10)
+<pre class="code-display tex2jax_ignore clipboardable">1-element Vector{Tuple{Float64, Float64}}:
+ (8.197426904649365e-10, 8.695061786080083e-10)
 </pre>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-algorithm-analysis-7-18">Lastly, we plot the data and the best fit function found above with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-7-19">
-<pre class="code-display tex2jax_ignore clipboardable">fig, ax = scatter(sizes3, times3)
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">fig, ax = scatter(sizes3, times3)
 lines!(ax, 0:10^4:3*10^5, x-&gt;fit_fft2.param[1]*x*log(x))
 fig
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-19" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</code></pre></div>
+<div class="para" id="ch-algorithm-analysis-7-20">And the resulting plot is:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-algorithm-analysis-7-20">
-<pre class="code-display tex2jax_ignore clipboardable">plot!(t-&gt;fit3.param[1]*t*log(t),first(sizes3),last(sizes3))
-</pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="ch-algorithm-analysis-7-21">And the resulting plot is:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-21" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<figure class="figure figure-like" id="ch-algorithm-analysis-7-22"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/algorithm-analysis/best-fit-fft.png" class="contained"></div>
-<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Find a point on a line that minimizes distance<div class="autopermalink" aria-hidden="true" data-description="Figure 23.11"><a tabindex="-1" href="#ch-algorithm-analysis-7-22" title="Copy heading and permalink for Figure 23.11" aria-label="Copy heading and permalink for Figure 23.11">🔗</a></div></figcaption>
+<figure class="figure figure-like" id="ch-algorithm-analysis-7-21"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="external/plots/algorithm-analysis/best-fit-fft.png" class="contained"></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">23.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Find a point on a line that minimizes distance<div class="autopermalink" aria-hidden="true" data-description="Figure 23.10"><a tabindex="-1" href="#ch-algorithm-analysis-7-21" title="Copy heading and permalink for Figure 23.10" aria-label="Copy heading and permalink for Figure 23.10">🔗</a></div></figcaption>
 </figure>
-<div class="para" id="ch-algorithm-analysis-7-23">This shows using some data analysis that the FFT is <span class="process-math">\(O(n \ln n)\text{,}\)</span> which can also be shown use analysis of the algorithm, but requires knowledge of how the algorithm works.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-algorithm-analysis-7-22">This shows using some data analysis that the FFT is <span class="process-math">\(O(n \ln n)\text{,}\)</span> which can also be shown use analysis of the algorithm, but requires knowledge of how the algorithm works.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-algorithm-analysis-7-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Section 23.4: Using Data to determine Algorithm order"><a tabindex="-1" href="#ch-algorithm-analysis-7" title="Copy heading and permalink for Section 23.4: Using Data to determine Algorithm order" aria-label="Copy heading and permalink for Section 23.4: Using Data to determine Algorithm order">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 23: Algorithm Analysis"><a tabindex="-1" href="#ch-algorithm-analysis" title="Copy heading and permalink for Chapter 23: Algorithm Analysis" aria-label="Copy heading and permalink for Chapter 23: Algorithm Analysis">🔗</a></div>
