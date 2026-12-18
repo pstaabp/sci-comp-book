@@ -1,6 +1,6 @@
 module PlayingCards
 
-import Base.show
+import Base.show, Base.==
 import Random: shuffle!
 
 export Card, Hand, isFullHouse, isequal, runTrials, isRun, isOneSuit, isRoyalFlush
@@ -60,7 +60,7 @@ function isFullHouse(h::Hand)
   cranks[2] != cranks[4]
 end
 
-function isequal(x::Card,y::Card)
+function ==(x::Card,y::Card)
   x.rank==y.rank && x.suit==y.suit
 end
 

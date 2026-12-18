@@ -37,6 +37,9 @@
 
 	<introduction>
 		<p>
+			As we have already seen, Julia is a typed language and it is very important to understand the typing system in Julia
+			and how to use it to your advantage.
+			Using type properly can help with preventing bugs in a program and in julia can speed your code along.
 			This chapters covers more details of the types of variables in Julia.
 		</p>
 	</introduction>
@@ -45,17 +48,26 @@
 		<title>The Type System in Julia</title>
 
 		<p>
-			<xref ref="ch-data-types"/> covered various numbers types in Julia, however did not go into depth into the system.  We cover this in more detail in this section. Recall that there are various integer types in Julia.  We discussed signed and unsigned integers and listed the types.  We will see how these fit together and throughout this chapter will show how this type system can be leverage to reduce code.
+			<xref ref="ch-data-types"/> covered various number types in Julia, however did not go into depth into the system.
+			We cover this in more detail in this section.
+			Recall that there are various integer types in Julia.
+			We discussed signed and unsigned integers and listed the types.
+			We will see how these fit together and throughout this chapter will show how this type system can be leverage to
+			reduce code.
 		</p>
 
 		<p>
-			Most of the number types that we saw in <xref ref="ch-data-types"/> are types that we can actually create values with that given type.
+			Most of the number types that we saw in <xref ref="ch-data-types"/> are types that we can actually create values with
+			that given type.
 			Examples include <c>Float64</c>, <c>UInt8</c> and <c>Int128</c>.
 			These and the related ones are all examples of <term>concrete data types</term>, which are types that can be created.
-			Although not specificially dicussed as a type in <xref ref="ch-data-types"/>, the types <c>Signed</c> and <c>Unsigned</c> are integer types that are collections of other types.
+			Although not specifically discussed as a type in <xref ref="ch-data-types"/>, the types <c>Signed</c> and
+			<c>Unsigned</c> are integer types that are collections of other types.
 			Such are called <term>abstract data types</term>.
-			Every type in Julia is one of these types and the methods <c>isconcretetype</c> and <c>isabstracttype</c> can be used to determine the type.
-			For example <c>isabstracttype(Signed)</c> returns <c>true</c> whereas <c>isconcretetype(Signed)</c> returns <c>false</c>, but <c>isconcretetype(Int64)</c> returns true.
+			Every type in Julia is one of these types and the methods <c>isconcretetype</c> and <c>isabstracttype</c> can be used
+			to determine the type.
+			For example <c>isabstracttype(Signed)</c> returns <c>true</c> whereas <c>isconcretetype(Signed)</c> returns
+			<c>false</c>, but <c>isconcretetype(Int64)</c> returns true.
 		</p>
 
 		<p>
@@ -68,23 +80,26 @@
 
 		<p>
 			<cd>
-			<cline>6-element Vector{Any}:</cline>
-			<cline> BigInt</cline>
-			<cline> Int128</cline>
-			<cline> Int16</cline>
-			<cline> Int32</cline>
-			<cline> Int64</cline>
-			<cline> Int8</cline>
+				<cline>6-element Vector{Any}:</cline>
+				<cline> BigInt</cline>
+				<cline> Int128</cline>
+				<cline> Int16</cline>
+				<cline> Int32</cline>
+				<cline> Int64</cline>
+				<cline> Int8</cline>
 			</cd>
 		</p>
 
 		<p>
 			and we talked about all of these types in <xref ref="ch-data-types"/>.
-			And another example, <c>subtypes(Unsigned)</c> returns the array <c>[5-element Vector{Any} UInt128, UInt16, UInt32, UInt64, UInt8]</c>.
+			And another example, <c>subtypes(Unsigned)</c> returns the array
+			<c>[5-element Vector{Any} UInt128, UInt16, UInt32, UInt64, UInt8]</c>.
 			The type system can be thought of as a tree in the graph-theory sense of nodes and edges.
 			The leaves of the tree are the concrete data types.
-			Using <c>supertype(Signed)</c> and <c>supertype(Unsigned)</c> both return <c>Integer</c> indicating that this is the common supertype of these types.
-			And using <c>subtypes(Integer)</c> returns the array <c>[Bool, Signed, Unsigned]</c>, which are all of type <c>Integer</c>.
+			Using <c>supertype(Signed)</c> and <c>supertype(Unsigned)</c> both return <c>Integer</c> indicating that this is the
+			common supertype of these types.
+			And using <c>subtypes(Integer)</c> returns the array <c>[Bool, Signed, Unsigned]</c>, which are all of type
+			<c>Integer</c>.
 		</p>
 
 		<p>
@@ -93,7 +108,7 @@
 
 		<figure xml:id="fig-plot-type-tree">
 			<caption>The type tree of integers in Julia</caption>
-			<image width="75%" xml:id="plot-type-tree-integers">
+			<image width="50%" xml:id="plot-type-tree-integers">
 				<latex-image>
 				<![CDATA[
 				\begin{tikzpicture}[
@@ -138,10 +153,13 @@
 		<p>
 			In Julia, we can use the <c>bitstring</c> function to give the binary representation of integers and floating points.
 			For example
-			<cd>
-			<cline>bitstring(UInt8(18))</cline>
-			</cd>
 		</p>
+
+		<program language="julia">
+			<code>
+      bitstring(UInt8(18))
+			</code>
+		</program>
 
 		<p>
 			returns <c>00010010</c>.
@@ -155,7 +173,7 @@
 
 		<p>
 			<cd>
-			<cline>"0000000000000000000000000000000000000000000000011000011010100000"</cline>
+				<cline>"0000000000000000000000000000000000000000000000011000011010100000"</cline>
 			</cd>
 		</p>
 
@@ -169,16 +187,18 @@
 
 		<introduction>
 			<p>
-				The numerical data types we have seen in this chapter are examples of <term>concrete data types</term> in that we can create data (usually numbers) with those types.
-				These include the integer types <c>Int8, Int16, Int32, Int64, Int128, BigInt</c> and floating-point versions <c>Float16, Float32, Float64, BigFloat</c>.
+				The numerical data types we have seen in this chapter are examples of <term>concrete data types</term> in that we
+				can create data (usually numbers) with those types.
+				These include the integer types <c>Int8, Int16, Int32, Int64, Int128, BigInt</c> and floating-point versions
+				<c>Float16, Float32, Float64, BigFloat</c>.
 				The rational and complex types are composite, however the internal part is a concrete type.
 			</p>
 
 			<p>
-				Julia is a bit different than other languages in that there are also <term>abstract data types</term> that 1) you can't make data in the type and 2) are collections of other types.
+				Julia is a bit different than other languages in that there are also <term>abstract data types</term> that 1) you
+				can't make data in the type and 2) are collections of other types.
 			</p>
 		</introduction>
-
 
 		<subsection>
 			<title>Abstract Number types</title>
@@ -235,10 +255,10 @@
 			</p>
 
 			<p>
-				See a bare-bones description of all of <url href="https://docs.Julialang.org/en/v1/base/numbers/" visual="docs.Julialang.org"> Julia's standard number types</url>.
+				See a bare-bones description of all of
+				<url href="https://docs.Julialang.org/en/v1/base/numbers/" visual="docs.Julialang.org"> Julia's standard number types</url>.
 			</p>
 		</subsection>
-
 
 		<subsection>
 			<title>Concrete Number Types</title>
@@ -263,7 +283,8 @@
 
 					<li>
 						<p>
-							<c>Int8</c>, <c>Int16</c>, <c>Int32</c>, <c>Int64</c>, <c>Int128</c>, <c>BigInt</c>: which are all subtypes of <c>Signed</c>
+							<c>Int8</c>, <c>Int16</c>, <c>Int32</c>, <c>Int64</c>, <c>Int128</c>, <c>BigInt</c>: which are all subtypes of
+							<c>Signed</c>
 						</p>
 					</li>
 
@@ -286,18 +307,21 @@
 				For example
 			</p>
 
-			<p>
-				<cd>
-				<cline>UInt8 &lt;: Integer</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					UInt8 &lt;: Integer
+				</code>
+			</program>
 
 			<p>
 				returns <c>true</c>, but
-				<cd>
-				<cline>Float16 &lt;: Signed</cline>
-				</cd>
 			</p>
+
+			<program language="julia">
+				<code>
+					Float16 &lt;: Signed
+				</code>
+			</program>
 
 			<p>
 				returns <c>false</c>.
@@ -311,8 +335,10 @@
 		<introduction>
 			<p>
 				There are cases when it would be nice if a variable could take on more than one type of data.
-				We have already seen above that if a variable has any number type that we can use a supertype for value, that is <c>Real</c> can handle any integer or floating point number, but lets says they are more disparate than this.
-				One way to handle this is to use the <c>Any</c> type, but as we have seen earlier in the text, this both results in both errors in coding as well as slower codee.
+				We have already seen above that if a variable has any number type that we can use a supertype for value, that is
+				<c>Real</c> can handle any integer or floating point number, but lets says they are more disparate than this.
+				One way to handle this is to use the <c>Any</c> type, but as we have seen earlier in the text, this both results in
+				both errors in coding as well as slower code.
 				The Union type takes care of this situation.
 			</p>
 
@@ -322,11 +348,11 @@
 				So if we declare
 			</p>
 
-			<p>
-				<cd>
-				<cline>x::Union{Real,String} = 4</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					x::Union{Real,String} = 4
+				</code>
+			</program>
 
 			<p>
 				then this means that type of values that can be stored in <c>x</c> is either a <c>Real</c> or a <c>String</c>.
@@ -335,11 +361,11 @@
 				For example,
 			</p>
 
-			<p>
-				<cd>
-				<cline>x = (3,4)</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					x = (3,4)
+				</code>
+			</program>
 
 			<p>
 				results in
@@ -347,22 +373,23 @@
 
 			<p>
 				<cd>
-				<cline>MethodError: Cannot `convert` an object of type </cline>
-				<cline>  Tuple{Int64, Int64} to an object of type </cline>
-				<cline>  Union{Real, String}</cline>
+					<cline>MethodError: Cannot `convert` an object of type </cline>
+					<cline>  Tuple{Int64, Int64} to an object of type </cline>
+					<cline>  Union{Real, String}</cline>
 				</cd>
 			</p>
 
 			<p>
-				As another union type, we will see in the section below and more in dataframes in <xref ref="ch-data"/>, both of which have missing data.
+				As another union type, we will see in the section below and more in dataframes in <xref ref="ch-data"/>, both of
+				which have missing data.
 				As an example, let say that
 			</p>
 
-			<p>
-				<cd>
-				<cline>A = [1, missing, 3, 4, 5]</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					A = [1, missing, 3, 4, 5]
+				</code>
+			</program>
 
 			<p>
 				which will return
@@ -370,20 +397,20 @@
 
 			<p>
 				<cd>
-				<cline>5-element Vector{Union{Missing, Int64}}:</cline>
-				<cline> 1</cline>
-				<cline>  missing</cline>
-				<cline> 3</cline>
-				<cline> 4</cline>
-				<cline> 5</cline>
+					<cline>5-element Vector{Union{Missing, Int64}}:</cline>
+					<cline> 1</cline>
+					<cline>  missing</cline>
+					<cline> 3</cline>
+					<cline> 4</cline>
+					<cline> 5</cline>
 				</cd>
 			</p>
 
 			<p>
-				and note that this is a vector of type <c>Union{Missing, Int64}</c>, which again means that the types inside of the vector can either be of type Missing or Int64.
+				and note that this is a vector of type <c>Union{Missing, Int64}</c>, which again means that the types inside of the
+				vector can either be of type Missing or Int64.
 			</p>
 		</introduction>
-
 
 		<subsection>
 			<title>Code Efficiency of Union Types</title>
@@ -391,51 +418,55 @@
 			<p>
 				Let's finish off this section with some code evaluation and load the <c>BenchmarkTools</c> package.
 				You can imagine that using a Union type will have some effect on code speed and we'll see how much here.
-				We'll start by adding up a million random integers and examine them with the <c>@benchmark</c> macro, specifically <c>@benchmark sum(rand(1:100,1_000_000))</c> which returns:
+				We'll start by adding up a million random integers and examine them with the <c>@benchmark</c> macro, specifically
+				<c>@benchmark sum(rand(1:100,1_000_000))</c> which returns:
 			</p>
 
 			<p>
 				<cd>
-				<cline>BenchmarkTools.Trial: 1187 samples with 1 evaluation.</cline>
-				<cline>Range (min … max):  3.413 ms …  26.194 ms  ┊ GC (min … max): 0.00% … 31.25%</cline>
-				<cline>Time  (median):     4.083 ms               ┊ GC (median):    0.00%</cline>
-				<cline>Time  (mean ± σ):   4.207 ms ± 821.981 μs  ┊ GC (mean ± σ):  8.52% ±  9.11%</cline>
-				<cline></cline>
-				<cline>        ▅█▅▁▃         ▁▂▁                                     </cline>
-				<cline> ▂▁▁▁▁▁▅██████▅▄▄▂▃▂▅▆███▇▆▅▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▂▂▂▄▃▃▃▃▂▂▂▂▂▂ ▃</cline>
-				<cline> 3.41 ms         Histogram: frequency by time        5.67 ms &lt;</cline>
-				<cline></cline>
-				<cline>Memory estimate: 7.63 MiB, allocs estimate: 3.</cline>
+					<cline>BenchmarkTools.Trial: 1933 samples with 1 evaluation per sample.</cline>
+					<cline> Range (min … max):  2.324 ms …   3.545 ms  ┊ GC (min … max): 0.00% … 3.75%</cline>
+					<cline> Time  (median):     2.588 ms               ┊ GC (median):    0.00%</cline>
+					<cline> Time  (mean ± σ):   2.586 ms ± 103.323 μs  ┊ GC (mean ± σ):  1.97% ± 1.97%</cline>
+					<cline/>
+					<cline>                  ▁▆▄▃▁▁     ▂▄▄▃▇▆█▄▃▂                        </cline>
+					<cline>  ▂▁▂▂▂▂▃▂▂▃▄▅▄▅▇▇███████▇▇█▇██████████▇▆▆█▆▆▅▅▆▅▅▃▅▃▃▂▃▃▂▂▃▃ ▅</cline>
+					<cline>  2.32 ms         Histogram: frequency by time        2.85 ms &lt;</cline>
+					<cline/>
+					<cline> Memory estimate: 7.64 MiB, allocs estimate: 3.</cline>
 				</cd>
 			</p>
 
 			<p>
-				and although there is a lot of information here, the median time is 4.083 ms.
+				and although there is a lot of information here, the median time is 2.588 ms to give an idea about the time this
+				takes.
 			</p>
 
 			<p>
-				Alternative, we will create variable <c>arr</c> that is an array of a union type with <c>arr::Vector{Union{Real,String}} = collect(1:1_000_000)</c>.
-				The first thing to note that even though the return type was <c>Vector{Int64}</c>, <c>typeof(arr)</c> returns <c>Vector{Union{Real, String}}</c> indicating that this is a vector of union types.
+				Alternative, we will create variable <c>arr</c> that is an array of a union type with
+				<c>arr::Vector{Union{Real,String}} = collect(1:1_000_000)</c>.
+				The first thing to note that even though the return type was <c>Vector{Int64}</c>, <c>typeof(arr)</c> returns
+				<c>Vector{Union{Real, String}}</c> indicating that this is a vector of union types.
 				Now if we sum these with <c>@benchmark sum(arr)</c>, then we get the result:
 			</p>
 
 			<p>
 				<cd>
-				<cline>BenchmarkTools.Trial: 168 samples with 1 evaluation.</cline>
-				<cline> Range (min … max):  28.256 ms … 65.188 ms  ┊ GC (min … max): 0.00% … 0.88%</cline>
-				<cline> Time  (median):     29.271 ms              ┊ GC (median):    1.90%</cline>
-				<cline> Time  (mean ± σ):   29.788 ms ±  3.049 ms  ┊ GC (mean ± σ):  2.45% ± 1.48%</cline>
-				<cline></cline>
-				<cline>      ▃█▃▃ ▅▂▁                                                 </cline>
-				<cline>  ▆▄▃▆████▇███▄▃▃▄▃▃▄▁▃▁▃▁▃▁▁▃▁▃▁▃▁▁▁▁▁▁▁▁▃▁▁▁▃▁▁▁▁▁▁▁▁▁▁▁▁▁▃ ▃</cline>
-				<cline>  28.3 ms         Histogram: frequency by time        36.1 ms &lt;</cline>
-				<cline></cline>
-				<cline> Memory estimate: 15.26 MiB, allocs estimate: 999969.</cline>
+					<cline>BenchmarkTools.Trial: 241 samples with 1 evaluation per sample.</cline>
+					<cline> Range (min … max):  18.753 ms … 33.593 ms  ┊ GC (min … max): 1.04% … 0.77%</cline>
+					<cline> Time  (median):     20.677 ms              ┊ GC (median):    1.91%</cline>
+					<cline> Time  (mean ± σ):   20.812 ms ±  1.437 ms  ┊ GC (mean ± σ):  1.78% ± 0.45%</cline>
+					<cline/>
+					<cline>     ▄     ▃▃  ▄▄ ▄▄▇▇▄▄█▆▃▅▂                                  </cline>
+					<cline>  ▄▃▅█▅██▅▆██▅▇██████████████▄▄█▄▇▄▅▅▃▅▃▁▄█▃▁▁▁▁▁▃▃▁▁▃▁▃▁▁▁▃▃ ▄</cline>
+					<cline>  18.8 ms         Histogram: frequency by time        24.6 ms &lt;</cline>
+					<cline/>
+					<cline> Memory estimate: 15.26 MiB, allocs estimate: 999969.</cline>
 				</cd>
 			</p>
 
 			<p>
-				and again, note that the median for this is 29.271 ms or about 7 times longer than the previous one.
+				and again, note that the median for this is 20.677 ms or about 8 times longer than the previous one.
 			</p>
 		</subsection>
 	</section>
@@ -446,7 +477,8 @@
 		<p>
 			The one type that we will see later that has not been covered is the <c>Missing</c> type.
 			This will be seen in <xref ref="ch-data"/> related to Data Analysis.
-			The <c>Missing</c> type has only a single value, <c>missing</c> and is used usually related to data in vectors and data frames.
+			The <c>Missing</c> type has only a single value, <c>missing</c> and is used usually related to data in vectors and
+			data frames.
 		</p>
 
 		<p>
@@ -457,11 +489,14 @@
 
 		<p>
 			You may ask yourself, "how helpful is a type like missing?" and that's a great question.
-			As we will see in <xref ref="ch-data"/> that often datasets have missing data and they need to be dealt with and we will see many examples in that chapter.
+			As we will see in <xref ref="ch-data"/> that often datasets have missing data and they need to be dealt with and we
+			will see many examples in that chapter.
 		</p>
 
 		<p>
-			Let's say that we have an array with a missing value like <c>A=[1,missing,3,4,5]</c> and try to find the mean<fn>You'll need to do <c>using Statistics</c> for this</fn> of it with <c>mean(A)</c> and hopefully you're not surprised to see that the result is <c>missing</c>.
+			Let's say that we have an array with a missing value like <c>A=[1,missing,3,4,5]</c> and try to find the
+			mean<fn>You'll need to do <c>using Statistics</c> for this</fn> of it with <c>mean(A)</c> and hopefully you're not
+			surprised to see that the result is <c>missing</c>.
 		</p>
 
 		<p>

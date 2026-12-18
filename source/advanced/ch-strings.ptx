@@ -1,6 +1,40 @@
 <chapter xml:id="ch-strings">
   <title>Using Strings</title>
 
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          Understand how to parse strings into different number types.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Understand strings and Unicode characters.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Determine how to load a file and parse it correctly.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Know how to split strings into substrings.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Determine when a string matches a simple pattern.
+        </p>
+      </li>
+    </ul>
+  </objectives>
+
   <introduction>
     <p>
       We were introduced to strings in <xref ref="ch-variables"/> which explains how to create strings, concatenate them
@@ -39,7 +73,7 @@
 
     <p>
       returns the floating point <c>123.0</c>.
-      In general if you want to parse the string as a <c>type</c>, then use the following: 
+      In general if you want to parse the string as a <c>type</c>, then use the following:
     </p>
 
     <program language="julia">
@@ -49,30 +83,34 @@
     </program>
 
     <p>
-			The <c>parse</c> function can also parse a number in a base other that base 10.  For example:
+      The <c>parse</c> function can also parse a number in a base other that base 10.
+      For example:
     </p>
-		<program language="julia">
+
+    <program language="julia">
       <code>
         parse(Int, "1001101", base=2)
       </code>
     </program>
-		<p>
-			will return <c>77</c>, the decimal form of the number above.  
-		</p>
 
-		<example>
-			<statement>
-				<p>
-					Parse the string <c>"3.2 + 4.5im"</c> as a complex number.  Note: use the type <c>Complex{Float64}</c> to handle the type. 
-				</p>
-			</statement>
-			<solution>
-				<p>
-					<c>parse(Complex{Float64}, "3.2 + 4.5im")</c>
-				</p>
-			</solution>
-		</example>
+    <p>
+      will return <c>77</c>, the decimal form of the number above.
+    </p>
 
+    <example>
+      <statement>
+        <p>
+          Parse the string <c>"3.2 + 4.5im"</c> as a complex number.
+          Note: use the type <c>Complex{Float64}</c> to handle the type.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <c>parse(Complex{Float64}, "3.2 + 4.5im")</c>
+        </p>
+      </solution>
+    </example>
   </section>
 
   <section>
@@ -93,15 +131,15 @@
       We can read the lines in with the command
     </p>
 
-    <p>
-      <cd>
-        <cline>movies = readlines("IMBD.csv")</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      movies = readlines("IMBD.csv")
+      </code>
+    </program>
 
     <p>
-      and the result is a nearly 10,000 length array of strings.
-      <fn>There is a package called <c>CSV</c> that will do a better job loading in files of this type, but we want something simple.
+      and the result is a nearly 10,000 length Vector of strings.
+      <fn>There is a package called <c>CSV</c> that will do a better job loading in files of this type, but we want something simpler for this chapter.  We will see this package in <xref ref="ch-data"/>.
 			</fn>
       Each element of the array is a line in the file and consists of 9 values that come from the file.
     </p>
@@ -215,8 +253,8 @@
     </p>
 
     <p>
-      Many of these can be accessed, like <c>quad[1]</c> which returns '(', <c>quad[end-1]</c> which returns '+' and
-      <c>quad[12]</c> returns '²'.
+      Many of these can be accessed, like <c>quad[1]</c> which returns <c>'('</c>, <c>quad[end-1]</c> which returns
+      <c>'+'</c> and <c>quad[12]</c> returns <c>'²'</c>.
       We can also put in a range of characters, such as <c>quad[1:6]</c> which will return <c>"(x+1)²"</c>.
       However, if we access <c>quad[13]</c>, we get the following error:
     </p>
@@ -233,7 +271,7 @@
       1, 2, 3 or 4 bytes in size.
       We'll dig a bit deeper with this.
       We can determine which indices are valid for this string with <c>collect(eachindex(quad))</c> which returns all
-      integers between 1 and 18 except 7 and 13, which are the slots after the '²'.
+      integers between 1 and 18 except 7 and 13, which are the slots after the <c>'²'</c>.
     </p>
 
     <p>
@@ -349,11 +387,11 @@
       For example:
     </p>
 
-    <p>
-      <cd>
-        <cline>concat(str1::String, str2::String) = str1 * str2</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      concat(str1::String, str2::String) = str1 * str2
+      </code>
+    </program>
 
     <p>
       and if we call it like: <c>concat("string 1 and ", "string 2")</c>, then we get the expected result
@@ -385,11 +423,11 @@
       That is
     </p>
 
-    <p>
-      <cd>
-        <cline>concat(str1::AbstractString, str2::AbstractString) = str1 * str2</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      concat(str1::AbstractString, str2::AbstractString) = str1 * str2
+      </code>
+    </program>
 
     <p>
       A takeaway message is that anytime that you are writing a function with string types, use <c>AbstractString</c>
@@ -404,7 +442,7 @@
     </exercise>
   </section>
 
-  <section>
+  <section xml:id="sect-simple-pattern-match-string">
     <title>Simple Pattern Matching in Strings</title>
 
     <p>
@@ -414,20 +452,26 @@
       We can do this with the <c>occursin</c> function like:
     </p>
 
-    <p>
-      <cd>
-        <cline>occursin("cat","cat")</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      occursin("cat","cat")
+      </code>
+    </program>
 
     <p>
       which will return <c>true</c>.
       Of course, we don't need to use <c>occursin</c> to test that two strings are equal,
     </p>
 
+    <program language="julia">
+      <code>
+      "cat"=="cat"
+      </code>
+    </program>
+
     <p>
       <cd>
-        <cline>"cat"=="cat"</cline>
+        <cline/>
       </cd>
     </p>
 
@@ -440,11 +484,11 @@
       of these matches together with
     </p>
 
-    <p>
-      <cd>
-        <cline>map(s -&gt; occursin("cat", s), ["scatter", "cottage"])</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      map(s -&gt; occursin("cat", s), ["scatter", "cottage"]
+      </code>
+    </program>
 
     <p>
       and this returns
@@ -467,11 +511,11 @@
       There are also the methods <c>startswith</c> and <c>endswith</c> that matches a string at the beginning or end.
     </p>
 
-    <p>
-      <cd>
-        <cline>map(s-&gt;startswith(s, "cat"), ["catastrophe", "scatter", "tigercat"])</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      map(s-&gt;startswith(s, "cat"), ["catastrophe", "scatter", "tigercat"])
+      </code>
+    </program>
 
     <p>
       returns the vector <c>[1, 0, 0]</c> indicating that only the first string matched.
@@ -479,14 +523,23 @@
       And example with <c>endswith</c> is
     </p>
 
-    <p>
-      <cd>
-        <cline>map(s-&gt;endswith(s, "cat"), ["catastrophe", "scatter", "tigercat"])</cline>
-      </cd>
-    </p>
+    <program language="julia">
+      <code>
+      map(s-&gt;endswith(s, "cat"), ["catastrophe", "scatter", "tigercat"])
+      </code>
+    </program>
 
     <p>
       returns <c>[0,0,1]</c> indicating that only the last string matched.
+    </p>
+  </section>
+
+  <section>
+    <title>Summary of Strings</title>
+
+    <p>
+      This section was a deeper dive into what strings are and how to manipulate and match them.
+      Strings often arise in datasets and understanding how to parse them is important.  
     </p>
 
     <p>

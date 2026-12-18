@@ -5,27 +5,64 @@ import Base: show, +, -, *
 export Polynomial
 
 struct Polynomial{T<:Number}
-    coeffs::Vector{T}
+  terms::Vector{Tuple{Int, T}}
 
-    function Polynomial(c::Vector{T}) where T<:Number
-        new{T}(c)
-    end
-
-    function Polynomial(str::String)
-        local terms = map(t -> parseTerm(t), splitPoly(str))
-        local type = promote_type(map(t->typeof(t.coeff), terms)...)
-        local coeffs = zeros(type, maximum(map(t -> t.pow, terms))+1)
-        for term in terms
-            coeffs[term.pow+1] = term.coeff
-        end
-        new{type}(coeffs)
-    end
+  # Only accepts an already-promoted Vector{Tuple{Int, T}} where T is explicitly passed
+  function Polynomial{T}(_terms::Vector{Tuple{Int, T}}) where T<:Number
+      for term in _terms
+          term[1] >= 0 || error("all powers must be nonnegative")
+      end
+      new{T}(_terms)
+  end
 end
 
+# Outer constructor for any vector of (power, coeff) tuples
+function Polynomial(c::AbstractVector{<:Tuple{Integer, Number}})
+    T = isempty(c) ? Float64 : reduce(promote_type, typeof(term[2]) for term in c)
+    return Polynomial{T}([(Int(term[1]), convert(T, term[2])) for term in c])
+end
 
+# Outer constructor for a dense vector of coefficients
+function Polynomial(c::AbstractVector{<:Number})
+    T = isempty(c) ? Float64 : reduce(promote_type, typeof.(c))
+    return Polynomial{T}([(i - 1, convert(T, c[i])) for i in eachindex(c)])
+end
+
+function getCoefficient(p::Polynomial, pow::Int)
+  pow >= 0 || error("The requested power must be nonnegative")
+  
+end
 
 function Base.show(io::IO, p::Polynomial)
-    print(io, strip(reduce((str, n) -> "$str $(n==1 ? "" : "+") $(p.coeffs[n]) x^$(n-1)", eachindex(p.coeffs), init="")))
+    print(io, strip(reduce((str, term) ->
+        "$str $(term[1]==0 ? "" : "+") $(term[2]) x^$(term[1])", p.terms, init="")))
+end
+
+# Scalar multiplication
+function *(c::Number, p::Polynomial{<:Number})
+    Polynomial([(term[1],c*term[2]) for term in p.terms])
+end
+
+# Polynomial Addition 
+function +(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
+    S = promote_type(T1, T2)
+    all_powers = union(Set([term[1] for term in p1.terms]), 
+      Set([term[1] for term in p2.terms]))
+      all_powers
+    # c1 = p1.coeffs
+    # c2 = p2.coeffs
+    # sum_array = zeros(S, max(length(c1), length(c2)))
+    # sum_array[1:length(c1)] .+= c1
+    # sum_array[1:length(c2)] .+= c2
+
+    # # strip any trailing zeros from the sum_array
+    # last_nonzero = findlast(!iszero, sum_array)
+    # if !isnothing(last_nonzero)
+    #     sum_array = sum_array[1:last_nonzero]
+    # else
+    #     sum_array = [zero(S)] # Default to [0] if all terms canceled
+    # end
+    # Polynomial(sum_array)
 end
 
 function splitPoly(polyString::String)
@@ -103,23 +140,7 @@ end
 
 # Operations on Polynomials
 
-function +(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
-    S = promote_type(T1, T2)
-    c1 = p1.coeffs
-    c2 = p2.coeffs
-    sum_array = zeros(S, max(length(c1), length(c2)))
-    sum_array[1:length(c1)] .+= c1
-    sum_array[1:length(c2)] .+= c2
 
-    # strip any trailing zeros from the sum_array
-    last_nonzero = findlast(!iszero, sum_array)
-    if !isnothing(last_nonzero)
-        sum_array = sum_array[1:last_nonzero]
-    else
-        sum_array = [zero(S)] # Default to [0] if all terms canceled
-    end
-    Polynomial(sum_array)
-end
 
 function -(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
     S = promote_type(T1, T2)
@@ -139,11 +160,7 @@ function -(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
     Polynomial(diff_array)
 end
 
-# Constant multiplication
 
-function *(c::Number, p::Polynomial{<:Number})
-    Polynomial(c * p.coeffs)
-end
 
 # Unary minus (negation)
 

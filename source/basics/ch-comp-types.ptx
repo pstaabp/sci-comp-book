@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
+
 <chapter xml:id="ch-comp-types">
   <title>Creating New Data Types in Julia</title>
 
@@ -810,25 +812,39 @@
 
       <program language="julia">
         <code>
-          function eval(poly::Polynomial{&lt;:Number},x::Number)
+          function evalPoly(poly::Polynomial{&lt;:Number},x::Number)
             reduce((val,i) -&gt; val + poly.coeffs[i]*x^(i-1), 1:length(poly.coeffs))
           end
         </code>
       </program>
 
       <p>
-        and now if we evaluate <c>poly1</c> when <c>x=-2</c>, we enter <c>eval(poly1,-2)</c> and get <c>9</c>.
-      </p>
-
-      <p>
-        An alternative to this is to use
-        <url href="https://en.wikipedia.org/wiki/Horner\%27s_method" visual="wikipedia.org"> Horner's form of the polynomial</url>
-        that we saw in <xref ref="sect-horner"/>:
+        and now if we evaluate <c>poly1</c> when <c>x=-2</c>, we enter <c>evalPoly(poly1,-2)</c> and get <c>9</c>.
+        This is nice, but it would be even nicer to call it, like <c>poly1(-2)</c> since a polynomial is a function.
+        Julia has this capability if we define this as
       </p>
 
       <program language="julia">
         <code>
-          function eval(poly::Polynomial{&lt;:Number}, x::Number)
+          function (poly::Polynomial{&lt;:Number})(x::Number)
+            reduce((val,i) -&gt; val + poly.coeffs[i]*x^(i-1), 1:length(poly.coeffs))
+          end
+        </code>
+      </program>
+
+      <p>
+        And the running <c>poly1(-2)</c> will return <c>9</c>.
+      </p>
+
+      <p>
+        In <xref ref="sect-poly-evaluation"/>, we will evaluate how efficient evaluating the polynomial.  In that section, 
+        <url href="https://en.wikipedia.org/wiki/Horner\%27s_method" visual="wikipedia.org"> Horner's form of the polynomial</url>
+        
+      </p>
+
+      <program language="julia">
+        <code>
+          function (poly::Polynomial{&lt;:Number})(x::Number)
             reduce((val,c) -&gt; x*val+c, reverse(poly.coeffs))
           end
         </code>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
-
 <chapter xml:id="ch-polynomial">
   <title>Creating a Polynomial Module</title>
 
@@ -16,12 +14,12 @@
     </p>
   </introduction>
 
-  <section xml:id="sec-poly-module">
-    <title>Polynomial Module</title>
+  <section xml:id="sec-rethinking-polynomials">
+    <title>Rethinking the Polynomial Structure</title>
 
     <p>
-      Recall that the beginning of creating a Polynomial module was shown in  <xref ref="sect-poly-parametric"/>. 
-      This simple one could look like this: 
+      Recall that the beginning of creating a Polynomial module was shown in <xref ref="sect-poly-parametric"/>.
+      We had something like:
     </p>
 
     <program language="julia" line-numbers="yes">
@@ -39,36 +37,234 @@
     </program>
 
     <p>
-      Note we have called the module <c>Poly</c> to not get ourselves confused over the struct <c>Polynomial</c>.
-      We also developed code for the sum, difference and constant multiplication of polynomials.  We have added these to a module in <url href="external/code/Poly.jl">Poly.jl</url>.  Download this file and add it to an appropriate directory. 
+      We have spent numerous chapters in this text discussing speed/efficiency and we should revisit the ideas here
+      before moving on.
+      Although this appears to be a nice way to store a polynomial, if we have the polynomial <m>90x^{1000}</m>, this
+      structure would require a array of length 1001 with the first 1000 elements 0.
+      This is not efficient.
+      In thinking this through, there are a number of options to store the coefficients:
     </p>
 
+    <p>
+      <dl width="narrow">
+        <li>
+          <title>Dict</title>
 
-    <program language="julia">
+          <p>
+            Recall in <xref ref="sect-dictionaries"/> that we introduced a Dictionary or Dict that has a set of keys and
+            values.
+            This would be a <c>Dict{Int,T&lt;Number}</c>, where all coefficients have the same type.
+            This seems ideal for this situation in that a polynomial like <m>3x^2+2x+1</m> could be represented like
+            <c>Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1)</c>.
+            A polynomial like <m>90x^{1000}</m> could be represented by <c>Dict(1000 =&gt; 90</c>).
+          </p>
+
+          <p>
+            After exploring this, however, the keys of the Dict (which are the powers in the polynomial) are stored as a
+            Set and it is important that the power get sorted before operations are done.
+            Because of this, a Dict may not be the best way to store the coefficients.
+          </p>
+        </li>
+
+        <li>
+          <title>
+          Vector of Tuples
+        </title>
+
+          <p>
+            The next idea is that we can store the powers and coefficients as tuples and then store all
+            powers/coefficients in a Vector or more specific as a <c>Vector{Tuple{Int,T&lt;:Number}}</c>.
+            The two polynomials above can be stored as <c>[(2,3),(1,2),(0,1)]</c> and <c>[(1000,90)]</c>.
+            Tuples are immutable which generally speeds up the calculations, however performing calculations would
+            require searching through the vector for the coefficient of a given power.
+            We could sort the array on increasing or decreasing powers, which would help, but there's still a lot of
+            overhead to this.
+          </p>
+        </li>
+
+        <li>
+          <title>Dict plus a power Vector</title>
+
+          <p>
+            A Dict is very nice in terms of looking up coefficients for a power as discussed above, so I thought that if
+            I store the powers in a vector, then I could have the best of both worlds.
+            This would make a Polynomial look like:
+          </p>
+
+          <program language="julia">
+            <code>
+              struct Polynomial{T&lt;Number}
+                coeffs::Dict{Int,T}
+                powers::Vector{Int}
+              end
+            </code>
+          </program>
+
+          <p>
+            And our examples above would look like <c>coeffs=Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1); powers = [0,1,2]</c> and <c>coeffs=Dict(1000=&lt; 90); powers = [1000]</c>
+            I thought this was the answer, however I didn't like the facts that the powers were stored in two locations.
+            I ran this idea past my friend Gemini.
+            In response they recommended the next idea.
+          </p>
+        </li>
+
+        <li>
+          <title>Two vectors</title>
+
+          <p>
+            In this case, one vector would store the powers and one the coefficients.
+            This would look like
+          </p>
+
+          <program language="julia">
+            <code>
+              struct Polynomial{T&lt;Number}
+                coeffs::Vector{T}
+                powers::Vector{Int}
+              end
+            </code>
+          </program>
+
+          <p>
+            and our two examples would be encoded with <c>coeffs = [3,2,1]; powers = [0,1,2]</c> and then other like
+            <c>coeffs=[90]; powers = [1000]</c>.  I liked this, so explore this with one twist below.  I think that polynomials will be immutable, so if there is a way to fix these arrays and maybe speed things up.  The 
+          </p>
+        </li>
+      </dl>
+    </p>
+  </section>
+
+  <section xml:id="sec-poly-structure">
+    <title>Creating a new Polynomial Structure</title>
+
+    <p>
+      The following is a new <c>struct</c> that will use this new data structure:
+    </p>
+
+    <program language="julia" line-numbers="yes">
       <code>
-        using Revise
-        includet("Poly.jl")
-        using .Poly
+        struct Polynomial{T&lt;:Number}
+          terms::Vector{Tuple{Int, T}}
+
+          # Only accepts an already-promoted Vector{Tuple{Int, T}} where T is explicitly passed
+          function Polynomial{T}(c::Vector{Tuple{Int, T}}) where T&lt;:Number
+              for term in terms
+                  term[1] &gt;= 0 || error("all powers must be nonnegative")
+              end
+              new{T}(c)
+          end
+        end
+
+        # Outer constructor for any vector of (power, coefficient) tuples
+        function Polynomial(c::AbstractVector{&lt;:Tuple{Integer, Number}})
+            T = isempty(c) ? Float64 : reduce(promote_type, typeof(term[2]) for term in c)
+            return Polynomial{T}([(Int(term[1]), convert(T, term[2])) for term in c])
+        end
+
+        # Outer constructor for a dense vector of coefficients
+        function Polynomial(c::AbstractVector{&lt;:Number})
+            T = isempty(c) ? Float64 : reduce(promote_type, typeof.(c))
+            return Polynomial{T}([(i - 1, convert(T, c[i])) for i in eachindex(c)])
+        end
+
+
+        function Base.show(io::IO, p::Polynomial)
+            print(io, strip(reduce((str, term) -&gt;
+                "$str $(term[1]==0 ? "" : "+") $(term[2]) x^$(term[1])", p.terms, init="")))
+        end
       </code>
     </program>
 
-
     <p>
-      where it is important that we use the <c>includet</c> function from the <c>Revise</c> package.
-      Recall that this allows us to update the package and then reuse structs and functions in the package without
-      restarting the kernel.
-      Test that this is working with
+      Let's look at this in more detail:
     </p>
 
-
-      <program language="julia">
-        <code>
-          p1 = Polynomial([1,2,3])
-        </code>
-      </program>
-    
     <p>
-      and you shouldn't get any errors and see the output <c>1 x^0 + 2 x^1 + 3 x^2</c>.
+      <ul>
+        <li>
+          <p>
+            <em>Line 3</em>: the coefficients are stored in the field <c>coeffs</c> as a Vector of Tuples of some
+            subtype of Number.
+            When the Polynomial is created, that will determine the type.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            The inner constructor on lines 5-10 are used to check that all powers are nonnegative or else an error
+            occurs.
+            Recall that the <c>new</c>function just fills the fields.
+            That is this sets <c>coeffs</c> equal to <c>c</c>.
+            Also, note that because it is of the form <c>Polynomial{T}</c> at the beginning the type needs to be defined
+            to use this.
+            Since typically we don't want to define this, but rather have julia determine it, we use the outer
+            constructors to do this.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 14-17 is the outer constructor that is a vector of tuples.
+            Line 15 determines the type and if there are multiple types, of coefficients, then promotion is done.
+            Line 16 then calls the inner constructor of type <c>T</c>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 20-23 is the outer constructor that uses an vector numbers as the coefficients of the polynomial.
+            Again, the type is determined and promotion is done if needed.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 26-29 is a simple <c>Base.show</c>.
+            We will implement a better one below
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      Before going on, let's test what we have.
+      The following just tests that valid polynomials return the correct type and if we put in anything with a negative
+      power, we get an error.
+    </p>
+
+    <p>
+      We can construct a polynomial as before with a vector of coefficients like:
+    </p>
+
+    <program language="julia">
+      <code>
+      Polynomial([(0,1),(1,2),(2,3)])
+      </code>
+    </program>
+
+    <p>
+      and the output should be <c>1 x^0 + 2 x^1 + 3 x^2</c>.
+      We can also produce the polynomial <m>90x^{1000}</m> with
+    </p>
+
+    <program language="julia">
+      <code>
+        Polynomial([(1000,90)])
+      </code>
+    </program>
+
+    <p>
+      And a simple test of the vector of coefficients is
+    </p>
+
+    <program language="julia">
+      <code>
+      Polynomial([1//2,2//3,3//4])
+      </code>
+    </program>
+
+    <p>
+      where rational numbers have been used this time.
     </p>
   </section>
 
@@ -82,63 +278,123 @@
 
     <program language="julia" line-numbers="yes">
       <code>
-        using .Poly
         using Test
-        function isequal(x::Polynomial,y::Polynomial)
-            return x.coeffs == y.coeffs
-        end
-        ## test the creation of polynomials
-        poly1 = Polynomial([1,2,3])
-        poly2 = Polynomial([1.0,2.0,3.0])
-        poly3 = Polynomial([2//3,3//4,5//8])
-        poly4 = Polynomial([im,2+0im,3-2im,-im])
-        poly5 = Polynomial([n for n=1:6])
-        poly6 = Polynomial([1,1.5,2//3])
+
+        ## test the creation polynomials
+
+        poly1a = Polynomial([1, 2, 3])
+        poly1b = Polynomial([(0,1),(1,2),(2,3)])
+        poly2a = Polynomial([1.0, 2.0, 3.0])
+        poly2b = Polynomial([(0,1.0),(1,2.0),(2,3.0)])
+        poly3a = Polynomial([2//3, 3//4, 5//8])
+        poly3b = Polynomial([(0,2//3),(1,3//4),(2,5//8)])
+        poly4a = Polynomial([im, 2+0im, 3-2im, -im])
+        poly4b = Polynomial([(0,im),(1,2+0im),(2,3-2im),(3,-im)])
+        poly5a = Polynomial([n for n=1:6])
+        poly5b = Polynomial([(n-1,n) for n=1:6])
+        poly6a = Polynomial([1, 1.5, 2//3])
+        poly6b = Polynomial([(0,1),(1,1.5),(2,2//3)])
+
         @testset "Creating a Polynomial as a Vector of Coefficients" begin
-          @test isa(poly1, Polynomial)
-          @test typeof(poly1) == Polynomial{Int64}
-          @test isa(poly2, Polynomial)
-          @test typeof(poly2) == Polynomial{Float64}
-          @test isa(poly3, Polynomial)
-          @test typeof(poly3) == Polynomial{Rational{Int64}}
-          @test isa(poly4, Polynomial)
-          @test typeof(poly4) == Polynomial{Complex{Int64}}
-          @test isa(poly5, Polynomial)
-          @test typeof(poly5) == Polynomial{Int64}
-          @test isa(poly6, Polynomial)
-          @test typeof(poly6) == Polynomial{Float64}
+            @test isa(poly1a, Polynomial)
+            @test typeof(poly1a) == Polynomial{Int64}
+            @test isa(poly1b, Polynomial)
+            @test typeof(poly1b) == Polynomial{Int64}
+            @test isa(poly2a, Polynomial)
+            @test typeof(poly2a) == Polynomial{Float64}
+            @test isa(poly2b, Polynomial)
+            @test typeof(poly2b) == Polynomial{Float64}
+            @test isa(poly3a, Polynomial)
+            @test typeof(poly3a) == Polynomial{Rational{Int64}}
+            @test isa(poly3b, Polynomial)
+            @test typeof(poly3b) == Polynomial{Rational{Int64}}
+            @test isa(poly4a, Polynomial)
+            @test typeof(poly4a) == Polynomial{Complex{Int64}}
+            @test isa(poly4b, Polynomial)
+            @test typeof(poly4b) == Polynomial{Complex{Int64}}
+            @test isa(poly5a, Polynomial)
+            @test typeof(poly5a) == Polynomial{Int64}
+            @test isa(poly5b, Polynomial)
+            @test typeof(poly5b) == Polynomial{Int64}
+            @test isa(poly6a, Polynomial)
+            @test typeof(poly6a) == Polynomial{Float64}
+            @test isa(poly6b, Polynomial)
+            @test typeof(poly6b) == Polynomial{Float64}
+            @test typeof(poly5a) == Polynomial{Int64}
+            @test isa(poly6a, Polynomial)
+            @test typeof(poly6a) == Polynomial{Float64}
+        end
+
+        @testset "Base.show" begin
+            @test string(poly1a) == "1 x^0 + 2 x^1 + 3 x^2"
+            @test string(poly2a) == "1.0 x^0 + 2.0 x^1 + 3.0 x^2"
+            @test string(poly3a) == "2//3 x^0 + 3//4 x^1 + 5//8 x^2"
         end
       </code>
     </program>
 
     <p>
-      We have a much more extensive test file in <url href="external/code/test-polynomial.jl">test-polynomial.jl</url>. Download this and add it to the same directory that you have put <c>Poly.jl</c>.
-    </p>
-
-    <p>
-      <cd>
-        <cline>include("test-polynomial.jl")</cline>
-      </cd>
-    </p>
-
-    <p>
-      where this time we use the <c>include</c> command.
-      We don't need the <c>includet</c> since this is not a module that needs to be tracked.
-      Upon running this, you should see:
+      Running this with <c>include("test-poly01.jl")</c> results in
     </p>
 
     <p>
       <cd>
         <cline>Test Summary:                                     | Pass  Total  Time</cline>
-        <cline>Creating a Polynomial as a Vector of Coefficients |   12     12  0.2s</cline>
+        <cline>Creating a Polynomial as a Vector of Coefficients |   27     27  0.0s</cline>
+        <cline>Test Summary: | Pass  Total  Time</cline>
+        <cline>Base.show     |    3      3  0.0s</cline>
       </cd>
     </p>
 
     <p>
       This test code creates 6 polynomials of different types and then tests that each is the correct type.
-      Note that for <c>poly6</c>, the array of coefficients is a mix of integers, floats and rationals, but Julia
-      automatically changes it to an array of Floats.
+      Note that for <c>poly6a</c> and <c>poly6b</c>, the coefficients is a mix of integers, floats and rationals, but
+      Julia automatically changes it to an array of Floats.
     </p>
+  </section>
+
+  <section xml:id="sec-polynomial-operations">
+    <title>Polynomial Operations</title>
+
+    <introduction>
+      <p>
+        Because we changed the internal structure of the polynomial in this chapter, we need to refactor the operations
+        between polynomials.
+        We will look at scalar multiplication, addition and subtraction, multiplication and then long division using
+        this new structure.
+      </p>
+    </introduction>
+
+    <subsection>
+      <title>Scalar Multiplication</title>
+
+      <p>
+        We will start with the simplest operation of scalar multiplication.
+        For each term in the polynomial, we multiply the coefficient by the number.
+        This can be done with the following:
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+        function *(c::Number, p::Polynomial{&lt;:Number})
+            Polynomial([(term[1],c*term[2]) for term in p.terms])
+        end
+        </code>
+      </program>
+    </subsection>
+
+    <subsection>
+      <title>Addition and Subtraction of Polynomials</title>
+
+      <p>
+        Next, we add and subtract two polynomials.
+        We'll start with addition and then leverage the scalar multiplication we just wrote to easily do subtraction.
+      </p>
+
+      <p>
+        For addition, we determine what powers exist between the two polynomials.
+      </p>
+    </subsection>
   </section>
 
   <section xml:id="sect-test-poly-string">

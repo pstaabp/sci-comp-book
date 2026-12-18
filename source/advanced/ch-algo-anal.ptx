@@ -27,7 +27,10 @@
 
 	<introduction>
 		<p>
-			This chapter will be a brief introduction to the analysis of algorithms.  As we have already seen in the past couple of chapters, timing algorithms is a decent way to determining how well they run, however sometimes a more in-depth analysis is needed. We will cover what is called big-O notation and analyze a few algorithms here.
+			This chapter will be a brief introduction to the analysis of algorithms.
+			As we have already seen in the past couple of chapters, timing algorithms is a decent way to determining how well
+			they run, however sometimes a more in-depth analysis is needed.
+			We will cover what is called big-O notation and analyze a few algorithms here.
 		</p>
 	</introduction>
 
@@ -37,7 +40,8 @@
 		<definition xml:id="def-big-o">
 			<statement>
 				<p>
-					Consider two functions <m>f</m> and <m>g</m>, We say that <m>f(n)</m> is <m>O(g(n))</m> or ``big-O'' of <m>g(n)</m> if
+					Consider two functions <m>f</m> and <m>g</m>, We say that <m>f(n)</m> is <m>O(g(n))</m> or ``big-O'' of <m>g(n)</m>
+					if
 					<md>
 						\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = C
 					</md>
@@ -47,7 +51,8 @@
 		</definition>
 
 		<p>
-			For example, let <m>f(n) = 3n^2-2n+6</m>.  This function is <m>O(n^2)</m> because
+			For example, let <m>f(n) = 3n^2-2n+6</m>.
+			This function is <m>O(n^2)</m> because
 		</p>
 
 		<p>
@@ -67,7 +72,6 @@
 				</p>
 			</introduction>
 
-
 			<task>
 				<statement>
 					<p>
@@ -82,7 +86,6 @@
 				</hint>
 			</task>
 
-
 			<task>
 				<statement>
 					<p>
@@ -90,7 +93,6 @@
 					</p>
 				</statement>
 			</task>
-
 
 			<task>
 				<statement>
@@ -102,12 +104,13 @@
 		</exercise>
 	</section>
 
-	<section>
+	<section xml:id="sect-poly-evaluation">
 		<title>Polynomial Evaluation</title>
 
 		<introduction>
 			<p>
-				An example that we will see again in <xref ref="ch-comp-types"/>, it that of evaluating a polynomial. If
+				Recall that in <xref ref="ch-comp-types"/>, we defined a Polynomial type and it is helpful to evaluate a polynomial.
+				If
 			</p>
 
 			<p>
@@ -117,7 +120,8 @@
 			</p>
 
 			<p>
-				If we evaluate the polynomial as is counting powers as repeated multiplication, then the number of additions is <m>n</m> and the number of multiplication is
+				If we evaluate the polynomial as is counting powers as repeated multiplication, then the number of additions is
+				<m>n</m> and the number of multiplication is
 			</p>
 
 			<p>
@@ -130,7 +134,6 @@
 				This shows that polynomial evaluation is <m>O(n^2)</m> since <m>\lim_{n \rightarrow \infty} M(n)/n^2 = 1/2</m>.
 			</p>
 		</introduction>
-
 
 		<subsection xml:id="sect-horner">
 			<title>Horner's Form</title>
@@ -146,176 +149,204 @@
 			</p>
 
 			<p>
-				In this case, there are <m>n</m> additions and <m>n</m> multiplications. So you could say that the total number of operations are <m>c_1 n + c_2n</m> where <m>c_1</m> and <m>c_2</m> are constants related to addition and multiplication. Overall, this means that the order of polynomial evaluation using Horner's method is <m>O(n)</m>.
+				In this case, there are <m>n</m> additions and <m>n</m> multiplications.
+				So you could say that the total number of operations are <m>c_1 n + c_2n</m> where <m>c_1</m> and <m>c_2</m> are
+				constants related to addition and multiplication.
+				Overall, this means that the order of polynomial evaluation using Horner's method is <m>O(n)</m>.
 			</p>
 		</subsection>
-
 
 		<subsection>
 			<title>Benchmarking Polynomial Evaluation</title>
 
 			<introduction>
 				<p>
-					Let's actually see some actual data in this.  First, the polynomial evaluation can be written as
+					We're going to benchmark polynomial evaluation using both the standard form in <xref ref="eq-poly"/> and
+					<xref ref="eq-horner"/> to determine if in fact the order looks correct.
+					Let's start with the standard polynomial evaluation.
+					First, let's look at a different implementation than that in <xref ref="sect-poly-parametric"/>.
 				</p>
 
+				<p>
+					If the coefficients are stored in the vector <c>coeffs</c>, then the following will perform polynomial evaluation
+					at <c>x</c> using the function <c>pow</c> to perform the power by repeated
+					multiplication.<fn>This is used to make the point, not to do efficient evaluation. </fn>
+				</p>
 
 				<program language="Julia" line-numbers="yes">
 					<code>
-function poly1(coeffs::Vector{T}, x::S) where {T &lt;: Number, S &lt;: Number}
-  local sum = zero(T)
-  function pow(x::T,n::Int) where T &lt;: Number
-    local prod = one(T)
-    for j=1:n
-      prod *=x
-    end
-    prod
-  end
-  for n=1:length(coeffs)
-    sum += coeffs[n]*pow(x,n-1)
-  end
-  sum
-end
+						function poly1(coeffs::Vector{T}, x::S) where {T &lt;: Number, S &lt;: Number}
+							local sum = zero(T)
+							function pow(x::T,n::Int) where T &lt;: Number
+								local prod = one(T)
+								for j=1:n
+									prod *=x
+								end
+								prod
+							end
+							for n=1:length(coeffs)
+								sum += coeffs[n]*pow(x,n-1)
+							end
+							sum
+						end
 					</code>
 				</program>
 
 				<p>
-					where the <c>where {T &lt;: Number, S &lt;: Number}</c> will be explained in <xref ref="ch-adv-functions"/>, but this allows any subtype of Number to be taken.  Also, we have defined the power to be repeated multiplication using a for loop, since Julia's power function is quite efficient--we want to show the results from above.
+					To test this, first we will use <c>BigFloat</c>s as the coefficients to slow down the operations a bit, otherwise
+					it is hard to measure the time.
 				</p>
 
 				<p>
-					To test this, first we will use <c>BigFloat</c>s as the coefficients to slow down the operations a bit, otherwise it is hard to measure the time.
+					Let's do some testing and we'll need the <c>BenchmarkTools</c> and <c>CairoMakie</c> (for plotting).
+					We also need <c>Random</c> to set the seed and <c>LsqFit</c> to fit the data we'll generate to a curve.
+					Make sure these are downloaded and installed, then run:
 				</p>
+
+				<program language="julia">
+					<code>
+							using BenchmarkTools, CairoMakie, Random, LsqFit
+							CairoMakie.activate!()
+							Random.seed!(1234)
+					</code>
+				</program>
 
 				<p>
-					Let's do some testing and we'll need the <c>BenchmarkTools</c> and <c>CairoMakie</c> (for plotting). We also need <c>Random</c> to set the seed and <c>LsqFit</c> to fit the data we'll generate to a curve.
-					<cd>
-					<cline>using BenchmarkTools, CairoMakie, Random, LsqFit</cline>
-					<cline>CairoMakie.activate!()</cline>
-					<cline>Random.seed!(132)</cline>
-					</cd>
+					The following will time using the <c>@belapsed</c> macro which returns the amount of time a function takes given in
+					seconds.
+					This is needed because we need to store the result.
+					Note that in the previous chapters we've used the <c>@btime</c> macro which times the function and gives additional
+					information as well as the return value.
+					We are only interested in the amount of time in this section.
 				</p>
 
-				<remark>
-					<p>
-						There are a few plots in this section and we will be using a package called <c>Makie</c> to do the plots.  We will explore this in detail in <xref ref="ch-plotting-makie"/>, however, copying the code to produce the plots is sufficient for this chapter.
-					</p>
-				</remark>
-
-				<p>
-					The following will time using the <c>@belapsed</c> macro which returns the amount of time a function takes given in seconds. This is needed because we need to store the result. Note that in the previous chapters we've used the <c>@btime</c> macro which times the function and gives additional information as well as the return value.  We are only interested in the amount of time in this section.
-				</p>
-
-				<p>
-					<cd>
-					<cline>time = zeros(351)</cline>
-					<cline>r = 1:50:351</cline>
-					<cline>for i=r</cline>
-					<cline>  coeffs = rand(i+1)</cline>
-					<cline>  time[i] = @belapsed poly1($coeffs,1/3)</cline>
-					<cline>end</cline>
-					</cd>
-				</p>
+				<program language="julia" line-numbers="yes">
+					<code>
+						time = zeros(351)
+						r = 1:50:351
+						for i=r
+							coeffs = rand(i+1)
+							time[i] = @belapsed poly1($coeffs,1/3)
+						end
+					</code>
+				</program>
 
 				<p>
-					which will take quite a bit time.  After this runs, if we create a scatter plot with
+					which will take quite a bit time.
+					After this runs, if we create a scatter plot with
 				</p>
 
-				<p>
-					<cd>
-					<cline>fig, ax = scatter(r,time[r])</cline>
-					</cd>
-				</p>
+				<program language="julia">
+					<code>
+						scatter(r,time[r])
+					</code>
+				</program>
 
 				<figure xml:id="fig-poly-eval">
-					<caption></caption>
+					<caption>Plot of times to evaluate a polynomial of degree 1, 51, ..., 351</caption>
 					<image width="75%" source="plots/algorithm-analysis/plot01.png">
-						<shortdescription>
-							(for accessibility)
-						</shortdescription>
+						<shortdescription>(for accessibility)</shortdescription>
 					</image>
 				</figure>
 
 				<p>
-					Hopefully visually you can see that it appears to be nonlinear and perhaps you can see that it is may be quadratic.  We will fit a quadratic to these points by first defining the model as a quadratic:
+					Hopefully visually you can see that it appears to be nonlinear and perhaps you can see that it is may be quadratic.
+					We will fit a quadratic to these points by first defining the model as a quadratic:
+				</p>
+
+				<program language="julia">
+					<code>
+						model(t, p) = @. p[1]+p[2]*t+p[3]*t^2
+					</code>
+				</program>
+
+				<p>
+					where broadcasting using <c>@.</c> that was explained in <xref ref="sect-broadcasting"/> and then fit the data to
+					the model with:
+				</p>
+
+				<program language="julia">
+					<code>
+      fit = curve_fit(model, r, time[r], [1e-8,1e-8,1e-8])
+					</code>
+				</program>
+
+				<p>
+					and note that the output will not be particularly helpful.
+					The arguments for this function are the model that has to have a form similar to what we suggested, the next two
+					are the data that we are trying to fit and the last are some initial guesses.
+					These are sometimes hard to determine.
+				</p>
+
+				<p>
+					The results that we are looking for are the best-fit parameters and these can be found with <c>fit.param</c>:
 				</p>
 
 				<p>
 					<cd>
-					<cline>model(t, p) = @. p[1]+p[2]*t+p[3]*t^2</cline>
+						<cline>3-element Vector{Float64}:</cline>
+						<cline>  6.636565666123923e-7</cline>
+						<cline> -3.7652064597589e-8</cline>
+						<cline>  6.108561075647983e-10</cline>
 					</cd>
 				</p>
 
 				<p>
-					where broadcasting using <c>@.</c> that was explained in <xref ref="sect-broadcasting"/> and then fit the data to the model with:
+					These are all small, however, the important thing to determine is if they are possibly zero.
+					We can use the confidence interval of each is found with <c>confidence_interval(fit, 0.05)</c> which returns
 				</p>
 
 				<p>
 					<cd>
-					<cline>fit = curve_fit(model, r, time[r], [1e-8,1e-8,1e-8])</cline>
+						<cline>3-element Vector{Tuple{Float64, Float64}}:</cline>
+						<cline>  (-8.762753517690063e-7, 2.203588484993791e-6)</cline>
+						<cline>  (-5.8097027280678223e-8, -1.7207101914499782e-8)</cline>
+						<cline>  (5.549847084532201e-10, 6.667275066763765e-10)</cline>
 					</cd>
 				</p>
 
 				<p>
-					and note that the output will not be particularly helpful.  What we are looking for are the best-fit parameters and these can be found with <c>fit.param</c> and the results are
+					These show the 95%-confidence intervals for the three parameters.
+					We are looking for the largest non-zero term, which is the third one.
+					Since the above fits all three terms, we will redo the fit with only the third term as
 				</p>
 
 				<p>
 					<cd>
-					<cline>3-element Vector{Float64}:</cline>
-					<cline>  6.636565666123923e-7</cline>
-					<cline> -3.7652064597589e-8</cline>
-					<cline>  6.108561075647983e-10</cline>
-					</cd>
-				</p>
-
-				<p>
-					These are all small, however, the important thing to determine is if they are possibly zero.  We can use the confidence interval of each is found with <c>confidence_interval(fit, 0.05)</c> which returns
-				</p>
-
-				<p>
-					<cd>
-					<cline>3-element Vector{Tuple{Float64, Float64}}:</cline>
-					<cline>  (-8.762753517690063e-7, 2.203588484993791e-6)</cline>
-					<cline>  (-5.8097027280678223e-8, -1.7207101914499782e-8)</cline>
-					<cline>  (5.549847084532201e-10, 6.667275066763765e-10)</cline>
-					</cd>
-				</p>
-
-				<p>
-					These show the 95%-confidence intervals for the three parameters. We are looking for the largest non-zero term, which is the third one.  Since the above fits all three terms, we will redo the fit with only the third term as
-				</p>
-
-				<p>
-					<cd>
-					<cline>model2(t,p) = @. p[1]*t^2</cline>
+						<cline>model2(t,p) = @. p[1]*t^2</cline>
 					</cd>
 				</p>
 
 				<p>
 					and then fit the data with
-					<cd>
-					<cline>fit2 = curve_fit(model2, r, time[r], [1.0])</cline>
-					</cd>
 				</p>
 
-				<p>
-					We can add the curve to the plot above with:
-					<cd>
-					<cline>lines!(ax, 0:225,t-&gt;fit2.param[1]*t^2)</cline>
-					</cd>
-				</p>
+				<program language="julia">
+					<code>
+					fit2 = curve_fit(model2, r, time[r], [1.0])
+					</code>
+				</program>
 
 				<p>
-					which is the following plot
+					We can produce a plot with the curve together with the data with the following:
+				</p>
+
+				<program language="julia">
+					<code>
+					fig, ax = scatter(r,time[r])
+					lines!(ax, 0:375,t-&gt;fit2.param[1]*t^2)
+					fig
+					</code>
+				</program>
+
+				<p>
+					or
 				</p>
 
 				<figure xml:id="fig-poly-fit2">
-					<caption></caption>
+					<caption/>
 					<image source="plots/algorithm-analysis/plot02.png">
-						<shortdescription>
-							(for accessibility)
-						</shortdescription>
+						<shortdescription>(for accessibility)</shortdescription>
 					</image>
 				</figure>
 
@@ -328,19 +359,19 @@ end
 				<title>Horner's Form</title>
 
 				<p>
-					We will compare this to Horner's form, which we can write in Julia as:
+					As mentioned above, there is also Horner's form of the polynomial as defined in <xref ref="eq-horner"/> that we can
+					write in Julia with:
 				</p>
-
 
 				<program language="Julia" line-numbers="yes">
 					<code>
-function horner(coeffs::Vector{T},x::S) where {T &lt;: Number, S &lt;: Number}
-  local result = coeffs[end]
-  for i=length(coeffs)-1:-1:1
-    result = x*result+coeffs[i]
-  end
-  result
-end
+						function horner(coeffs::Vector{T},x::S) where {T &lt;: Number, S &lt;: Number}
+							local result = coeffs[end]
+							for i=length(coeffs)-1:-1:1
+								result = x*result+coeffs[i]
+							end
+							result
+						end
 					</code>
 				</program>
 
@@ -348,15 +379,14 @@ end
 					and then similar to above, we will time this method for different lengths:
 				</p>
 
-
 				<program language="Julia" line-numbers="yes">
 					<code>
-htime = zeros(351)
-r = 1:50:351
-for i=r
-  coeffs = rand(i)
-  htime[i] = @belapsed horner($coeffs,10/3)
-end
+						horner_time = zeros(351)
+						r = 1:50:351
+						for i=r
+							coeffs = rand(i)
+							horner_time[i] = @belapsed horner($coeffs,10/3)
+						end
 					</code>
 				</program>
 
@@ -364,42 +394,49 @@ end
 					and plot the results:
 				</p>
 
-				<p>
-					<cd>
-					<cline>scatter(r,htime[r])</cline>
-					</cd>
-				</p>
+				<program language="julia">
+					<code>
+						scatter(r,horner_time[r])
+					</code>
+				</program>
 
 				<p>
 					which results in
 				</p>
 
 				<figure xml:id="fig-poly-fit3">
-					<caption></caption>
+					<caption/>
 					<image source="plots/algorithm-analysis/plot03.png">
-						<shortdescription>
-							(for accessibility)
-						</shortdescription>
+						<shortdescription>(for accessibility)</shortdescription>
 					</image>
 				</figure>
 
 				<p>
-					and this look much more linear than the previous one.  For this model, we'll fit a linear function.
+					and this look much more linear than the previous one.
+					For this model, we'll fit a linear function.
 				</p>
+
+				<program language="julia">
+					<code>
+						fit3 = curve_fit((t,p) -&gt; p[1].*t, r, horner_time[r], [1e-8])
+					</code>
+				</program>
+
+				<p>
+					and if you're interested in the value of the parameter (slope of the line), <c>fit3.param</c> returns
+					<c>9.19033757341972e-10</c>.
+					Looking at it visually, let's add the plot of the line to the scatter plot above with
+				</p>
+
+				<program language="julia">
+					<code>
+						lines!(ax, 1:360, t-&gt;fit3.params[1]*t)
+					</code>
+				</program>
 
 				<p>
 					<cd>
-					<cline>fit3 = curve_fit((t,p) -&gt; p[1].*t, r, htime[r], [1e-8])</cline>
-					</cd>
-				</p>
-
-				<p>
-					and if you're interested in the value of the parameter (slope of the line), <c>fit3.param</c> returns <c>1.8253874361922209e-9</c>.  Looking at it visually, let's add the plot of the line to the scatter plot above with
-				</p>
-
-				<p>
-					<cd>
-					<cline>lines!(ax, 1:360, t-&gt;fit3.params[1]*t)</cline>
+						<cline/>
 					</cd>
 				</p>
 
@@ -408,36 +445,34 @@ end
 				</p>
 
 				<figure xml:id="fig-poly-fit4">
-					<caption></caption>
+					<caption/>
 					<image source="plots/algorithm-analysis/plot04.png">
-						<shortdescription>
-							(for accessibility)
-						</shortdescription>
+						<shortdescription>(for accessibility)</shortdescription>
 					</image>
 				</figure>
 
 				<p>
-					Overall, these results show that the time taken to evaluate a polynomial using Horner's form, is <m>O(n)</m>.  This evidence shows that Horner's form of the polynomial is much faster and putting these two scatter plots together with:
+					Overall, these results show that the time taken to evaluate a polynomial using Horner's form, is <m>O(n)</m>.
+					This evidence shows that Horner's form of the polynomial is much faster and putting these two scatter plots
+					together with:
 				</p>
 
-				<p>
-					<cd>
-					<cline>fig, ax =  scatter(r, time[r])</cline>
-					<cline>scatter!(ax, r, htime[r])</cline>
-					<cline>fig</cline>
-					</cd>
-				</p>
+				<program language="julia">
+					<code>
+						fig, ax = scatter(r, horner_time[r])
+						lines!(ax,1:351,t-&gt;fit3.param[1]*t)
+						fig
+					</code>
+				</program>
 
 				<p>
 					and the results are
 				</p>
 
 				<figure xml:id="fig-compare-to-horner">
-					<caption></caption>
+					<caption/>
 					<image source="plots/algorithm-analysis/plot05.png">
-						<shortdescription>
-							(for accessibility)
-						</shortdescription>
+						<shortdescription>(for accessibility)</shortdescription>
 					</image>
 				</figure>
 			</subsubsection>
@@ -448,13 +483,17 @@ end
 		<title>Interpreting big-O results</title>
 
 		<p>
-			Typically algorithms grows as some function of  <m>n</m>, which is a measure of the size of the problem.  Determining the order of the algorithm can be tricky although we can use numerics like above to find the timing of algorithms for various sizes of the problem.  Then doing some data-fitting, we can often find the order of the algorithm.  We'll see another example of this in the next section.
+			Typically algorithms grows as some function of <m>n</m>, which is a measure of the size of the problem.
+			Determining the order of the algorithm can be tricky although we can use numerics like above to find the timing of
+			algorithms for various sizes of the problem.
+			Then doing some data-fitting, we can often find the order of the algorithm.
+			We'll see another example of this in the next section.
 		</p>
 
 		<p>
-			Understanding different orders is helpful and this means understanding how functions grow.  Here are a bunch of standard algorithm functions and their plots:
+			Understanding different orders is helpful and this means understanding how functions grow.
+			Here are a bunch of standard algorithm functions and their plots:
 		</p>
-
 
 		<program language="Julia" line-numbers="yes">
 			<code>
@@ -479,16 +518,15 @@ fig
 		</p>
 
 		<figure xml:id="fig-o-of-n-compare">
-			<caption></caption>
+			<caption/>
 			<image source="plots/algorithm-analysis/plot06.png">
-				<shortdescription>
-					(for accessibility)
-				</shortdescription>
+				<shortdescription>(for accessibility)</shortdescription>
 			</image>
 		</figure>
 
 		<p>
-			This would basically show that if there are choices of algorithms, to use an algorithm with a lower order in that for large values of problem size will run faster.
+			This would basically show that if there are choices of algorithms, to use an algorithm with a lower order in that for
+			large values of problem size will run faster.
 		</p>
 	</section>
 
@@ -496,7 +534,11 @@ fig
 		<title>Using Data to determine Algorithm order</title>
 
 		<p>
-			Typically, the best way to analyze an algorithm is to determine the number of operations as a function of <m>n</m>, however, let's look at this as a data analysis problem.  As an example, we'll look at this as the Fast Fourier Transform, discussed in Chapter \ref{ch:complex}.  This is a classic example of improving an algorithm to change the order.  For this we need the <c>FFTW</c> package, which you probably need to add and
+			Typically, the best way to analyze an algorithm is to determine the number of operations as a function of <m>n</m>,
+			however, let's look at this as a data analysis problem.
+			As an example, we'll look at this as the Fast Fourier Transform, discussed in Chapter \ref{ch:complex}.
+			This is a classic example of improving an algorithm to change the order.
+			For this we need the <c>FFTW</c> package, which you probably need to add and
 		</p>
 
 		<p>
@@ -507,51 +549,50 @@ fig
 			Let's first build up a set of times similar to above with
 		</p>
 
-
 		<program language="Julia" line-numbers="yes">
 			<code>
-times3 = Float64[]
-sizes3 = [2^n for n=10:18]
-for size in sizes3
-  x=rand(size)
-  t = @belapsed fft($x)
-  push!(times3,t)
-end
+				times3 = Float64[]
+				sizes3 = [2^n for n=10:18]
+				for size in sizes3
+					x=rand(size)
+					t = @belapsed fft($x)
+					push!(times3,t)
+				end
 			</code>
 		</program>
 
 		<p>
-			which calculates the FFT for sizes <c>2^10</c> to <c>2^18</c> and stores the results in the variable <c>times</c>. Then, let's plot the results with
+			which calculates the FFT for sizes <c>2^10</c> to <c>2^18</c> and stores the results in the variable <c>times</c>.
+			Then, let's plot the results with
 		</p>
 
-		<p>
-			<cd>
-			<cline>scatter(sizes3,times3, legend = false)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+      scatter(sizes3,times3, legend = false)
+			</code>
+		</program>
 
 		<p>
 			which results in the plot
 		</p>
 
 		<figure xml:id="fig-fft">
-			<caption></caption>
+			<caption>Scatter plot of times for FFT calculations on random vectors.</caption>
 			<image source="plots/algorithm-analysis/fftw.png">
-				<shortdescription>
-					(for accessibility)
-				</shortdescription>
+				<shortdescription>(for accessibility)</shortdescription>
 			</image>
 		</figure>
 
 		<p>
-			Since it appears to be growing more that linearly, let's try the functions <c>t*log(t)</c> and <c>t^2</c>.  Fitting a curve to both of these is
+			Since it appears to be growing more that linearly, let's try the functions <c>t*log(t)</c> and <c>t^2</c>.
+			Fitting a curve to both of these is
 		</p>
 
-		<p>
-			<cd>
-			<cline>fit_fft = curve_fit((t,p) -&gt; p[1].*t.*log.(t)+p[2].*t.^2,sizes3, times3, [1e-4,1e-4])</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+      fit_fft = curve_fit((t,p) -&gt; p[1].*t.*log.(t)+p[2].*t.^2,sizes3, times3, [1e-4,1e-4])
+			</code>
+		</program>
 
 		<p>
 			and a confidence interval of the parameters are found with <c>confidence_interval(fit_fft)</c> resulting in
@@ -559,21 +600,24 @@ end
 
 		<p>
 			<cd>
-			<cline>2-element Vector{Tuple{Float64, Float64}}:</cline>
-			<cline>  (6.879894218252294e-10, 7.990430330357398e-10)</cline>
-			<cline>  (2.557195884568105e-15, 8.361319348915151e-15)</cline>
+				<cline>2-element Vector{Tuple{Float64, Float64}}:</cline>
+				<cline>  (6.879894218252294e-10, 7.990430330357398e-10)</cline>
+				<cline>  (2.557195884568105e-15, 8.361319348915151e-15)</cline>
 			</cd>
 		</p>
 
 		<p>
-			Although both are exclusively positive, the second interval is nearly zero--values near <m>10^{-15}</m> are often actually 0 and just due to roundoff error.  Therefore, we will only use the first term in the model or <m>t*log(t)</m>.  Trying a new function fit with
+			Although both are exclusively positive, the second interval is nearly zero--values near <m>10^{-15}</m> are often
+			actually 0 and just due to roundoff error.
+			Therefore, we will only use the first term in the model or <m>t*log(t)</m>.
+			Trying a new function fit with
 		</p>
 
-		<p>
-			<cd>
-			<cline>fit_fft2 = curve_fit((t,p) -&gt; @. p[1]*t*log(t), sizes3, times3, [1e-4]) </cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+      it_fft2 = curve_fit((t,p) -&gt; @. p[1]*t*log(t), sizes3, times3, [1e-4])
+			</code>
+		</program>
 
 		<p>
 			The confidence interval of the parameters is found with <c>confidence_interval(fit3)</c> and the results are
@@ -581,7 +625,8 @@ end
 
 		<p>
 			<cd>
-			<cline>1-element Vector{Tuple{Float64, Float64}}: (8.197426904649365e-10, 8.695061786080083e-10)</cline>
+				<cline>1-element Vector{Tuple{Float64, Float64}}:</cline>
+				<cline> (8.197426904649365e-10, 8.695061786080083e-10)</cline>
 			</cd>
 		</p>
 
@@ -589,32 +634,26 @@ end
 			Lastly, we plot the data and the best fit function found above with
 		</p>
 
-		<p>
-			<cd>
-			<cline>fig, ax = scatter(sizes3, times3)</cline>
-			<cline>lines!(ax, 0:10^4:3*10^5, x-&gt;fit_fft2.param[1]*x*log(x))</cline>
-			<cline>fig</cline>
-			</cd>
-		</p>
-
-		<p>
-			<cd>
-			<cline>plot!(t-&gt;fit3.param[1]*t*log(t),first(sizes3),last(sizes3))</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				fig, ax = scatter(sizes3, times3)
+				lines!(ax, 0:10^4:3*10^5, x-&gt;fit_fft2.param[1]*x*log(x))
+				fig
+			</code>
+		</program>
 
 		<p>
 			And the resulting plot is:
 		</p>
 
 		<figure>
-			<caption> Find a point on a line that minimizes distance </caption>
-			<image width="90%" source="plots/algorithm-analysis/best-fit-fft.png">
-			</image>
+			<caption>Find a point on a line that minimizes distance</caption>
+			<image width="90%" source="plots/algorithm-analysis/best-fit-fft.png"/>
 		</figure>
 
 		<p>
-			This shows using some data analysis that the FFT is <m>O(n \ln n)</m>, which can also be shown use analysis of the algorithm, but requires knowledge of how the algorithm works.
+			This shows using some data analysis that the FFT is <m>O(n \ln n)</m>, which can also be shown use analysis of the
+			algorithm, but requires knowledge of how the algorithm works.
 		</p>
 	</section>
 </chapter>

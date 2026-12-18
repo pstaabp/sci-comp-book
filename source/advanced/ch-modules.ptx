@@ -33,7 +33,12 @@
 
 	<introduction>
 		<p>
-			Throughout this text, we have added and loaded packages or modules. These were generally official ones. In this section, we will now learn how to write our own module. We will learn how to do this by creating a <c>PlayingCards</c> module with all of the types and functions associated with it from <xref ref="ch-poker"/> as well as the rootfinding functions and structs of <xref ref="ch-rootfinding"/>. As needed, you should review the material in those chapters.
+			Throughout this text, we have added and loaded packages or modules.
+			These were generally official ones.
+			In this section, we will now learn how to write our own module.
+			We will learn how to do this by creating a <c>PlayingCards</c> module with all of the types and functions associated
+			with it from <xref ref="ch-poker"/> as well as the rootfinding functions and structs of <xref ref="ch-rootfinding"/>.
+			As needed, you should review the material in those chapters.
 		</p>
 	</introduction>
 
@@ -41,17 +46,19 @@
 		<title>The <c>Revise</c></title>
 
 		<p>
-			Although this isn't necessary, the <c>Revise</c> package makes developing a module much easier. You should add and the load it with
+			Although this isn't necessary, the <c>Revise</c> package makes developing a module much easier.
+			You should add and the load it with
 		</p>
 
-		<p>
-			<cd>
-			<cline>using Revise</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				using Revise
+			</code>
+		</program>
 
 		<p>
-			This will allow changes to a module updated automatically.  You can use this with either the REPL or a Jupyter notebook.
+			This will allow changes to a module updated automatically.
+			You can use this with either the REPL or a Jupyter notebook.
 		</p>
 	</section>
 
@@ -62,22 +69,25 @@
 			To begin with, let's look at a module template:
 		</p>
 
+		<program language="julia">
+			<code>
+				module PlayingCards
+				## definitions of types and functions
+				end
+			</code>
+		</program>
+
 		<p>
-			<cd>
-			<cline>module PlayingCards</cline>
-			<cline>## definitions of types and functions</cline>
-			<cline>end</cline>
-			</cd>
+			As you can see above, a module has a name (in this case <c>PlayingCards</c>) and ends with the keyword <c>end</c>.
+			We will next put a number of types and functions inside the module, but in order for someone loading the module, you
+			need to export anything to be used.
+			We have used the naming convention of capital letters (often called Pascal case) for a Module name.
 		</p>
 
 		<p>
-			As you can see above, a module has a name (in this case <c>PlayingCards</c>) and ends with the keyword <c>end</c>. We will next put a number of types and functions inside the module, but in order for someone loading the module, you need to export anything to be used.  We have used the naming convention of capital letters (often called Pascal case) for a Module name.
+			We will take all of the structs, constructors and functions associated with playing cards that we developed earlier
+			and place them in the module.
 		</p>
-
-		<p>
-			We will take all of the structs, constructors and functions associated with playing cards that we developed earlier and place them in the module.
-		</p>
-
 
 		<program language="julia" line-numbers="yes">
 			<code>
@@ -133,22 +143,28 @@
 		</program>
 
 		<p>
-			Open a new text file in jupyter and copy-paste the above module into the empty file. It will need to be called <c>PlayingCards.jl</c> and should be in the same directory as the file you're working on. Note: in most editors, it is important to have the <c>.jl</c> suffix on the filename so the coloring/formatting is correct for the file.
+			Open a new text file in jupyter and copy-paste the above module into the empty file.
+			It will need to be called <c>PlayingCards.jl</c> and should be in the same directory as the file you're working on.
+			Note: in most editors, it is important to have the <c>.jl</c> suffix on the filename so the coloring/formatting is
+			correct for the file.
 		</p>
 
 		<p>
 			To load this module, we will do:
 		</p>
 
-		<p>
-			<cd>
-			<cline>includet("PlayingCards.jl")</cline>
-			<cline>using .PlayingCards</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				includet("PlayingCards.jl")
+				using .PlayingCards
+			</code>
+		</program>
 
 		<p>
-			where the <c>includet</c> function is in the <c>Revise</c> package.  It includes the file and the t stands for tracking.  What will happen if you update anything in the file and then make any call to those that are in the package, you will get the new revised code without restarting the kernel or reloading the package.
+			where the <c>includet</c> function is in the <c>Revise</c> package.
+			It includes the file and the t stands for tracking.
+			What will happen if you update anything in the file and then make any call to those that are in the package, you will
+			get the new revised code without restarting the kernel or reloading the package.
 		</p>
 
 		<p>
@@ -156,31 +172,35 @@
 			<ul>
 				<li>
 					<p>
-						Line 3: <c>import Base.show</c> will import the <c>show</c> command from <c>Base</c>, and will be needed to develop good format for cards and hands.
+						Line 3: <c>import Base.show</c> will import the <c>show</c> command from <c>Base</c>, and will be needed to
+						develop good format for cards and hands.
 					</p>
 				</li>
 
 				<li>
 					<p>
-						Line 5:  <c>export Card, Hand, isFullHouse</c> says what will be available if the module is loaded.
+						Line 5: <c>export Card, Hand, isFullHouse</c> says what will be available if the module is loaded.
 					</p>
 				</li>
 
 				<li>
 					<p>
-						Staring on Line 10, the <c>Card</c> struct is defined as we saw in <xref ref="ch-comp-types"/>. We have added an additional constructor starting at line 28, that creates a card based on a string.
+						Staring on Line 10, the <c>Card</c> struct is defined as we saw in <xref ref="ch-comp-types"/>.
+						We have added an additional constructor starting at line 28, that creates a card based on a string.
 					</p>
 				</li>
 
 				<li>
 					<p>
-						Staring on Line 39, the <c>Hand</c> struct is defined as we saw in <xref ref="ch-comp-types"/>. This one is a bit different in that chapter because we have added to additional constructors.
+						Staring on Line 39, the <c>Hand</c> struct is defined as we saw in <xref ref="ch-comp-types"/>.
+						This one is a bit different in that chapter because we have added to additional constructors.
 					</p>
 				</li>
 
 				<li>
 					<p>
-						the functions <c>Base.show</c> functions for both <c>Card</c> and <c>Hand</c> are defined on lines 48 and 52.   The command <c>Base.show</c> is automatically loaded, so these didn't need to be exported.
+						the functions <c>Base.show</c> functions for both <c>Card</c> and <c>Hand</c> are defined on lines 48 and 52.
+						The command <c>Base.show</c> is automatically loaded, so these didn't need to be exported.
 					</p>
 				</li>
 
@@ -193,16 +213,17 @@
 		</p>
 
 		<p>
-			Once you have saved and successfully loaded the module, let's test it a bit.  First let's build some of the hands that we did in <xref ref="ch-poker"/>:
+			Once you have saved and successfully loaded the module, let's test it a bit.
+			First let's build some of the hands that we did in <xref ref="ch-poker"/>:
 		</p>
 
-		<p>
-			<cd>
-			<cline>fh1 = Hand([Card(4,1),Card(4,3),Card(4,4),Card(7,1),Card(7,2)])</cline>
-			<cline>fh2 = Hand([Card(4,1),Card(4,3),Card(7,4),Card(7,1),Card(7,2)])</cline>
-			<cline>fh3 = Hand([Card(2,1),Card(4,3),Card(4,4),Card(7,1),Card(7,2)])</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				fh1 = Hand([Card(4,1),Card(4,3),Card(4,4),Card(7,1),Card(7,2)])
+				fh2 = Hand([Card(4,1),Card(4,3),Card(7,4),Card(7,1),Card(7,2)])
+				fh3 = Hand([Card(2,1),Card(4,3),Card(4,4),Card(7,1),Card(7,2)])
+			</code>
+		</program>
 
 		<p>
 			and the last hand should look like <c>[2♠,4♢,4♣,7♠,7♡]</c>.
@@ -212,11 +233,11 @@
 			<task>
 				<statement>
 					<p>
-						Add the <c>isOneSuit</c>, <c>hasRun</c>, <c>royalFlush</c>, <c>isTwoPair</c> and <c>runTrials</c> functions from <xref ref="ch-poker"/> to the module.
+						Add the <c>isOneSuit</c>, <c>hasRun</c>, <c>royalFlush</c>, <c>isTwoPair</c> and <c>runTrials</c> functions from
+						<xref ref="ch-poker"/> to the module.
 					</p>
 				</statement>
 			</task>
-
 
 			<task>
 				<statement>
@@ -226,7 +247,6 @@
 				</statement>
 			</task>
 
-
 			<task>
 				<statement>
 					<p>
@@ -235,7 +255,6 @@
 				</statement>
 			</task>
 
-
 			<task>
 				<statement>
 					<p>
@@ -243,7 +262,6 @@
 					</p>
 				</statement>
 			</task>
-
 
 			<task>
 				<statement>
@@ -270,71 +288,82 @@
 		<title>Unit Tests</title>
 
 		<p>
-			Writing a module is important, but making sure it does what it is supposed to is just as important. At first, when you start writing code, you typically make sure there are no bugs, but after time, code changes and you're not sure that the code still works. The notion of a unit test is a set of tests to determine if you get out from the code what you expect. This is a language-independent idea and should be created once you write any level of substantial code.
+			Writing a module is important, but making sure it does what it is supposed to is just as important.
+			At first, when you start writing code, you typically make sure there are no bugs, but after time, code changes and
+			you're not sure that the code still works.
+			The notion of a unit test is a set of tests to determine if you get out from the code what you expect.
+			This is a language-independent idea and should be created once you write any level of substantial code.
 		</p>
 
 		<p>
 			To run a test in Julia, first import the <c>Test</c> package:
 		</p>
 
-		<p>
-			<cd>
-			<cline>using Test</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+      using Test
+			</code>
+		</program>
 
 		<p>
-			To do a test, we'll use the <c>@test</c> macro and it's a good idea to check out the <url href="https://docs.julialang.org/en/latest/stdlib/Test/" visual="">Julia documentation on Test</url>. For this module, let's first test that the constructor is working using the <c>isa</c> function.
+			To do a test, we'll use the <c>@test</c> macro and it's a good idea to check out the
+			<url href="https://docs.julialang.org/en/latest/stdlib/Test/" visual="">Julia documentation on Test</url>.
+			For this module, let's first test that the constructor is working using the <c>isa</c> function.
 		</p>
 
-		<p>
-			<cd>
-			<cline>@test isa(Card(1,4),Card)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				@test isa(Card(1,4),Card)
+			</code>
+		</program>
 
 		<p>
-			should return <c>Test Passed</c>. Recall also that we can pass in an integer between 1 and 52, so
+			should return <c>Test Passed</c>.
+			Recall also that we can pass in an integer between 1 and 52, so
 		</p>
 
-		<p>
-			<cd>
-			<cline>@test isa(Card(24),Card)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+      @test isa(Card(24),Card)
+			</code>
+		</program>
 
 		<p>
-			should also return <c>Test Passed</c>. If we try to create a card that is not valid, then we won't get a Test Passed. For example:
+			should also return <c>Test Passed</c>.
+			If we try to create a card that is not valid, then we won't get a Test Passed.
+			For example:
 		</p>
 
-		<p>
-			<cd>
-			<cline>@test isa(Card(78),Card)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				@test isa(Card(78),Card)
+			</code>
+		</program>
 
 		<p>
-			will return <c>Error During Test</c>. A better way to test for this is using the <c>@test_throws</c> method to test if an error is thrown:
+			will return <c>Error During Test</c>.
+			A better way to test for this is using the <c>@test_throws</c> method to test if an error is thrown:
 		</p>
 
-		<p>
-			<cd>
-			<cline>@test_throws ArgumentError Card(78)</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				@test_throws ArgumentError Card(78)
+			</code>
+		</program>
 
 		<p>
 			returns <c>Test Passed</c>.
 		</p>
 
 		<p>
-			Here's another nice test that will check if the two different ways to create Cards are the same. For this we will need a way to test if two Cards are equal.  Add the following to the Playing Cards module.
+			Here's another nice test that will check if the two different ways to create Cards are the same.
+			For this we will need a way to test if two Cards are equal.
+			Add the following to the <c>PlayingCards</c> module file.
 		</p>
 
-
-		<program language="julia" line-numbers="yes">
+		<program language="julia">
 			<code>
-isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
+				isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 			</code>
 		</program>
 
@@ -342,11 +371,11 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 			and test if two cards are the same with
 		</p>
 
-		<p>
-			<cd>
-			<cline>@test isequal(Card(2,3),Card(28))</cline>
-			</cd>
-		</p>
+		<program language="julia">
+			<code>
+				@test isequal(Card(2,3),Card(28))
+			</code>
+		</program>
 
 		<p>
 			and this returns <c>Test Passed</c>.
@@ -355,19 +384,19 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 		<exercise>
 			<introduction>
 				<p>
-					Write a test that the <c>isFullHouse</c> method is working. To do this:
+					Write a test that the <c>isFullHouse</c> method is working.
+					To do this:
 				</p>
 			</introduction>
-
 
 			<task>
 				<statement>
 					<p>
-						Create a hand that is a full house, called <c>h1</c>. Run <c>@test isFullHouse(h1)</c>.
+						Create a hand that is a full house, called <c>h1</c>.
+						Run <c>@test isFullHouse(h1)</c>.
 					</p>
 				</statement>
 			</task>
-
 
 			<task>
 				<statement>
@@ -377,11 +406,11 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 				</statement>
 			</task>
 
-
 			<task>
 				<statement>
 					<p>
-						Create a third hand called <c>h3</c> that is not a full house and test it. To get the test to return passed, perform <c>@test !isFullHouse(h3)</c>.
+						Create a third hand called <c>h3</c> that is not a full house and test it.
+						To get the test to return passed, perform <c>@test !isFullHouse(h3)</c>.
 					</p>
 				</statement>
 			</task>
@@ -393,48 +422,54 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 
 		<introduction>
 			<p>
-				Often in a set of tests, there are mulitple tests that go together. For example, if we just want to test that the construction of Cards are working, we can create a test set in the following:
+				Often in a set of tests, there are mulitple tests that go together.
+				For example, if we just want to test that the construction of Cards are working, we can create a test set in the
+				following:
+			</p>
+
+			<program language="julia" line-numbers="yes">
+				<code>
+					@testset "Legal Card Constructor" begin
+					  @test isa(Card(1,3),Card)
+					  @test isa(Card(45),Card)
+					  @test isa(Card("3\u2660"),Card)
+					end
+				</code>
+			</program>
+
+			<p>
+				where all three methods to construct a card are used and all should work.
+				If you run this, you should get:
 			</p>
 
 			<p>
 				<cd>
-				<cline>@testset "Legal Card Constructor" begin</cline>
-				<cline>  @test isa(Card(1,3),Card)</cline>
-				<cline>  @test isa(Card(45),Card)</cline>
-				<cline>  @test isa(Card("3\u2660"),Card)</cline>
-				<cline>end</cline>
+					<cline>Test Summary:          | Pass  Total  Time</cline>
+					<cline>Legal Card Constructor |    3      3  0.2s</cline>
 				</cd>
 			</p>
 
 			<p>
-				where all three methods to construct a card are used and all should work. If you run this, you should get:
-			</p>
-
-			<p>
-				<cd>
-				<cline>Test Summary:          | Pass  Total  Time</cline>
-				<cline>Legal Card Constructor |    3      3  0.2s</cline>
-				</cd>
-			</p>
-
-			<p>
-				which just shows that we passed all of the tests. If one of them doesn't pass, you will get information about the one that wasn't passed. Try changing one of the tests above to get an illegal card.
+				which just shows that we passed all of the tests.
+				If one of them doesn't pass, you will get information about the one that wasn't passed.
+				Try changing one of the tests above to get an illegal card.
 			</p>
 		</introduction>
-
 
 		<subsection>
 			<title>Putting all tests in a file</title>
 
 			<p>
-				The <url href="test-playing-cards.jl" visual="">Playing Card test file</url> is a better way to run a set of tests. To use this, download the file, put it in the current directory of jupyter and then run it with:
+				The <dataurl source="code/test-playing-cards.jl">Playing Card test file</dataurl> is a better way to run a set of
+				tests.
+				To use this, download the file, put it in the current directory of jupyter and then run it with:
 			</p>
 
-			<p>
-				<cd>
-				<cline>include("test-playing-cards.jl")</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+				include("test-playing-cards.jl")
+				</code>
+			</program>
 
 			<p>
 				and you should see the following results:
@@ -442,18 +477,18 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 
 			<p>
 				<cd>
-				<cline>Test Summary:          | Pass  Total  Time</cline>
-				<cline>Legal Card Constructor |    4      4  0.0s</cline>
-				<cline>Test Summary:                   | Pass  Total  Time</cline>
-				<cline>Illegal Cards throws exceptions |    5      5  0.0s</cline>
-				<cline>Test Summary:          | Pass  Total  Time</cline>
-				<cline>Legal Hand Constructor |    3      3  0.0s</cline>
-				<cline>Test Summary:                  | Pass  Total  Time</cline>
-				<cline>Illegal Hand throws exceptions |    5      5  0.0s</cline>
-				<cline>Test Summary: | Pass  Total  Time</cline>
-				<cline>Card Tests    |    3      3  0.0s</cline>
-				<cline>Test Summary: | Pass  Total  Time</cline>
-				<cline>Full House    |    2      2  0.0s</cline>
+					<cline>Test Summary:          | Pass  Total  Time</cline>
+					<cline>Legal Card Constructor |    4      4  0.0s</cline>
+					<cline>Test Summary:                   | Pass  Total  Time</cline>
+					<cline>Illegal Cards throws exceptions |    5      5  0.0s</cline>
+					<cline>Test Summary:          | Pass  Total  Time</cline>
+					<cline>Legal Hand Constructor |    3      3  0.0s</cline>
+					<cline>Test Summary:                  | Pass  Total  Time</cline>
+					<cline>Illegal Hand throws exceptions |    5      5  0.0s</cline>
+					<cline>Test Summary: | Pass  Total  Time</cline>
+					<cline>Card Tests    |    3      3  0.0s</cline>
+					<cline>Test Summary: | Pass  Total  Time</cline>
+					<cline>Full House    |    2      2  0.0s</cline>
 				</cd>
 			</p>
 
@@ -470,7 +505,6 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 					</statement>
 				</task>
 
-
 				<task>
 					<statement>
 						<p>
@@ -478,7 +512,6 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 						</p>
 					</statement>
 				</task>
-
 
 				<task>
 					<statement>
@@ -495,11 +528,15 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 		<title>Modules and Unit Tests</title>
 
 		<p>
-			Once you have enough code to write a module, the first thing should be to start writing unit tests to make sure it is correct. In fact, good programming practice is to write the API (Application Programming Interface), which is just the function signatures with no function bodies, then the test cases before any working code is written.
+			Once you have enough code to write a module, the first thing should be to start writing unit tests to make sure it is
+			correct.
+			In fact, good programming practice is to write the API (Application Programming Interface), which is just the
+			function signatures with no function bodies, then the test cases before any working code is written.
 		</p>
 
 		<p>
-			In any case, once you have unit tests working, you should write and revise any code and after any changes are made, rerun any unit tests.
+			In any case, once you have unit tests working, you should write and revise any code and after any changes are made,
+			rerun any unit tests.
 		</p>
 	</section>
 
@@ -508,9 +545,10 @@ isequal(x::Card,y::Card) = x.rank==y.rank &amp;&amp; x.suit==y.suit
 
 		<introduction>
 			<p>
-				We now develop a rootfinding module based on what we've developed in <xref ref="ch-rootfinding"/>, <xref ref="ch-adv-functions"/> and <xref ref="ch-comp-types"/>. We will pull a few of the structs and functions in as:
+				We now develop a rootfinding module based on what we've developed in <xref ref="ch-rootfinding"/>,
+				<xref ref="ch-adv-functions"/> and <xref ref="ch-comp-types"/>.
+				We will pull a few of the structs and functions in as:
 			</p>
-
 
 			<program language="julia" line-numbers="yes">
 				<code>
@@ -556,22 +594,22 @@ end # module Rootfinding
 				Recall that once this is saved then enter:
 			</p>
 
-			<p>
-				<cd>
-				<cline>include("Rootfinding.jl")</cline>
-				<cline>using .Rootfinding</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					include("Rootfinding.jl")
+					using .Rootfinding
+				</code>
+			</program>
 
 			<p>
 				and now we can use these functions:
 			</p>
 
-			<p>
-				<cd>
-				<cline>root = newton(x -&gt; x^2-5,1)</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					root = newton(x -&gt; x^2-5,1)
+				</code>
+			</program>
 
 			<p>
 				returns
@@ -579,59 +617,68 @@ end # module Rootfinding
 
 			<p>
 				<cd>
-				<cline>The root is approximately x̂ = 2.2360688956433634</cline>
-				<cline>An estimate for the error is 9.18143385206549e-7</cline>
-				<cline>with f(x̂) = 4.106063730802134e-6</cline>
-				<cline>which took 4 steps</cline>
+					<cline>The root is approximately x̂ = 2.2360688956433634</cline>
+					<cline>An estimate for the error is 9.18143385206549e-7</cline>
+					<cline>with f(x̂) = 4.106063730802134e-6</cline>
+					<cline>which took 4 steps</cline>
 				</cd>
 			</p>
 		</introduction>
-
 
 		<subsection>
 			<title>A Test Suite for Rootfinding</title>
 
 			<p>
-				One of the themes of the text is knowing when computational algorithms succeed and fail. We have seen throughout a few chapters now that Newton's method fails for functions without roots. It is important to check how well it is working.
+				One of the themes of the text is knowing when computational algorithms succeed and fail.
+				We have seen throughout a few chapters now that Newton's method fails for functions without roots.
+				It is important to check how well it is working.
 			</p>
 
 			<p>
-				In an exercise in <xref ref="ch-adv-functions"/>, you were asked to try to find <m>\sqrt{10}</m>.  We will do this formally now with a test.  Recall, if you haven't yet, enter <c>using Test</c>.
+				In an exercise in <xref ref="ch-adv-functions"/>, you were asked to try to find <m>\sqrt{10}</m>.
+				We will do this formally now with a test.
+				Recall, if you haven't yet, enter <c>using Test</c>.
 			</p>
 
 			<p>
-				If we want to test Newton's method, we need to choose a function that has a root that we know. You may think that since <m>f(x)=x^2-2</m> has a root at <m>\sqrt{2}</m>, we can test that.  Let's try.
+				If we want to test Newton's method, we need to choose a function that has a root that we know.
+				You may think that since <m>f(x)=x^2-2</m> has a root at <m>\sqrt{2}</m>, we can test that.
+				Let's try.
 			</p>
 
 			<p>
 				A simple test may be
 			</p>
 
-			<p>
-				<cd>
-				<cline>val = newton(x -&gt; x^2-2,1)</cline>
-				<cline>@test val.root == sqrt(2)</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					val = newton(x -&gt; x^2-2,1)
+					@test val.root == sqrt(2)
+				</code>
+			</program>
 
 			<p>
 				which results in <c>Test Failed</c>.
 			</p>
 
 			<p>
-				The problem occurs when checking equality between two floating-point numbers.  You can see in the error the two values and although they are identical for about 10 digits, they are not exactly the same. In order for any pairs of numbers to be equal, all bits must be the same and that is hard to achieve with floating points.
+				The problem occurs when checking equality between two floating-point numbers.
+				You can see in the error the two values and although they are identical for about 10 digits, they are not exactly
+				the same.
+				In order for any pairs of numbers to be equal, all bits must be the same and that is hard to achieve with floating
+				points.
 			</p>
 
 			<p>
 				Instead, we will test for approximate equality.
 			</p>
 
-			<p>
-				<cd>
-				<cline>val = newton(x -&gt; x^2-2,1)</cline>
-				<cline>@test abs(val.root-sqrt(2)) &lt; 1e-6</cline>
-				</cd>
-			</p>
+			<program language="julia">
+				<code>
+					val = newton(x -&gt; x^2-2,1)
+					@test abs(val.root-sqrt(2)) &lt; 1e-6
+				</code>
+			</program>
 
 			<p>
 				which returns <c>Test Passed</c>
@@ -639,28 +686,33 @@ end # module Rootfinding
 
 			<p>
 				Alternatively, we can use the nice approximate test of
-				<cd>
-				<cline>@test val.root≈sqrt(2)</cline>
-				</cd>
 			</p>
+
+			<program language="julia">
+				<code>
+					@test val.root≈sqrt(2)
+				</code>
+			</program>
 
 			<p>
 				where the <c>≈</c> symbol can be entered with typing <c>\approx</c> then hitting TAB.
 			</p>
 
 			<p>
-				We also want to make sure that it returns appropriately when there is no root.  We'll return to the function <m>f(x)=x^2+1</m> and look for a root. We will build up a test set to test a number of things:
+				We also want to make sure that it returns appropriately when there is no root.
+				We'll return to the function <m>f(x)=x^2+1</m> and look for a root.
+				We will build up a test set to test a number of things:
 			</p>
 
-			<p>
-				<cd>
-				<cline>@testset "function with no root" begin</cline>
-				<cline>  val = newton(x -&gt; x^2+1,2)</cline>
-				<cline>  @test !val.converged</cline>
-				<cline>  @test val.num_steps == val.max_steps</cline>
-				<cline>end</cline>
-				</cd>
-			</p>
+			<program language="julia" line-numbers="yes">
+				<code>
+					@testset "function with no root" begin
+					  val = newton(x -&gt; x^2+1,2)
+					  @test !val.converged
+					  @test val.num_steps == val.max_steps
+					end
+				</code>
+			</program>
 
 			<p>
 				returns
@@ -668,8 +720,8 @@ end # module Rootfinding
 
 			<p>
 				<cd>
-				<cline>Test Summary:         | Pass  Total  Time</cline>
-				<cline>function with no root |    2      2  0.0s</cline>
+					<cline>Test Summary:         | Pass  Total  Time</cline>
+					<cline>function with no root |    2      2  0.0s</cline>
 				</cd>
 			</p>
 		</subsection>

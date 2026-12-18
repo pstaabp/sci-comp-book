@@ -26,7 +26,7 @@
       Consider the following code which basically adds and subtracts some random integers.
     </p>
 
-    <program language="julia">
+    <program language="julia" line-numbers="yes">
       <code>
         @btime let 
           local s = 0
@@ -56,7 +56,7 @@
       If we adapt the code above to using Float64, with the following:
     </p>
 
-    <program language="julia">
+    <program language="julia" line-numbers="yes">
       <code>
         @btime let 
           local s = 0.0
@@ -70,9 +70,10 @@
     </program>
 
     <p>
-      This results in <c>-1651.0</c> in <c>445.208 μs</c>.
-      Notice that this is about twice as slow as same loop with integers.
-      This means that if floating points are used, then you should expect slower code.
+      This results in <c>-1651.0</c> in <c>292.708 μs</c>.
+      This is nearly as fast as using integers.
+      Modern CPU chips have made floating point operations quite fast and as you can see nearly the same an Integer
+      code.
     </p>
 
     <p>
@@ -80,49 +81,58 @@
       If we update this loop above with the following:
     </p>
 
-    <program language="julia">
+    <program language="julia" line-numbers="yes">
       <code>
         @btime let 
+          local a = big(1)
+          local b = big(10)
           local s = big(0)
           for i=1:100_000
-            s += big(rand(1:10))
-            s -= big(rand(1:10))
+            s += rand(a:b)
+            s -= rand(a:b)
           end
           s
-end
+        end
       </code>
     </program>
 
     <p>
-      the result was <c>-2134</c> and took <c>8.382 ms</c>.
-      Recall that since a ms is 1000 times longer than a μs, this code runs about 25 times slower.
-      Because there is some extra code (mainly the <c>big</c> command), this may not mean that multiplying BigInts is 25
-      times slower than an Int64.
+      the result was <c>-2134</c> and took <c>17.985 ms</c>.
+      Recall that since a ms is 1000 times longer than a μs, this code runs about 60 times slower.
     </p>
 
     <p>
       If we increase the size of the BigInts, we also see a slowdown:
     </p>
 
-    <program language="julia">
+    <program language="julia" line-numbers="yes">
       <code>
-          @btime let 
-            local s = big(0)
-            for i=1:100_000
-              s += rand(big(1):big(10)^100)
-              s -= rand(big(1):big(10)^100)
-            end
-            s
+        @btime let 
+          local a = big(1)
+          local b = big(10)^1000
+          local s = big(0)
+          for i=1:100_000
+            s += rand(a:b)
+            s -= rand(a:b)
           end
+          s
+        end
       </code>
     </program>
 
     <p>
-      and this returns a very large number in about <c>48.712 ms</c> another factor of 6 slower.
+      and this returns a very large number in about <c>50.278 ms</c> another factor of 3 slower.
       This is basically because BigInts can grow as needed and because of this, there aren't the efficiencies that we
       see in a fixed precision integer like <c>Int64</c>.
-      Additionally, there is built-in code to handle 64-bit integers and there isn't for things like BigInt.
+      Additionally, most CPUs have hardware to handle 64-bit integers and there isn't for things like BigInt.
     </p>
+
+    <remark>
+      <p>
+        The take-home lesson from this is to stick to Int64 or Float64 if speed is a concern and your calculations can
+        handle the size of numbers that fit in these.
+      </p>
+    </remark>
   </section>
 
   <section xml:id="sec-calculating-e">
@@ -185,7 +195,7 @@ end
       Since the rest of this chapter will be interested in the the accuracy of calculating e, we will use the function
     </p>
 
-    <program language="julia">
+    <program language="julia" line-numbers="yes">
       <code>
         function num_digits_e(approx::T) where T &lt;: Real
           local e_val = exp(one(T))
@@ -466,7 +476,7 @@ end
     </program>
 
     <p>
-      My computer showed that it took <c>2.172 ms</c> to get this.
+      My computer showed that it took <c>973.833 μs</c> to get this.
       We would like to improve the speed, but let's be careful.
       Note that the timing is on three separate tasks 1) setting the precision 2) calculating <m>e</m> and 3)
       determining the number of digits.
@@ -482,7 +492,7 @@ end
     </program>
 
     <p>
-      And the result was <c>1.764 ms</c>, implying that calculating the number of digits is about <c>0.4 ms</c>.
+      And the result was <c>852.750 μs</c>, implying that calculating the number of digits is about <c>100 μs</c>.
       <fn>If you just time the <c>num_digits</c> line, this would give you a sense of that.</fn>
     </p>
 
@@ -503,7 +513,7 @@ end
     </program>
 
     <p>
-      which results in 1.288 μs on my computer.
+      which results in 541.889 ns on my computer.
       This isn't too long, but not trivial either, remembering that you have 500 calculations.
       Also, since there is also the reciprocal of this, timing the following:
     </p>
@@ -515,7 +525,7 @@ end
     </program>
 
     <p>
-      results in <c>1.462 μs</c>, and it's same to assume that the division was about 200 μs.
+      results in <c>643.107 ns</c>, and it's same to assume that the division was about 100 ns.
       As we saw above, division with BigFloats is expensive.
     </p>
 
@@ -566,7 +576,7 @@ end
     </program>
 
     <p>
-      the results on my computer is <c>1.452 ms</c> and I got about 18% faster than that in <xref ref="list-calc-e"/>.
+      the results on my computer is <c>718.375 μs</c> and I got about 18% faster than that in <xref ref="list-calc-e"/>.
     </p>
 
     <p>
@@ -603,7 +613,7 @@ end
     </program>
 
     <p>
-      results in 305.333 μs, quite a speed up and in fact more than 80% faster than the original.
+      results in 129.167 μs, quite a speed up and in fact more than 80% faster than the original.
     </p>
 
     <p>
@@ -611,6 +621,51 @@ end
       point division throughout the algorithm.
       The next section will eliminate this.
     </p>
+
+    <exercise xml:id="ex-e-100-000">
+      <statement>
+        <p>
+          Scale up the calculation of <m>e</m> to 100,000 digits.
+          You will need to first determine the precision needed, then the number of terms needed.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          First, recall that we can use <xref ref="eq-decimal-to-binary"/> to do this calculation and that is
+          <md>
+            b = \frac{d-1}{\log_{10}(2)} = \frac{99999}{0.30103} \approx 332189
+          </md>
+        </p>
+
+        <p>
+          and to determine the power of 2 that this needs, take the log based two of this to get 18.34.
+          Let's round this up to 19 and use <m>2^{19}</m> binary digits.
+        </p>
+
+        <p>
+          Next, let's determine the number of terms needed.
+          Since we are using Taylor Series to calculate <m>e</m>, there is a analytic formula, but let's just scale up a
+          bit and test.
+          Increasing the number of terms up and testing the number of digits gotten, I found that 300,000 terms resulted
+          in more than 100,000 digits of accuracy.
+          The code
+        </p>
+
+        <program language="julia">
+          <code>
+            setprecision(2^19) do 
+              e1 = @btime calc_e3(30000)
+              num_digits_e(e1)
+            end
+          </code>
+        </program>
+
+        <p>
+          reports 121291 digits in 998.072 ms.
+        </p>
+      </solution>
+    </exercise>
   </section>
 
   <section xml:id="sec-binary-splitting">
@@ -623,32 +678,20 @@ end
       </md>
       where <m>S_k</m> is a rational number of the form
       <md>
-        S_k = S_{k-1} \cdot \frac{P_k L_k}{Q_k}
+        S_k = S_{k-1} \cdot \frac{P_k}{Q_k}
       </md>
-      where <m>P_k, Q_k</m> and <m>L_k</m> are integers for all <m>k</m>.
-      Although it seems that we could combine <m>P_k</m> and <m>L_k</m>, in general, <m>L_k</m> can be a linear term of
-      the form <m>\ell_0 + \ell_1 k</m>,
-      <fn>In <xref ref="ch-calc-pi"/>, we will revisit this method with a linear term.</fn> but will consider this to be
-      1 simplicity in the rest of this chapter.
-    </p>
-
-    <p>
-      We also define
-      <md>
-        T_k = P_k L_k.
-      </md>
-      This is the numerator of the series but as we take partial sums, it will represent the overall numerator of the
-      partial sum with the product of the <m>Q_i</m> terms as the overall denominator.
+      where <m>P_k</m> and <m>Q_k</m> are integers for all
+      <m>k</m>.<fn>The technique described here is general enough to handle a term <m>P_k(\ell_0 + \ell_1 k)/Q_k</m>, but for simplicity we just use the form here instead. In <xref ref="ch-calc-pi"/>, we will revisit this method with a linear term.</fn>
     </p>
 
     <p>
       We're going to show that we can take a partial sum of this, split it and combine it efficiently.
-      So define
+      Define
       <md>
-        s_{a..b} = \sum_{k=a}^{b-1} \frac{P(k)}{Q(k)}.
+        s_{a..b} = \sum_{k=a}^{b-1} \frac{P_k}{Q_k}.
       </md>
       to be the partial sum on <m>[a,b)</m>, so not including <m>b</m>.
-      The power of this method comes from splitting <m>s_p</m> into a left and right parts.
+      The power of this method comes from splitting <m>s_{a..b}</m> into a left and right parts.
       If <m>a \lt m \lt b</m>, then
       <md>
         s_{a..b} = s_{a..m} + s_{m..b}
@@ -656,7 +699,7 @@ end
     </p>
 
     <p>
-      Consider a four-term partial sum:
+      To be more precise, let's take a 4-term sum as an example:
       <md>
         <mrow>s_{0..4} \amp = S_0 + S_1 + S_2 + S_3 </mrow>
         <mrow> \amp = \frac{P_0}{Q_0} + \frac{P_1 P_0}{Q_1 Q_0} + \frac{P_2 P_1 P_0}{Q_2 Q_1 Q_0} 
@@ -692,7 +735,7 @@ end
       <md>
         \tan^{-1} x = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{2k+1}
       </md>
-      and for simplification, we will examine this for <m>x=1</m> so
+      and we'll evaluate it at <m>x=1</m> or
       <md>
         s = \tan^{-1} (1) = \sum_{k=0}^{\infty} (-1)^k \frac{1}{2k+1}
       </md>
@@ -722,7 +765,7 @@ end
       and we will take <m>Q_k</m> to be positive, so let it be <m>2k+1</m> with <m>P_k = -(2k-1)</m>.
     </p>
 
-    <image width="60%">
+    <image width="80%">
       <shortdescription/>
       <latex-image>
         <![CDATA[
@@ -818,22 +861,23 @@ end
       <md>
         <mrow>P_{0..2} \amp = P_0 P_1 = -1 \amp Q_{0..2} \amp = Q_0 Q_1 =  3 \amp
         T_{0..2} =  \amp T_0 Q_1 + P_0 T_1  = 2 </mrow>
-        <mrow xml:id="ex-splitting-ex-level-2" number="yes">P_{2..4} \amp = P_2 P_3 = 5 \amp Q_{2..4} \amp = Q_2 Q_3 = 35 \amp
+        <mrow xml:id="ex-splitting-ex-level-2" number="yes">P_{2..4} \amp = P_2 P_3 = 15 \amp Q_{2..4} \amp = Q_2 Q_3 = 35 \amp
         T_{2..4} =  \amp T_2 Q_3 + P_2 T_3  = -6 </mrow>
       </md>
       and the last operation is
       <md>
         <mrow>P_{0..4} \amp = P_{0..2} P_{2..4} = -15  \amp
           Q_{0..4} = \amp Q_{0..2} Q_{2..4} = 105 </mrow>
-        <mrow> T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} = 2(35)  + (- 1)(-6) = 76
+        <mrow> T_{0..4} \amp = T_{0..2} Q_{2..4} + P_{0..2} T_{2..4} 
         </mrow>
+        <mrow> \amp = 2(35)  + (- 1)(-6) = 76 </mrow>
       </md>
     </p>
 
     <p>
       And the result is
       <md>
-        v = \frac{T_{0..4}}{Q_{0..4}} = \frac{76}{105}
+        s_{0..4} = \frac{T_{0..4}}{Q_{0..4}} = \frac{76}{105}
       </md>
     </p>
 
@@ -1056,7 +1100,7 @@ end
 
         <program language="julia">
           <code>
-          exp_terms = arctan_terms(k) = k== 0 ? (P=1, Q=1, T=1) : (P=1, Q=k, T=1)
+          exp_terms(k::Integer) = k== 0 ? (P=1, Q=1, T=1) : (P=1, Q=k, T=1)
           </code>
         </program>
 
@@ -1123,22 +1167,29 @@ end
             <cline>(P = 1, Q = 6, T = 16)</cline>
           </cd>
         </p>
+
+        <p>
+          And recall that the exact value of the partial sum can be written as <c>four_terms.T//four_terms.Q</c> and in
+          this case is <m>\frac{16}{6} = \frac{8}{3}</m>, which is identical to the result we found by hand in
+          <xref ref="ex-bin-split-exp"/>.
+        </p>
       </solution>
     </exercise>
   </section>
 
   <section>
-    <title>Extending the series to lots of terms</title>
+    <title>Extending the exponential series</title>
 
     <p>
       The sections above were used to demonstrate how to perform binary splitting on a series.
       Each of the examples used 4 terms so numbers weren't overwhelming.
       However, we hope to use this for quite a few terms for practical use.
       We also return to the series for <m>e</m> so we can compare to results at the beginning of the section.
+      Make sure that you finish the exercise above before continuing.
     </p>
 
     <p>
-      In short, with the <c>binary_search</c> function that we wrote above, we just need to call that function with more
+      In short, with the <c>binary_split</c> function that we wrote above, we just need to call that function with more
       terms.
       We will use a power of 2 since binary splitting is most efficient for that (see in the next section for why).
     </p>
@@ -1158,14 +1209,14 @@ end
       The value of <m>P</m> is expected since all values of <m>P</m> are 1 and this is the product of them.
       However, the other two are odd.
       <m>Q</m> should be a factorial and after <m>5</m>, the factorial should end in a 0.
-      And <m>T</m> is negative is strange.
+      And <m>T</m> being negative is strange.
       There are no negatives in any of the formulas, so where did those get introduced?
     </p>
 
     <p>
       The answer as we have seen before in this book is that there was Overflow.
-      We mentioned that <m>Q</m> will be a factorial and that grows quickly and overflows around 50.
-      So let's just shift to bigs and this is simply done with
+      We mentioned that <m>Q</m> will be a factorial and that grows quickly and overflows with <c>Int64</c> around 50.
+      So let's just shift to big ints and this is simply done with
     </p>
 
     <program language="julia">
@@ -1220,7 +1271,7 @@ end
       <code>
         setprecision(2^12) do
           e_approx = @btime let
-            a = binary_split(big(0), big(128), exp_terms)
+            a = binary_split(big(0), big(512), exp_terms)
             a.T/a.Q
           end
           num_digits_e(e_approx)
@@ -1229,8 +1280,7 @@ end
     </program>
 
     <p>
-      results in <c>1166</c> digits of accuracy in <c>115.041 μs</c>, more than 50% faster than the fastest for-loop
-      implementation above.
+      results in <c>1166</c> digits of accuracy in <c>225.625 μs</c>, which is actually a little slower than above.
     </p>
 
     <note>
@@ -1243,11 +1293,75 @@ end
         Then the <c>e_approx = </c> is the result of the <c>let</c> block.
       </p>
     </note>
+
+    <p>
+      In <xref ref="ex-e-100-000"/>, we calculated <m>e</m> using series to 100,000 terms.
+      We can reproduce this using binary splitting.
+      We need <m>2^{19}</m> binary digits and about 30,000 terms, and since binary splitting uses the same series, we
+      can using these as well with the following:
+    </p>
+
+    <program language="julia">
+      <code>
+        setprecision(2^19) do
+          approx_e = @btime let
+              bs_e = binary_split(big(0), big(2)^15, exp_terms)
+              approx_e = bs_e.T/bs_e.Q
+          end
+          num_digits_e(approx_e)
+      end
+      </code>
+    </program>
+
+    <p>
+      where <m>2^{15}</m> was used because <m>\log_2(30000)\approx 14.87</m>, so we round up to 15.
+      This results in 133,733 digits of accuracy (which is a bit more than we used above) in 19.081 ms, which is 98%
+      faster than the above algorithm.
+      Recall that we we found about 1000 digits of accuracy, the two algorithm were comparable, as the number of digits
+      increases, the binary splitting one is much preferred.
+      We'll see why this happens in the next section.
+    </p>
   </section>
 
   <section>
     <title>Algorithmic Analysis of Binary Splitting</title>
 
-    <p/>
+    <introduction>
+      <p>
+        In this section we analysis the binary splitting algorithm in this section.
+        This is more complex that other algorithms that we saw in <xref ref="ch-algorithm-analysis"/> in that we are
+        concerned with two parameters, <m>d</m> the number of binary digits that we store as well as <m>n</m>, the
+        number of levels of the the binary splitting that we are doing.
+        For example, in the example just completed above, <m>d=2^19</m> for the number of binary digits stored and
+        <m>n=15</m>, the number of levels of splitting used.
+        (NEED TO REWRITE--INTS don't have d digits stored).
+      </p>
+    </introduction>
+
+    <subsection>
+      <title>Analyzing Operations with Big Integers</title>
+
+      <p>
+        With the size of the integers that we are using, analyzing the resulting size is important for each step in that
+        there is time associated with addition and multiplication.
+        The important part of this is the merge given in <xref ref="eq-lr-sums"/>.
+        The terms <m>P_L, Q_L, P_R, Q_R</m> are each a single multiplication.
+        Then the terms <m>T_L</m> and <m>T_R</m> are each the sum of two terms.
+      </p>
+
+      <p>
+        There are few different ways to perform multiplication of integers.
+        The simplest is often called <em>schoolbook multiplication</em>, which is the column algorithm learned in
+        elementary school.
+        If each number is <c>d</c> digits, then the multiplication is <m>O(d^2)</m> operations.
+        There are more efficient operations, like Karatsuba multiplication when is <m>O(d^{log_2(3)})</m> operations.
+        Therefore the merge operation is four of these operations, which doesn't change the order.
+      </p>
+
+      <p>
+        However, note that the size of the integer of each multiplication doubles the number of store digits.
+        So each of the resulting terms are <m>2d</m> digits for the next step.
+      </p>
+    </subsection>
   </section>
 </chapter>
