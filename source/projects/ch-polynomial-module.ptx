@@ -101,8 +101,9 @@
           </program>
 
           <p>
-            And our examples above would look like <c>coeffs=Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1); powers = [0,1,2]</c> and <c>coeffs=Dict(1000=&lt; 90); powers = [1000]</c>
-            I thought this was the answer, however I didn't like the facts that the powers were stored in two locations.
+            And our examples above would look like <c>coeffs=Dict(2=&gt; 3, 1 =&gt; 2, 0 =&gt; 1); powers = [0,1,2]</c>
+            and <c>coeffs=Dict(1000=&lt; 90); powers = [1000]</c> I thought this was the answer, however I didn't like
+            the facts that the powers were stored in two locations.
             I ran this idea past my friend Gemini.
             In response they recommended the next idea.
           </p>
@@ -127,7 +128,11 @@
 
           <p>
             and our two examples would be encoded with <c>coeffs = [3,2,1]; powers = [0,1,2]</c> and then other like
-            <c>coeffs=[90]; powers = [1000]</c>.  I liked this, so explore this with one twist below.  I think that polynomials will be immutable, so if there is a way to fix these arrays and maybe speed things up.  The 
+            <c>coeffs=[90]; powers = [1000]</c>.
+            I liked this, so explore this with one twist below.
+            I think that polynomials will be immutable, so if there is a way to fix these arrays and maybe speed things
+            up.
+            We will see the <c>SVector</c> type from the StaticArrays.jl package.
           </p>
         </li>
       </dl>
@@ -143,34 +148,71 @@
 
     <program language="julia" line-numbers="yes">
       <code>
-        struct Polynomial{T&lt;:Number}
-          terms::Vector{Tuple{Int, T}}
+        struct Polynomial{N,T&lt;:Number}
+            powers::SVector{N,Int}
+            coeffs::SVector{N,T}
 
-          # Only accepts an already-promoted Vector{Tuple{Int, T}} where T is explicitly passed
-          function Polynomial{T}(c::Vector{Tuple{Int, T}}) where T&lt;:Number
-              for term in terms
-                  term[1] &gt;= 0 || error("all powers must be nonnegative")
-              end
-              new{T}(c)
-          end
+            function Polynomial{N,T}(_powers::AbstractVector{&lt;:Integer},
+                _coeffs::AbstractVector{&lt;:Number}) where {N,T&lt;:Number}
+                length(_powers) == N &amp;&amp; length(_coeffs) == N ||
+                    error("Both vectors must have length $N.")
+                for pow in _powers
+                    pow &gt;= 0 || error("all powers must be nonnegative")
+                end
+                return new{N,T}(
+                    SVector{N,Int}(Tuple(Int(p) for p in _powers)),
+                    SVector{N,T}(Tuple(convert(T, c) for c in _coeffs))
+                )
+            end
         end
 
-        # Outer constructor for any vector of (power, coefficient) tuples
-        function Polynomial(c::AbstractVector{&lt;:Tuple{Integer, Number}})
-            T = isempty(c) ? Float64 : reduce(promote_type, typeof(term[2]) for term in c)
-            return Polynomial{T}([(Int(term[1]), convert(T, term[2])) for term in c])
+        # Helper to filter zeros and sort descending by power before N is fixed
+        function _clean_terms(_powers::AbstractVector{&lt;:Integer}, _coeffs::AbstractVector{&lt;:Number})
+            length(_powers) == length(_coeffs) || error("The length of both vectors must be equal.")
+            T = isempty(_coeffs) ? Float64 : reduce(promote_type, typeof.(_coeffs))
+            s_power = Int[]
+            s_coeff = T[]
+            for (p, c) in zip(_powers, _coeffs)
+                p &gt;= 0 || error("all powers must be nonnegative")
+                if !iszero(c)
+                    push!(s_power, Int(p))
+                    push!(s_coeff, convert(T, c))
+                end
+            end
+            return s_power, s_coeff, T
         end
 
-        # Outer constructor for a dense vector of coefficients
+        # Outer constructor: explicit powers &amp; coefficients
+        function Polynomial(_powers::AbstractVector{&lt;:Integer}, _coeffs::AbstractVector{&lt;:Number})
+            s_power, s_coeff, T = _clean_terms(_powers, _coeffs)
+            Polynomial{length(s_power),T}(s_power, s_coeff)
+        end
+
+        # Outer constructor: dense coefficient vector [c0, c1, c2, ...]
         function Polynomial(c::AbstractVector{&lt;:Number})
-            T = isempty(c) ? Float64 : reduce(promote_type, typeof.(c))
-            return Polynomial{T}([(i - 1, convert(T, c[i])) for i in eachindex(c)])
+            Polynomial(0:(length(c)-1), c)
         end
 
+        # Outer constructor: Dict of power =&gt; coefficient
+        function Polynomial(d::AbstractDict{&lt;:Integer,&lt;:Number})
+            pairs = collect(d)
+            return Polynomial([k for (k, _) in pairs], [v for (_, v) in pairs])
+        end
+
+        # stringify a single term 
+        function termToString(c::Number, pow::Int, first=false)
+          (first ? (typeof(c) &lt;: Complex || typeof(c) &lt;: Rational ? "($c)" : "$c")
+            : typeof(c) &lt;: Complex || typeof(c) &lt;: Rational ? " +($c)" : c &lt; 0 ? 
+              " $c" : " +$c") *
+              (pow == 0 ? "" : pow == 1 ? "x" : "x^$pow")
+        end
 
         function Base.show(io::IO, p::Polynomial)
-            print(io, strip(reduce((str, term) -&gt;
-                "$str $(term[1]==0 ? "" : "+") $(term[2]) x^$(term[1])", p.terms, init="")))
+            str = ""
+            for (k, pow, coeff) in zip(eachindex(p.powers), p.powers, p.coeffs)
+                str *= termToString(coeff, pow, k==1)
+            end
+            print(io, str)
         end
       </code>
     </program>
@@ -183,44 +225,80 @@
       <ul>
         <li>
           <p>
-            <em>Line 3</em>: the coefficients are stored in the field <c>coeffs</c> as a Vector of Tuples of some
-            subtype of Number.
-            When the Polynomial is created, that will determine the type.
+            <em>Lines 2 and 3</em>: the powers and coefficients are stored in the fields <c>powers</c> and <c>coeffs</c>
+            as <c>SVector</c>s.
+            The number <c>N</c> is the length and <c>T</c> is the type of number for the coefficients.
           </p>
         </li>
 
         <li>
           <p>
-            The inner constructor on lines 5-10 are used to check that all powers are nonnegative or else an error
-            occurs.
+            The inner constructor on lines 5-17 are used to check that all powers are nonnegative and that the length of
+            the coefficient and power vectors are equal-length or else an error occurs.
             Recall that the <c>new</c>function just fills the fields.
-            That is this sets <c>coeffs</c> equal to <c>c</c>.
-            Also, note that because it is of the form <c>Polynomial{T}</c> at the beginning the type needs to be defined
-            to use this.
-            Since typically we don't want to define this, but rather have julia determine it, we use the outer
-            constructors to do this.
+            The argument of <c>new</c> are the two SVectors which are created on the fly.
+            Perhaps the Tuple is unexpected, however this is a nice constructor for an SVector, so we use it.
+            Also, note that because it is of the form <c>Polynomial{N,T}</c> at the require both the length, <c>N</c>
+            and type <c>T</c> are defined, however, we would like to have this automatically done and this is what the
+            outer constructors are for.
           </p>
         </li>
 
         <li>
           <p>
-            Lines 14-17 is the outer constructor that is a vector of tuples.
-            Line 15 determines the type and if there are multiple types, of coefficients, then promotion is done.
-            Line 16 then calls the inner constructor of type <c>T</c>.
+            <em>Lines 20-33</em> is a convenience function to remove any zeros from the vectors.
+            For efficiency, any term that is not in the <c>powers</c> fields is assumed to have a 0 coefficient.
+            Note that we have used AbstractVector for the type of each argument making this quite flexible.
+            Line 21 throws an error if the input vectors are not equal length.
+            Line 22 is important.
+            If the length of _coeffs is 0 (or its empty), we define the type to be Float64, otherwise we take the
+            promoted type of all of the elements to have a common type for efficiency.
+            The for loop in lies 25-31 goes through the two input vectors and converts both coefficients and power to a
+            common type also checking that there is no negative power.
+            Finally, line 32 returns the powers, the coefficient and the coefficient type.
           </p>
         </li>
 
         <li>
           <p>
-            Lines 20-23 is the outer constructor that uses an vector numbers as the coefficients of the polynomial.
-            Again, the type is determined and promotion is done if needed.
+            Lines 36-39 is the outer constructor that is a pair of Vectors of powers and coefficients.
+            Line 37 calls the <c>_clean_terms</c> function about to remove any zeros and determine the coefficient type.
+            Line 38 then calls the inner constructor with the number of terms and type <c>T</c>.
           </p>
         </li>
 
         <li>
           <p>
-            Lines 26-29 is a simple <c>Base.show</c>.
-            We will implement a better one below
+            Lines 42-44 is the outer constructor that uses an vector numbers as the coefficients of the polynomial.
+            A polynomial with this type is assumed the powers are 0 up to the length of the vector minus 1, so the
+            previous outer constructor is called.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 47-40 is the outer constructor that takes a dictionary (Dict) of power, coefficient pairs.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 53-58 prints out a single string.
+            It's a bit complicated in that we don't want a + at the beginning of the string and we'll put parentheses
+            around both Complex and Rational numbers.
+            Also, note that this time if the power is zero, don't print a variable, if the power is one then just print
+            <q>x</q>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Lines 60-66 is the <c>Base.show</c> that uses the the <c>termToString</c> function and just goes through all
+            of the coefficients and powers.
+            Note that we have used the <c>zip</c> function which takes in other iterators and produces a tuple.
+            It's a compact way to iterate through more than one array.
+            Note that we have used <c>eachindex</c> to also have the index.
+            This is used to determine if the first term is being printed.
           </p>
         </li>
       </ul>
@@ -238,22 +316,23 @@
 
     <program language="julia">
       <code>
-      Polynomial([(0,1),(1,2),(2,3)])
+        Polynomial([1, 2, 3])
       </code>
     </program>
 
     <p>
-      and the output should be <c>1 x^0 + 2 x^1 + 3 x^2</c>.
+      and the output should be <c>1 +2x +3x^2</c>.
       We can also produce the polynomial <m>90x^{1000}</m> with
     </p>
 
     <program language="julia">
       <code>
-        Polynomial([(1000,90)])
+        Polynomial(Dict(1000 =&lt; 90))
       </code>
     </program>
 
     <p>
+      which returns <c>90x^1000</c>.
       And a simple test of the vector of coefficients is
     </p>
 
@@ -264,7 +343,9 @@
     </program>
 
     <p>
-      where rational numbers have been used this time.
+      which returns <c>(1//2) +(2//3)x +(3//4)x^2</c>.
+      Finally, if we try to create a polynomial with a negative power, like <c>Polynomial([-2,4],[1,3])</c>, we get an
+      error message <c>all powers must be nonnegative</c>.
     </p>
   </section>
 
@@ -366,7 +447,7 @@
     </introduction>
 
     <subsection>
-      <title>Scalar Multiplication</title>
+      <title>Scalar Multiplication and Negation</title>
 
       <p>
         We will start with the simplest operation of scalar multiplication.
@@ -376,11 +457,40 @@
 
       <program language="julia" line-numbers="yes">
         <code>
-        function *(c::Number, p::Polynomial{&lt;:Number})
+        function Base.*(c::Number, p::Polynomial{N,&lt;:Number}) where {N}
             Polynomial([(term[1],c*term[2]) for term in p.terms])
         end
         </code>
       </program>
+
+      <note>
+        <p>
+          For this function, we use <c>Base.(*)</c> as the name of the function.
+          Again, this adds this function to the operator in Base, which is always imported, so that <c>*</c> can be used
+          between a constant and a polynomial.
+          We will use this format.
+          The other option is to do a <c>import Base: *</c> at the top of the module.
+        </p>
+      </note>
+
+      <p>
+        A related function would be the unary negative or <c>-p1</c>.
+        This can be done with
+      </p>
+
+      <program language="julia">
+        <code>
+          function Base.-(p::Polynomial{N,&lt;:Number}) where {N}
+              Polynomial(p.powers,-1*p.coeffs)
+          end      
+        </code>
+      </program>
+
+      <p>
+        So for example, if we have <c>p1 = Polynomial([2,4],[-4,6])</c> which returns <c>-4x^2 +6x^4
+</c>, <c>-p1</c>
+        returns <c>4x^2 -6x^4</c>
+      </p>
     </subsection>
 
     <subsection>
@@ -388,13 +498,490 @@
 
       <p>
         Next, we add and subtract two polynomials.
-        We'll start with addition and then leverage the scalar multiplication we just wrote to easily do subtraction.
+        We'll start with addition.
       </p>
 
       <p>
-        For addition, we determine what powers exist between the two polynomials.
+        Addition is simply addition of the coefficients of like powers.
+        So it would be helpful to have a function that gets the coefficient for a given power.
+        This can be done with
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+        function getCoefficient(p::Polynomial{N,T}, pow::Integer) where {N,T&lt;:Number}
+            pow &gt;= 0 || error("The requested power must be nonnegative")
+            k = findfirst(==(pow), p.powers)
+            isnothing(k) ? zero(T) : p.coeffs[k]
+        end
+        </code>
+      </program>
+
+      <p>
+        Note that an error is thrown if the power is negative.
+        Also, the third line find the index of <c>pow</c> in the <c>p.powers</c> array.
+        This line is shorthand for <c>k = findfirst(x-&gt; x == pow, p.powers)</c> that we saw in
+        <xref ref="sect-partial-applications"/>.
+      </p>
+
+      <p>
+        Now that we have <c>getCoefficient</c>, addition is very straightforward.
+        First we get all of the powers of the two polynomials, then add the coefficients of each of the power resulting
+        in a new polynomial.
+        This can be written as
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          function Base.+(poly1::Polynomial{N1,&lt;:Number}, poly2::Polynomial{N2,&lt;:Number}) where {N1,N2}
+              powers = union(poly1.powers, poly2.powers)
+              Polynomial(powers, [getCoefficient(poly1, p) + getCoefficient(poly2,p) for p in powers])
+          end
+        </code>
+      </program>
+
+      <p>
+        Note that first, we have found all of the power using the <c>union</c> command.
+        Although this is usually reserved for Sets, union will also find the common elements of two or more vectors
+        preserving order.
+        Line 3 creates a new Polynomial with the common powers and then the sum of the coefficients.
+      </p>
+
+      <p>
+        There are a couple of ways of doing subtraction.
+        Since we can write <m>p1-p2 = p1 + (-p2)</m>, one way would be to do this in Julia.
+        However, there are two operators in this (sum and negation), each of which produces a Polynomial.
+        If we just change the function above to handle subtraction, that will save a step.
+        Therefore we define,
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          function Base.-(poly1::Polynomial{N1,&lt;:Number}, poly2::Polynomial{N2,&lt;:Number}) where {N1,N2}
+              powers = union(poly1.powers, poly2.powers)
+              Polynomial(powers, [getCoefficient(poly1, p) - getCoefficient(poly2,p) for p in powers])
+          end
+        </code>
+      </program>
+
+      <p>
+        and this will be the same number of operations as addition and there is not intermediate Polynomial created.
       </p>
     </subsection>
+  </section>
+
+  <section xml:id="sec-refactoring-polynomial">
+    <title>Testing Polynomial Addition and Limitations</title>
+
+    <p>
+      Before testing, we need an equality function for Polynomials.
+      This is easily done by adding a method using the <c>==</c> function with
+    </p>
+
+    <program language="julia">
+      <code>
+        function Base.:(==)(poly1::Polynomial{N1,&lt;:Number}, poly2::Polynomial{N2,&lt;:Number}) where {N1,N2}
+          N1 == N2 &amp;&amp; poly1.coeffs == poly2.coeffs &amp;&amp; poly1.powers == poly2.powers
+        end
+      </code>
+    </program>
+
+    <p>
+      Seems like the next test would be test these new functions and we will look at these a bit out of order.
+      Let's look at addition first.
+      If we define
+    </p>
+
+    <program language="julia">
+      <code>
+        poly1 = Polynomial(Dict(0=&gt;1, 1=&gt;2, 2=&gt;3))
+        poly2 = Polynomial([0,1,2],[-7,3,-2])
+      </code>
+    </program>
+
+    <p>
+      then <c>poly1+poly2</c> returns <c>5x^2-1x+8</c> and it would seem if we ran
+    </p>
+
+    <program language="julia">
+      <code>
+        poly1+poly2 == Polynomial([8,-1,5])
+      </code>
+    </program>
+
+    <p>
+      That we would see <c>true</c>, however that is not the case.
+      For troubleshooting, I added the lines
+    </p>
+
+    <program language="julia">
+      <code>
+          dump(poly1)
+          dump(poly2)
+      </code>
+    </program>
+
+    <p>
+      to the top of the <c>Base.(==)</c> function.
+      and rerun the code above results in
+    </p>
+
+    <p>
+      <cd>
+        <cline>Polynomial{3, Int64}</cline>
+        <cline>  powers: SVector{3, Int64}</cline>
+        <cline>    data: Tuple{Int64, Int64, Int64}</cline>
+        <cline>      1: Int64 2</cline>
+        <cline>      2: Int64 1</cline>
+        <cline>      3: Int64 0</cline>
+        <cline>  coeffs: SVector{3, Int64}</cline>
+        <cline>    data: Tuple{Int64, Int64, Int64}</cline>
+        <cline>      1: Int64 5</cline>
+        <cline>      2: Int64 -1</cline>
+        <cline>      3: Int64 8</cline>
+        <cline>Polynomial{3, Int64}</cline>
+        <cline>  powers: SVector{3, Int64}</cline>
+        <cline>    data: Tuple{Int64, Int64, Int64}</cline>
+        <cline>      1: Int64 0</cline>
+        <cline>      2: Int64 1</cline>
+        <cline>      3: Int64 2</cline>
+        <cline>  coeffs: SVector{3, Int64}</cline>
+        <cline>    data: Tuple{Int64, Int64, Int64}</cline>
+        <cline>      1: Int64 8</cline>
+        <cline>      2: Int64 -1</cline>
+        <cline>      3: Int64 5</cline>
+      </cd>
+    </p>
+
+    <p>
+      and note that the order of the two vectors are not the same, which is why equality is reporting as <c>false</c>.
+    </p>
+
+    <p>
+      To solve this, we are going to order the vector when we create the Polynomial.
+      There are two changes to be made.
+      The first is in the <c>_clean_terms</c> function in which we sort the powers as in the following:
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+        function _clean_terms(_powers::AbstractVector{&lt;:Integer}, _coeffs::AbstractVector{&lt;:Number})
+            length(_powers) == length(_coeffs) || error("The length of both vectors must be equal.")
+            T = isempty(_coeffs) ? Float64 : reduce(promote_type, typeof.(_coeffs))
+
+            perm = sortperm(_powers)
+            s_power = Int[]
+            s_coeff = T[]
+            for k in perm
+                _powers[k] &gt;= 0 || error("all powers must be nonnegative")
+                
+                # Don't add any terms with zero coefficients.
+                if !iszero(_coeffs[k])
+                    push!(s_power, Int(_powers[k]))
+                    push!(s_coeff, convert(T, _coeffs[k]))
+                end
+            end
+            return s_power, s_coeff, T
+        end
+      </code>
+    </program>
+
+    <p>
+      The changes that we made here is that the <c>_powers</c> are sorted with <c>sortperm</c>.
+      This function returns an array which applied to <c>_powers</c> would sort it, but doesn't change the vector.
+      Then, the for loop goes in order of the <c>perms</c> which will be from smallest to largest.
+    </p>
+
+    <p>
+      Also, we build in another check in the inner constructor.
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+      struct Polynomial{N,T&lt;:Number}
+          powers::SVector{N,Int}
+          coeffs::SVector{N,T}
+
+          function Polynomial{N,T}(_powers::AbstractVector{&lt;:Integer},
+              _coeffs::AbstractVector{&lt;:Number}) where {N,T&lt;:Number}
+              length(_powers) == N &amp;&amp; length(_coeffs) == N ||
+                  error("Both vectors must have length $N.")
+
+              for i in eachindex(_powers)
+                  _powers[i] &gt;= 0 || error("All powers must be nonnegative.")
+                  i == 1 &amp;&amp; continue
+                  _powers[i] &gt; _powers[i-1] || error("Powers must be strictly increasing and unique.")
+              end
+
+              return new{N,T}(
+                  SVector{N,Int}(Tuple(Int(p) for p in _powers)),
+                  SVector{N,T}(Tuple(convert(T, c) for c in _coeffs))
+              )
+          end
+      end
+      </code>
+    </program>
+
+    <p>
+      The for loop in the middle of the constructor has been changed.
+      We need the index, so loop over <c>eachindex(_powers)</c>.
+      The nonnegativity of the powers is still check, but line 13 checks that the powers are increasing.
+    </p>
+  </section>
+
+  <section xml:id="sect-polynomial-multiplication">
+    <title>Polynomial Multiplication</title>
+
+    <p>
+      The next logical step is to add polynomial multiplication and division.
+      Recall that multiplication requires distribution and this is a complicated a bit by our sparse power/coefficient
+      data structure.
+      In short we need to multiply each term and we can go through these with nest for loops.
+      The following does this.
+    </p>
+
+    <program language="julia" line-numbers="yes">
+      <code>
+      function Base.:*(poly1::Polynomial{N1,T1}, poly2::Polynomial{N2,T2}) where {N1,N2,T1&lt;:Number,T2&lt;:Number}
+          T = promote_type(T1, T2)
+          _powers = Int[]
+          _coeffs = T[]
+          for (p1, c1) in zip(poly1.powers, poly1.coeffs)
+              for (p2, c2) in zip(poly2.powers, poly2.coeffs)
+                  p = p1 + p2
+                  c = c1 * c2
+                  k = findfirst(==(p), _powers)
+                  if isnothing(k)
+                      push!(_powers, p)
+                      push!(_coeffs, c)
+                  else
+                      _coeffs[k] += c
+                  end
+              end
+          end
+          Polynomial(_powers, _coeffs)
+      end
+      </code>
+    </program>
+
+    <p>
+      We build up the product polynomial with the powers and coefficients of the correct type with lines 2-3.
+      Lines 7-9 adds the powers (exponential rule), multiplies the coefficients and then checks if this terms already
+      exists.
+      If it doesn't, add they to the powers and coefficients, if it is just sum to the existing term.
+    </p>
+  </section>
+
+  <section>
+    <title>Test Driven Development</title>
+
+    <p>
+      The standard for developing code today falls into what is called <term>Test Driven Development</term> or
+      <term>TDD</term>.
+      In short, this means that before any code is written, the test suites are created.
+      For developers that have never done this before, it is very difficult way to develop because developers typically
+      just want to write code--why test?
+      We'll show how this is done for the rest of the chapter and show how it can be beneficial.
+    </p>
+
+    <p>
+      Although we have already written a little code, we will switch to writing tests before writing code.
+    </p>
+  </section>
+
+  <section>
+    <title>Tests for Addition, Subtraction and Multiplication</title>
+
+    <p>
+      The file <dataurl source="code/test-poly-ops.jl">test-poly.jl</dataurl> is a file that tests for scalar
+      multiplication, addition, subtraction and multiplication as well as testing the <c>getCoefficient</c> function.
+    </p>
+
+    <p>
+      Running this should result in all tests passing.
+    </p>
+  </section>
+
+  <section xml:id="sect-poly-parsing">
+    <title>Parsing Strings as Polynomials</title>
+
+    <p>
+      It would be nice to be able to take a string form of a polynomial and parse it.
+      Consider a basic one like <q>1+3x-2x^2</q>.
+      We had some discussion in <xref ref="sec-parsing-polynomial"/> and you should review that section which discusses
+      using regular expressions.
+    </p>
+
+    <p>
+      In <xref ref="sec-parsing-polynomial"/>, we wrote a function that split the polynomial into terms.
+      The following is a bit more robust version of that.
+    </p>
+
+    <p>
+      In <xref ref="sec-parsing-polynomial"/>, we developed a regular expression to parse a single term of a polynomial.
+      Basically, we're looking for a coefficient (which would be any type of number) in front of a power of x (or
+      lacking one for a constant term).
+    </p>
+
+    <paragraphs>
+      <title>Parsing the Constant in a Polynomial Term</title>
+
+      <p>
+        The parsing of the constant is pretty difficult though depending on type, so we'll actually write a
+        <c>parseConstant</c> function.
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+      function parseConstant(str::AbstractString)
+          local m1 = match(r"^([+-])?", str)
+          if !isnothing(m1) # this handles cases like "x^2", "-x^2", "+x^2"
+              return isnothing(m1[1]) ? 1 : m1[1] == "+" ? 1 : -1
+          end
+
+          local m2 = match(r"^(([+-])?\d+(\.\d*)?)", str)
+          if !isnothing(m2) # the number is an integer or a float.
+              return isnothing(m2[3]) ? parse(Int, m2[1]) : parse(Float64, m2[1])
+          end
+
+          local m3 = match(r"^([+-]?\d+//\d+)", str)
+          if !isnothing(m3)
+              return parse(Rational{Int}, m3[1])
+          end
+
+          # parse a number of the form int or float times im
+          local m4 = match(r"^([+-]?[\d\/.]*)?im", str)
+          if !isnothing(m4)
+              return isnothing(m4[1]) ? im : parseConstant(m4[1]) * im
+          end
+
+          # parse a number of the form a + b im 
+          local m5 = match(r"^([+-]?[\d\/.*im]+)([+-])([\d\/.*im]+)", str)
+          if !isnothing(m5)
+              arg1, arg2 = parseConstant(m5[1]), parseConstant(m5[3])
+              return m5[2] == "+" ? arg1 + arg2 : arg1 - arg2
+          end
+
+          # If there are ( ) around the number
+          local m6 = match(r"^([+-])?\(([\d\/*.+-im]+)\)", str)
+          if !isnothing(m6)
+              return isnothing(m6[1]) ? parseConstant(m6[2]) :
+               m6[1] == "+" ? parseConstant(m6[2]) :
+               -1*parseConstant(m6[2])
+          end
+
+          error("The string: $str could not be parsed as a constant.")
+      end
+        </code>
+      </program>
+
+      <p>
+        The comments in the function should make it clear what each constant is being parsed.
+        A string is parsed and for each step in the function is tested against a regular expression.
+        If it matches, then parse the constant of that form, otherwise go to the next step.
+        If it skips all if statements, then it can't be parsed as a constant and an error is thrown.
+      </p>
+
+      <p>
+        Note: it is desirable to parse a constant that is wrapped in a set of parentheses, so the last if statement is
+        to test for this an then parse the constant inside of that.
+      </p>
+    </paragraphs>
+
+    <paragraphs>
+      <title>Parsing a Polynomial Term</title>
+
+      <p>
+        Next, we write a function to parse a single polynomial term.
+        This could be a constant term like <q>3.0</q>, <q>3//8</q> or other constants.
+        Additionally it could be a linear term like <q>2x</q> <q>2*x</q> or <q>2*x^1</q>.
+        Lastly, other terms might be like <q>2x^5</q> or <q>(2+im)x^3</q>.
+      </p>
+
+      <p>
+        The following function will parse these:
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+      function parseTerm(str::String)
+          local term1_re = r"^([\(\)+\-\d\.\/im]+)?\*?(x(?:\^(\+?\d+))?)?$"
+          local m1 = match(term1_re, str)
+
+          isnothing(m1) &amp;&amp; error("The term $str is not a polynomial term")
+
+          isnothing(m1[2]) ? (coeff=parseConstant(m1[1]), pow=0) :  ## just a constant term.
+            isnothing(m1[3]) ? (coeff=parseConstant(m1[1]), pow=1) : ## just an x
+            (coeff=parseConstant(m1[1]), pow=parse(Int, m1[3]))
+      end
+        </code>
+      </program>
+
+      <p>
+        The regular expression on line 2 is complicated, but in short it handles all of the term we mentioned above.
+        It looks for things that are numbers (or parentheses) in front of an optional x with an optional power.
+        It returns a named tuple with fields <c>coeff</c> and <c>pow</c>.
+      </p>
+
+      <p>
+        This will now parse a single term.
+        For example <c>Poly.parseTerm("(3//4)x^3")</c> will return the named tuple <c>(coeff = 3//4, pow = 3)</c>.
+      </p>
+    </paragraphs>
+
+    <paragraphs>
+      <title>Splitting a polynomial into terms</title>
+
+      <p>
+        The last step is to do what we began discussing in <xref ref="sec-parsing-polynomial"/> that the best way to
+        parse a polynomial is to split it into terms.
+        The following is a more robust form of the <c>splitPoly</c> function in that section.
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          function splitPoly(polyString::String)
+              polyString = replace(polyString, r"\s+" =&gt; "")
+              local terms = String[]
+              # if the first character is a +/-, start the index at 2
+              local ind1 = polyString[1] ∈ ['+', '-'] ? 2 : 1
+              local start = 1  # keep track of the index of the terms. 
+              local in_parens = false  # determines if there is a set of parentheses.
+              for i=ind1:length(polyString)
+                  if polyString[i] == '('
+                      in_parens = true
+                  elseif polyString[i] == ')'
+                      in_parens = false
+                  end
+                  if !in_parens &amp;&amp; polyString[i] ∈ ['+', '-']
+                      push!(terms, polyString[start:(i-1)])
+                      start = i
+                  end
+              end
+              push!(terms, polyString[start:end])
+              terms
+          end
+        </code>
+      </program>
+      <p>
+        NEED TO EXPLAIN THIS MORE
+      </p>
+      <p>This function takes the input string and creates a vector of string terms.  </p>
+
+    </paragraphs>
+    <paragraphs>
+      <title>Creating a String Constructor</title>
+      <p>Now that all of the pieces are in place, we can write a string constructor, that is, we would like to write <c>Polynomial("1+2x^2-3x^5")</c> and return a Polynomial struct. that we can do other operations with. </p> 
+      <program language="julia" line-numbers="yes">
+      <code>
+        # Outer constructor: string
+        function Polynomial(str::AbstractString)
+          poly_terms = map(parseTerm, splitPoly(str))
+          Polynomial(Int[p.pow for p in poly_terms],[p.coeff for p in poly_terms])
+        end
+      </code>
+    </program>
+    </paragraphs>
   </section>
 
   <section xml:id="sect-test-poly-string">
@@ -459,60 +1046,6 @@
         </statement>
       </task>
     </exercise>
-  </section>
-
-  <section>
-    <title>Test Driven Development</title>
-
-    <p>
-      The standard for developing code today falls into what is called <term>Test Driven Development</term> or
-      <term>TDD</term>.
-      In short, this means that before any code is written, the test suites are created.
-      For developers that have never done this before, it is very difficult way to develop because developers typically
-      just want to write code--why test?
-      We'll show how this is done for the rest of the chapter and show how it can be beneficial.
-    </p>
-
-    <p>
-      Although we have already written a little code, we will switch to writing tests before writing code.
-    </p>
-  </section>
-
-  <section>
-    <title>Tests for Addition, Subtraction and Multiplication</title>
-
-    <p>
-      We first start with tests for Addition, subtraction, scalar multiplication and polynomial multiplication.
-      We have already written this code earlier, but we'll write the tests before including the code.
-      We'll start with handling polynomials with integer coefficients.
-      If we start with the following polynomials
-    </p>
-
-    <p>
-      <cd>
-        <cline>poly10 = Polynomial([1, 2, 3])</cline>
-        <cline>poly11 = Polynomial([-2,1,0,1])</cline>
-      </cd>
-    </p>
-
-    <p>
-      then we can run tests on these with
-    </p>
-
-    <p>
-      <cd>
-        <cline>@testset "Addition, Subtraction, Multiplication and Constant Multiplication" begin</cline>
-        <cline>  @test poly10+poly11 == Polynomial([-1,3,3,1])</cline>
-        <cline>  @test poly11-poly10 == Polynomial([-3,-1,-3,1])</cline>
-        <cline>  @test 4*poly10 == Polynomial([4,8,12])</cline>
-        <cline>  @test poly10*poly11 == Polynomial([-2,-3,-4,4,3])</cline>
-        <cline>end</cline>
-      </cd>
-    </p>
-
-    <p>
-      and recall that the polynomial multiplication is performed using distribution (extended FOIL).
-    </p>
   </section>
 
   <section>
@@ -592,6 +1125,64 @@ poly56 = Polynomial("4x^3+3imx^2+2x+im")
 
     <p>
       The last set of tests that we are going to develop are those of polynomial evaluation.
+    </p>
+  </section>
+
+  <section xml:id="sec-poly-improvements">
+    <title>Polynomial Improvements</title>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            Keep the polynomial terms sorted by power in descending order.
+          </p>
+        </li>
+
+        <li>
+
+          <program language="julia">
+            <code>
+              function getCoefficient(p::Polynomial{N,T}, pow::Integer) where {N, T &lt;:Number}
+                pow &gt;= 0 || error("The requested power must be nonnegative")
+                    k = searchsortedfirst(p.powers, pow)
+                    return (k &lt;= N &amp;&amp; p.powers[k] == pow) ? p.coeffs[k] : zero(T)
+                end
+
+                Base.getindex(p::Polynomial, pow::Integer) = getCoefficient(p, pow)
+            </code>
+          </program>
+        </li>
+
+        <li>
+          <p>
+            Add constructor for <c>Polynomial(1=&gt; 2, 3=&gt; 4)</c> to create a polynomial with coefficients 2 and 4
+            for powers 1 and 3, which is shorter than a Dict.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            More efficient sum of polynomials.
+            The getCoefficients doesn't need to be called.
+          </p>
+        </li>
+        <li>
+          <p>
+            Polynomial evaluation <mdash/>use Horner's method.
+          </p>
+        </li>
+        <li>
+          <p>
+            Polynomial long division 
+          </p>
+        </li>
+        <li>
+          <p>
+            Polynomial factoring. 
+          </p>
+        </li>
+      </ul>
     </p>
   </section>
 </chapter>

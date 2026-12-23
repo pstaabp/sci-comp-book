@@ -847,7 +847,7 @@
     </p>
   </section>
 
-  <section>
+  <section xml:id="sec-parsing-polynomial">
     <title>Parsing a Polynomial</title>
 
     <introduction>
@@ -1029,10 +1029,11 @@
             @test match(lin_dec, "5.3*x-10.55") !== nothing
           end
         </code>
-        <p>
-          And these will all pass.
-        </p>
       </program>
+
+      <p>
+        And these will all pass.
+      </p>
     </subsection>
 
     <subsection>
@@ -1300,8 +1301,10 @@
         It is noted that the 2nd group matched nothing because there was no numerical coefficient before the <c>x^2</c>
         term.
       </p>
+
       <p>
-        There is still more to do with this, but will wait until <xref ref="ch-polynomial"/> to finish this off.  Having a module structure will help with the execution of this. 
+        There is still more to do with this, but will wait until <xref ref="ch-polynomial"/> to finish this off.
+        Having a module structure will help with the execution of this.
       </p>
     </subsection>
   </section>

@@ -3,124 +3,372 @@
 <chapter xml:id="ch-file-system">
   <title>Files and the File System</title>
 
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          Navigate the file system with julia commands.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Create directories and files.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Move/rename directories and files.
+        </p>
+      </li>
+    </ul>
+  </objectives>
+
   <introduction>
     <p>
-      As we will see later in this text, having the abiliity to navigate the file system, open files and create files all within the Juilia environment will come in handy.  In this chapter, we will learn the basics of how to do this.
+      As we will see later in this text, having the ability to navigate the file system, open files and create files all
+      within the Julia environment will come in handy.
+      In this chapter, we will learn the basics of how to do this.
     </p>
   </introduction>
 
-  <section xml:id="sect-directories">
-    <title>Directories</title>
+  <section xml:id="sect-file-paths">
+    <title>File Paths</title>
 
     <p>
-      When either working in the REPL or in a notebook, the kernel has a working directory.  This is set by default when you start julia.  To determine what the working directory is, use the <c>pwd</c> command by running <c>pwd()</c>.  It might return something like:
+      When either working in the REPL or in a notebook, the kernel has a <term>working directory</term>.
+      This is set by default when you start julia.
+      To determine what the working directory is, use the <c>pwd</c> command by running <c>pwd()</c>, which stands for
+      <em>print working directory</em>.
+      It might return something like:
     </p>
 
     <p>
       <cd>
-      <cline>"/Users/juliauser/julia</cline>
+        <cline>"/Users/juliauser/julia</cline>
       </cd>
     </p>
 
     <p>
-      And this will look more like the windows system on that type of computer.  To get a list (vector) of files and directories in the current directory enter <c>readdir()</c> for read directory.    It will return a vector of strings (directory names and files). Let's say it looks like:
+      This is the path of the current/working directory.
+      If you are on a unix system (linux or MacOS falls into these), you should see something like this.
+      On windows, the beginning starts with a drive letter and the path separators are backslashes (<c>\</c>) instead.
+      The path is the sequence of directories that the working directory lives in.
+      Note that since the path starts with a <c>/</c> it is an absolute path and we can test this with
+    </p>
+
+    <program language="julia">
+      <code>
+        working_dir = pwd()
+        isabspath(working_dir)
+      </code>
+    </program>
+
+    <p>
+      and should return <c>true</c>.
+      If we want to grab the list of directories, we can use <c>splitpath(working_dir)</c> which in this case will
+      return
     </p>
 
     <p>
       <cd>
-      <cline>4-element Vector{String}:</cline>
-      <cline>  "ch08.ipynb"</cline>
-      <cline>  "data.csv"</cline>
-      <cline>  "hw"</cline>
-      <cline>  "menu.json"</cline>
+        <cline>4-element Vector{String}:</cline>
+        <cline> "/"</cline>
+        <cline> "Users"</cline>
+        <cline> "juliauser"</cline>
+        <cline> "julia"</cline>
       </cd>
     </p>
 
     <p>
-      and just based on files generally have extensions (after the <c>.</c>) and directories do not, it appears that <c>hw</c> is a directory.  If there are no arguments on <c>readdir()</c>, then it will show the files and directories inside the working directory. If you include a string, it will list the contents of the directory.
-    </p>
-
-    <p>
-      Let's now change the directory to the "hw" directory. with <c>cd("hw")</c> for <em>change directory</em>. If you now do <c>pwd()</c> might see <c>"/Users/juliauser/julia/hw"</c>.   If the <c>cd</c> command has no arguments, then the working directory is changed to the user's home directory.
-    </p>
-
-    <p>
-      Another important directory change is that of switching to the parent directory of the working directory. We do this with <c>cd("..")</c>.
+      We could have done this using the function <c>split(working_dir,"/")</c>, however the first element would be the
+      empty string instead of the <c>/</c>, and if you are on a windows system, this would not have done anything.
+      The <c>splitpath</c> function will know the system you are on and do the right thing.
     </p>
   </section>
 
-  <section xml:id="sect-files">
-    <title>Working with Files and Directories</title>
+  <section xml:id="sect-directories">
+    <title>Files and Directories</title>
 
     <introduction>
+      <p>
+        And this will look more like the windows system on that type of computer.
+        To get a list (vector) of files and directories in the current directory enter <c>context = readdir()</c> for
+        read
+        directory.<fn>For those of you who use command lines on macos or linux would use <c>ls</c> to do this. 
+        </fn>
+        It will return a vector of strings (directory names and files).
+        Let's say it looks like:
+      </p>
+
+      <p>
+        <cd>
+          <cline>4-element Vector{String}:</cline>
+          <cline>  "ch08.ipynb"</cline>
+          <cline>  "data.csv"</cline>
+          <cline>  "hw"</cline>
+          <cline>  "menu.json"</cline>
+        </cd>
+      </p>
+
+      <p>
+        and just based on files generally have extensions (after the <c>.</c>) and directories do not, it appears that
+        <c>hw</c> is a directory, but we will check below.
+        If there are no arguments on <c>readdir()</c>, then it will show the files and directories inside the working
+        directory.
+        If you include a string, it will list the contents of the directory.
+      </p>
+
+      <p>
+        To determine if each item in the list is a file or a directory, we can use the <c>isfile</c> or <c>isdir</c>
+        function.
+      </p>
+
+      <program language="julia">
+        <code>
+      map(f-&gt;isfile("sample-dir/$f"), content)
+        </code>
+      </program>
+
+      <p>
+        This returns the boolean vector <c>[1,1,0,1]</c> meaning that <q>hw</q> is not a file and the rest are files.
+        If we replace <c>isfile</c> above with <c>isdir</c>, the result is <c>[0,0,1,0]</c> indicating that the only
+        directory is <q>hw</q>.
+      </p>
+
+      <p>
+        Let's now change the directory to the "hw" directory.
+        with <c>cd("hw")</c> for <em>change directory</em>.
+        If you now do <c>pwd()</c> might see <c>"/Users/juliauser/julia/hw"</c>.
+        If the <c>cd</c> command has no arguments, then the working directory is changed to the user's home directory.
+      </p>
+
+      <p>
+        Another important directory change is that of switching to the parent directory of the working directory.
+        We do this with <c>cd("..")</c>.
+      </p>
+
       <p>
         We also would like to learn how to work with files, such as renaming, copying, deleting and creating files.
       </p>
     </introduction>
 
-
     <subsection>
-      <title>Creating Files</title>
+      <title>Reading Files</title>
 
       <p>
-        To create a file, use the <c>write</c> command.  A simple example is
+        We can read a file with the <c>read</c> command where the argument is either a absolute or relative path.
+        For example, <c>read("data.csv")</c> will return a Vector of UInt8.
+        The top of my file is <c>0x22, 0x4, 0x61, 0x63</c><ellipsis/> This is the raw bytes in the file.
+        For most situations, this isn't helpful, however, if run <c>data = read("data.csv",String)</c> instead, then we
+        get the file contents as a string.
+        It's all a single string, so you would see lines.
+        Note that generally the character <c>\n</c> ends a line.
+        If you do <c>print(data)</c> you will see the contents of the
+        file.<fn>I chose a csv file here, which is a text file, so it looks pretty reasonable.  If you selected a .ipynb file then that is in JSON format, which is a bit harder to read and if you selected say a .docx or a .pdf file, then the content of the file has a lot of formatting information that is generally not human readable.  Also, there is a package that reads CSV files in that is better than the <c>read</c> command.  We will see this in <xref ref="ch-data"/>. </fn>
+      </p>
+
+      <p>
+        In general, the <c>read</c> command will be sufficient.
+        If the file is large, then perhaps you don't have enough memory (RAM) to load it in an process it, so you can do
+        things line-by-line.
+        As an example, download <dataurl source="../../assets/datasets/simple.csv">simple.csv</dataurl> and save it in
+        the directory you are working in.
+        If we run
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          open("data.csv", "r") do io
+              for line in eachline(io)
+                  @show line
+              end
+          end
+        </code>
+      </program>
+
+      <p>
+        then you should see the contents printed out line by line.
+      </p>
+
+      <p>
+        Typically printing out the file contents is not what you want do to.
+        Note that the last item in this file is an about of money.
+        Let's say we want the total.
+        Here's a way to do this
+      </p>
+
+      <program language="julia" line-numbers="yes">
+        <code>
+          let
+              total = 0.0
+              open("data.csv", "r") do io
+                  for line in eachline(io)
+                      fields = split(line, r",\s*")
+                      if length(fields) &gt;= 5 &amp;&amp; occursin(r"[-+]\d+\.\d+", fields[5])
+                          total += parse(Float64, fields[5])
+                      end
+                  end
+              end
+              total
+          end
+        </code>
+      </program>
+
+      <p>
+        Some comments on this code:
+      </p>
+
+      <p>
+        <ul>
+          <li>
+            <p>
+              We put this in a <c>let</c> block to handle some scoping issues with the <c>total</c> variable.
+              Without doing this, the <c>total</c> variable inside the <c>open</c> block is not visible outside it.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Line 2: Make sure that we initialize <c>total</c>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Line 3: the <c>open</c> command needs a path and the second argument <c>"r"</c> indicates that we are
+              opening it read only.
+              <c>open</c> returns an <c>IO</c> object that we denote <c>io</c>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Line 4: this is a common way to handle files in this manner.
+              The for loop will run through line by line with each line stored in the variable <c>line</c>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Line 5-8: The data that we want is in the 5th column.
+              We first need to split the line by <q>,</q> but we make this more robust by using a regular expression.
+              We wil split by <q>,</q> followed by any number of white space.
+            </p>
+
+            <p>
+              We use another regular expression to test if the 5th column is a floating point.
+              If it is, then parse it as a Float64 on line 7 and then add the results to <c>total</c>
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Line 11: this will return <c>total</c> from the let block.
+            </p>
+          </li>
+        </ul>
+      </p>
+
+      <p>
+        Running this results in <c>132.5</c>.
+        Note that if we had millions of lines in a datafile that the memory required would be quite small in that the
+        only storage is the total variable and a single line.
+      </p>
+
+      <remark>
+        <p>
+          This example was just an example.
+          If you can a dataset with 5 or 6 lines of data, you can read the entire contents in with the
+          <c>read(path,String)</c> and then process or even better since this is a CSV file, use the CSV package as we
+          will see in <xref ref="ch-data"/>.
+        </p>
+      </remark>
+    </subsection>
+
+    <subsection>
+      <title>Writing Files</title>
+
+      <p>
+        To create a file, use the <c>write</c> command.
+        A simple example is
       </p>
 
       <p>
         <cd>
-        <cline>write("hello.txt", "Hello!")</cline>
+          <cline>write("hello.txt", "Hello!")</cline>
         </cd>
       </p>
 
       <p>
-        You can use vscode or your file manager (Finder, explorer) to examine the file <c>"hello.txt"</c> that is in your working directory. It should have the single line "Hello!" in it.  Open it to see that it is true.
+        You can use vscode or your file manager (Finder, explorer) to examine the file <c>"hello.txt"</c> that is in
+        your working directory.
+        It should have the single line "Hello!" in it.
+        Open it to see that it is true.
+      </p>
+
+      <p>
+        If you are writing a short file and you have the entire content stored, then this method will work well.
+        However there is also a line-by-line way to create a file similar to that which we saw above.
       </p>
     </subsection>
-
 
     <subsection>
       <title>Creating a Directory</title>
 
       <p>
-        We can create a directory with the <c>mkdir</c> command.  For example <c>mkdir("my-dir")</c> will create the directory "my-dir". If one now performs the command <c>readdir()</c>, the result is:
+        We can create a directory with the <c>mkdir</c> command.
+        For example <c>mkdir("my-dir")</c> will create the directory "my-dir".
+        If one now performs the command <c>readdir()</c>, the result is:
       </p>
 
       <p>
         <cd>
-        <cline>6-element Vector{String}:</cline>
-        <cline>  "ch08.ipynb"</cline>
-        <cline>  "data.csv"</cline>
-        <cline>  "hello.txt"</cline>
-        <cline>  "hw"</cline>
-        <cline>  "menu.json"</cline>
-        <cline>  "my-dir"</cline>
+          <cline>6-element Vector{String}:</cline>
+          <cline>  "ch08.ipynb"</cline>
+          <cline>  "data.csv"</cline>
+          <cline>  "hello.txt"</cline>
+          <cline>  "hw"</cline>
+          <cline>  "menu.json"</cline>
+          <cline>  "my-dir"</cline>
         </cd>
       </p>
 
       <p>
-        Additionally, there is a <c>mkpath</c> command that can create a set of nested directories.  This is helpful if a directory structure needs to be set up in a certain way.  For example if we do <c>mkpath("my/test/dir")</c>, then examine the File Explorer or Finder and you will see the next directories "my" in the current working directory, then inside of "my" is a directory called "test" then inside a directory called "dir".
+        Additionally, there is a <c>mkpath</c> command that can create a set of nested directories.
+        This is helpful if a directory structure needs to be set up in a certain way.
+        For example if we do <c>mkpath("my/test/dir")</c>, then examine the File Explorer or Finder and you will see the
+        next directories "my" in the current working directory, then inside of "my" is a directory called "test" then
+        inside a directory called "dir".
       </p>
     </subsection>
-
 
     <subsection>
       <title>Renaming Files and Directories</title>
 
       <p>
-        We use the <c>mv</c> command to rename files or move files. This is a command that originated with Unix. Let's rename the file "hello.txt" that we just made to "hello2.txt" with the command <c>move("hello.txt", "hello2.txt")</c>. Examine with the File Explorer or Finder to ensure this happened.
+        We use the <c>mv</c> command to rename files or move files.
+        This is a command that originated with Unix.
+        Let's rename the file "hello.txt" that we just made to "hello2.txt" with the command
+        <c>move("hello.txt", "hello2.txt")</c>.
+        Examine with the File Explorer or Finder to ensure this happened.
       </p>
 
       <p>
-        The <c>mv</c> command also works with directories.  If we want to change the directory "my-dir" to "utils", the command <c>my("my-dir", "utils")</c> will do this.
+        The <c>mv</c> command also works with directories.
+        If we want to change the directory "my-dir" to "utils", the command <c>my("my-dir", "utils")</c> will do this.
       </p>
     </subsection>
-
 
     <subsection>
       <title>Moving Directories</title>
 
       <p>
-        Moving a directory  can also be accomplished with the <c>mv</c> command, but works a bit different than the Unix variety.  If we have the directories "utils" and "hw" and want to move "utils" to within "hw", we can do this with <c>mv("utils","hw/utils")</c> indicating that the new directory name is "hw/utils" or "utils" within "hw".
+        Moving a directory can also be accomplished with the <c>mv</c> command, but works a bit different than the Unix
+        variety.
+        If we have the directories "utils" and "hw" and want to move "utils" to within "hw", we can do this with
+        <c>mv("utils","hw/utils")</c> indicating that the new directory name is "hw/utils" or "utils" within "hw".
       </p>
     </subsection>
   </section>

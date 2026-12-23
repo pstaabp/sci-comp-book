@@ -2,7 +2,7 @@
 <pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
 	<!-- we first include a file which contains the docinfo element: -->
 	<xi:include href="./docinfo.ptx" />
-	<book xml:id="my-great-book">
+	<book xml:id="scientific-computing-julia">
 		<title>Scientific Computing and Visualization</title>
 		<subtitle>Coding mathematics using Julia</subtitle>
 		<!-- Include frontmatter -->

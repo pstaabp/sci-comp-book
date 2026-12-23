@@ -1101,6 +1101,73 @@
 			</p>
 		</subsection>
 
+		<subsection xml:id="sect-partial-applications">
+			<title>Partial Applications or Currying</title>
+
+			<p>
+				Let's say we want to get all of the elements in a vector that are greater than some value.
+				For example, we can do
+			</p>
+
+			<program language="julia">
+				<code>
+					A = collect(1:20)
+					filter(n-&gt; n &gt; 15, A)
+				</code>
+			</program>
+
+			<p>
+				will return <c>[16, 17, 18, 19, 20]</c>.
+				Although it's not difficult to write out the anonymous function <c>n-&gt; g &gt; 15</c>, there's a shorthand for the
+				<c>&gt;</c> operator, which recall is binary (takes two arguments).
+				Instead, we can write this as
+			</p>
+
+			<program language="julia">
+				<code>
+				filter(&gt;(15), A)
+				</code>
+			</program>
+
+			<p>
+				which probably seems quite strange<mdash/>it does to me.
+				However, recall that Julia takes a binary operator like <c>3 &gt; 1</c> and changes to the function form or
+				<c>&gt;(3,1)</c>, which is the same.
+				Try it!
+			</p>
+
+			<p>
+				Basically, the single argument function <c>&gt;</c> passes the single argument to the second slot and makes a
+				function of one
+				variable.<fn>This is documented in <url href="https://docs.julialang.org/en/v1/base/base/#Base.Fix">the julia documentation for Fix</url>, however is quite abstract as written. </fn>
+			</p>
+
+			<p>
+				Other comparison operators like <c>&lt;</c>, <c>&gt;=</c>, <c>&lt;=</c>, <c>==</c> and <c>!=</c> work in the same
+				way.
+				For example, to get all elements less than or equal to 10, we can do
+			</p>
+
+			<program language="julia">
+				<code>
+				filter(&lt;=(10), A)
+				</code>
+			</program>
+
+			<p>
+				or you can use the unicode version of the less than or equal to symbol <c>≤</c> and write <c>filter(≤(10), A)</c>.
+				This is a nice shorthand for filtering on a binary operator.
+			</p>
+
+			<note>
+				<p>
+					This is a nice example of <em>partial application</em> or <em>currying</em> in which a function of two variables is
+					turned into a function of one variable by fixing one of the arguments.
+					Basically, this can be done with any function due to the multiple dispatch nature of Julia.
+				</p>
+			</note>
+		</subsection>
+
 		<subsection>
 			<title>Removing Duplicate Elements</title>
 

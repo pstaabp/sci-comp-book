@@ -34,15 +34,21 @@
 
     <program language="julia">
       <code>
-          @time countHeads(2*10^9)/(2*10^9)
+          @time countHeads(10^10)/(10^10)
       </code>
     </program>
 
     <p>
-      which returns <c>2.764867 seconds</c>.
+      which returns 0.5000054494 in <c>7.184619 seconds</c>.
       <fn>And remember that since we are using
 			random numbers that if you run this code you will get different results, but
 			the number should be close to the expected value of 0.5.</fn>
+    </p>
+
+    <p>
+      We are just using <c>@time</c> for this instead of <c>@btime</c> to get a sense of the total time and the
+      difference between running this and code below.
+      We're not worried right now about the precise time it takes.
     </p>
   </introduction>
 
@@ -75,7 +81,7 @@
       </program>
 
       <p>
-        this would then allow julia up to 2 ``processors''.
+        this would then allow julia up to 2 <q>processors</q>.
         There are a couple of ways to now run code.
         The first gives us more control, while the second allows for some easy code writing.
         Checking with <c>nprocs()</c> now shows that there are 2 cores available.
@@ -110,8 +116,8 @@
 
       <program language="julia">
         <code>
-          a = @spawn countHeads(10^9)
-          b = @spawn countHeads(10^9)
+          a = @spawn countHeads(5*10^9)
+          b = @spawn countHeads(5*10^9)
         </code>
       </program>
 
@@ -128,34 +134,33 @@
 
       <program language="julia">
         <code>
-          fetch(a)+fetch(b)
+          (fetch(a)+fetch(b))/10^10
         </code>
       </program>
 
       <p>
-        and it will return the number of heads flipped.
+        and it will return the fraction of heads flipped.
         To test the timing, put all three of these in a block:
       </p>
 
       <program language="julia" line-numbers="yes">
         <code>
           @time let 
-            a= @spawn countHeads(10^9)
-            b= @spawn countHeads(10^9)
-            fetch(a)+fetch(b)
+            a= @spawn countHeads(5*10^9)
+            b= @spawn countHeads(5*10^9)
+            (fetch(a)+fetch(b))/10^10
           end
         </code>
       </program>
 
       <p>
-        and the results show that it took <c>2.780347 seconds</c>.
+        and the results show that it took <c>6.958545 seconds</c>.
       </p>
 
       <p>
         This is perhaps a bit disappointing in that if we use two cores, then might expect half of the time and as you
-        can see, the time is nearly identical.
-        <fn>Recall if you want a more precise timing use <c>@btime</c> from the <c>BenchmarkTools</c> package.</fn> The
-        reason we didn't get the expected results is that there is overhead for using multiple cores.
+        can see, the time is nearly identical. It's just slightly faster. 
+        The reason we didn't get the expected results is that there is overhead for using multiple cores.
         However, if you use more cores like the exercise below, you'll probably get better results and for longer
         processes, it will pay off.
       </p>
@@ -292,7 +297,7 @@
     <program language="julia" line-numbers="yes">
       <code>
         @time let
-          nheads = @distributed (+) for i = 1:2*10^10
+          num_heads = @distributed (+) for i = 1:2*10^10
             rand(Bool)
           end
         end
@@ -300,18 +305,16 @@
     </program>
 
     <p>
-      and the results took <c>28.048550 seconds</c>.
-      Note that we are doing 10 times as many coin flips as the beginning of the chapter, so you should see this taking
-      about 10 times longer.
+      and the results took <c>2.560355 seconds</c>.
+      This is clearly smaller that the first two tries at this.  
     </p>
 
     <p>
-      Add 3 cores with <c>addprocs(3)</c> and rerun the code above.
-      When running, I got the results in <c>10.477539 seconds</c>.
+      Add 4 cores with <c>addprocs(4)</c> and rerun the code above.
+      When running, I got the results in <c>1.578364 seconds</c>.
       This is about twice as fast.
-      If you were expecting (or hoping) for 4 times as fast, recall that there is overhead for handling parallel code.
       This machine has 10 cores, so doing <c>addprocs()</c> added another 6 cores and rerunning, I got the results in
-      <c>6.976697 seconds</c> which is about 4 times faster than running without parallel code.
+      <c>1.638624 seconds</c> which is about 4 times faster than running without parallel code.
     </p>
 
     <p>
@@ -377,7 +380,7 @@
     </program>
 
     <p>
-      which returns the result in <c>3.735101 seconds</c>.
+      which returns the result in <c>1.831467 seconds</c>.
     </p>
 
     <p>

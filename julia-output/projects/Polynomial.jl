@@ -1,68 +1,141 @@
 module Poly
 
-import Base: show, +, -, *
+import StaticArrays: SVector
 
 export Polynomial
 
-struct Polynomial{T<:Number}
-  terms::Vector{Tuple{Int, T}}
+struct Polynomial{N,T<:Number}
+    powers::SVector{N,Int}
+    coeffs::SVector{N,T}
 
-  # Only accepts an already-promoted Vector{Tuple{Int, T}} where T is explicitly passed
-  function Polynomial{T}(_terms::Vector{Tuple{Int, T}}) where T<:Number
-      for term in _terms
-          term[1] >= 0 || error("all powers must be nonnegative")
-      end
-      new{T}(_terms)
-  end
+    function Polynomial{N,T}(_powers::AbstractVector{<:Integer},
+        _coeffs::AbstractVector{<:Number}) where {N,T<:Number}
+        length(_powers) == N && length(_coeffs) == N ||
+            error("Both vectors must have length $N.")
+
+        for i in eachindex(_powers)
+            _powers[i] >= 0 || error("All powers must be nonnegative.")
+            i == 1 && continue
+            _powers[i] > _powers[i-1] || error("Powers must be strictly increasing and unique.")
+        end
+
+        return new{N,T}(
+            SVector{N,Int}(Tuple(Int(p) for p in _powers)),
+            SVector{N,T}(Tuple(convert(T, c) for c in _coeffs))
+        )
+    end
 end
 
-# Outer constructor for any vector of (power, coeff) tuples
-function Polynomial(c::AbstractVector{<:Tuple{Integer, Number}})
-    T = isempty(c) ? Float64 : reduce(promote_type, typeof(term[2]) for term in c)
-    return Polynomial{T}([(Int(term[1]), convert(T, term[2])) for term in c])
+# Helper to filter zeros and sort descending by power before N is fixed
+function _clean_terms(_powers::AbstractVector{<:Integer}, _coeffs::AbstractVector{<:Number})
+    length(_powers) == length(_coeffs) || error("The length of both vectors must be equal.")
+    T = isempty(_coeffs) ? Float64 : reduce(promote_type, typeof.(_coeffs))
+
+    perm = sortperm(_powers)
+    s_power = Int[]
+    s_coeff = T[]
+    for k in perm
+        _powers[k] >= 0 || error("all powers must be nonnegative")
+
+        # Don't add any terms with zero coefficients.
+        if !iszero(_coeffs[k])
+            push!(s_power, Int(_powers[k]))
+            push!(s_coeff, convert(T, _coeffs[k]))
+        end
+    end
+    return s_power, s_coeff, T
 end
 
-# Outer constructor for a dense vector of coefficients
+# Outer constructor: explicit powers & coefficients
+function Polynomial(_powers::AbstractVector{<:Integer}, _coeffs::AbstractVector{<:Number})
+    s_power, s_coeff, T = _clean_terms(_powers, _coeffs)
+    Polynomial{length(s_power),T}(s_power, s_coeff)
+end
+
+# Outer constructor: dense coefficient vector [c0, c1, c2, ...]
 function Polynomial(c::AbstractVector{<:Number})
-    T = isempty(c) ? Float64 : reduce(promote_type, typeof.(c))
-    return Polynomial{T}([(i - 1, convert(T, c[i])) for i in eachindex(c)])
+    Polynomial(0:(length(c)-1), c)
 end
 
-function getCoefficient(p::Polynomial, pow::Int)
-  pow >= 0 || error("The requested power must be nonnegative")
-  
+# Outer constructor: Dict of power => coefficient
+function Polynomial(d::AbstractDict{<:Integer,<:Number})
+    pairs = collect(d)
+    return Polynomial([k for (k, _) in pairs], [v for (_, v) in pairs])
+end
+
+# Outer constructor: string
+function Polynomial(str::AbstractString)
+  poly_terms = map(parseTerm, splitPoly(str))
+  Polynomial(Int[p.pow for p in poly_terms],[p.coeff for p in poly_terms])
+end
+
+function Base.:(==)(poly1::Polynomial{N1,<:Number}, poly2::Polynomial{N2,<:Number}) where {N1,N2}
+    N1 == N2 && poly1.coeffs == poly2.coeffs && poly1.powers == poly2.powers
+end
+
+
+function termToString(c::Number, pow::Int, first=false)
+    (first ? (typeof(c) <: Complex || typeof(c) <: Rational ? "($c)" : "$c")
+     : typeof(c) <: Complex || typeof(c) <: Rational ? " +($c)" : c < 0 ?
+                                                                " $c" : " +$c") *
+        (pow == 0 ? "" : pow == 1 ? "x" : "x^$pow")
 end
 
 function Base.show(io::IO, p::Polynomial)
-    print(io, strip(reduce((str, term) ->
-        "$str $(term[1]==0 ? "" : "+") $(term[2]) x^$(term[1])", p.terms, init="")))
+    str = ""
+    for (k, pow, coeff) in zip(eachindex(p.powers), p.powers, p.coeffs)
+        str *= termToString(coeff, pow, k==1)
+    end
+    print(io, str)
 end
 
 # Scalar multiplication
-function *(c::Number, p::Polynomial{<:Number})
-    Polynomial([(term[1],c*term[2]) for term in p.terms])
+function Base.:*(c::Number, p::Polynomial{N,<:Number}) where {N}
+    Polynomial(p.powers, c*p.coeffs)
+end
+
+# Negation
+function Base.:-(p::Polynomial{N,<:Number}) where {N}
+    Polynomial(p.powers, -1*p.coeffs)
+end
+
+function getCoefficient(p::Polynomial{N,T}, pow::Integer) where {N,T<:Number}
+    pow >= 0 || error("The requested power must be nonnegative")
+    k = findfirst(==(pow), p.powers)
+    isnothing(k) ? zero(T) : p.coeffs[k]
 end
 
 # Polynomial Addition 
-function +(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
-    S = promote_type(T1, T2)
-    all_powers = union(Set([term[1] for term in p1.terms]), 
-      Set([term[1] for term in p2.terms]))
-      all_powers
-    # c1 = p1.coeffs
-    # c2 = p2.coeffs
-    # sum_array = zeros(S, max(length(c1), length(c2)))
-    # sum_array[1:length(c1)] .+= c1
-    # sum_array[1:length(c2)] .+= c2
+function Base.:+(poly1::Polynomial{N1,<:Number}, poly2::Polynomial{N2,<:Number}) where {N1,N2}
+    powers = union(poly1.powers, poly2.powers)
+    Polynomial(powers, [getCoefficient(poly1, p) + getCoefficient(poly2, p) for p in powers])
+end
 
-    # # strip any trailing zeros from the sum_array
-    # last_nonzero = findlast(!iszero, sum_array)
-    # if !isnothing(last_nonzero)
-    #     sum_array = sum_array[1:last_nonzero]
-    # else
-    #     sum_array = [zero(S)] # Default to [0] if all terms canceled
-    # end
-    # Polynomial(sum_array)
+# Polynomial Subtraction
+function Base.:-(poly1::Polynomial{N1,<:Number}, poly2::Polynomial{N2,<:Number}) where {N1,N2}
+    powers = union(poly1.powers, poly2.powers)
+    Polynomial(powers, [getCoefficient(poly1, p) - getCoefficient(poly2, p) for p in powers])
+end
+
+# Polynomial Multiplication
+function Base.:*(poly1::Polynomial{N1,T1}, poly2::Polynomial{N2,T2}) where {N1,N2,T1<:Number,T2<:Number}
+    T = promote_type(T1, T2)
+    _powers = Int[]
+    _coeffs = T[]
+    for (p1, c1) in zip(poly1.powers, poly1.coeffs)
+        for (p2, c2) in zip(poly2.powers, poly2.coeffs)
+            p = p1 + p2
+            c = c1 * c2
+            k = findfirst(==(p), _powers)
+            if isnothing(k)
+                push!(_powers, p)
+                push!(_coeffs, c)
+            else
+                _coeffs[k] += c
+            end
+        end
+    end
+    Polynomial(_powers, _coeffs)
 end
 
 function splitPoly(polyString::String)
@@ -100,15 +173,16 @@ function parseConstant(str::AbstractString)
 
     local m3 = match(r"^([+-]?\d+//\d+)$", str)
     if !isnothing(m3)
-        return parse(Rational{Int}, str)
+        return parse(Rational{Int}, m3[1])
     end
 
-    # parse a number of (c) im
+    # parse a number of the form int or float times im
     local m4 = match(r"^([+-]?[\d\/.]*)?im$", str)
     if !isnothing(m4)
-        return isnothing(m4[1]) ? im : parseConstant(m4[1]) *im
+        return isnothing(m4[1]) ? im : parseConstant(m4[1]) * im
     end
 
+    # parse a number of the form a + b im 
     local m5 = match(r"^([+-]?[\d\/.*im]+)([+-])([\d\/.*im]+)$", str)
     if !isnothing(m5)
         arg1, arg2 = parseConstant(m5[1]), parseConstant(m5[3])
@@ -118,70 +192,23 @@ function parseConstant(str::AbstractString)
     # If there are ( ) around the number
     local m6 = match(r"^([+-])?\(([\d/.+-im]+)\)$", str)
     if !isnothing(m6)
-        return isnothing(m6[1]) ? parseConstant(m6[2]) : m6[1] == "+" ? parseConstant(m6[2]) : -1*parseConstant(m6[2])
+        return isnothing(m6[1]) ? parseConstant(m6[2]) :
+               m6[1] == "+" ? parseConstant(m6[2]) :
+               -1*parseConstant(m6[2])
     end
 
     error("The string: $str could not be parsed as a constant.")
 end
+
 function parseTerm(str::String)
-    local term1_re = r"^(.*?)?(x(?:\^(\+?\d+))?)?$"
+    local term1_re = r"^([\(\)+\-\d\.\/im]+)?\*?(x(?:\^(\+?\d+))?)?$"
     local m1 = match(term1_re, str)
-    local coeff, power
+
     isnothing(m1) && error("The term $str is not a polynomial term")
-    # @show m1
-    if isnothing(m1[2]) ## just a constant term.
-        return (coeff=parseConstant(m1[1]), pow=0)
-    elseif isnothing(m1[3]) ## just an x
-        return (coeff=parseConstant(m1[1]), pow=1)
-    else
-        return (coeff=parseConstant(m1[1]), pow=parse(Int, m1[3]))
-    end
+
+    isnothing(m1[2]) ? (coeff=parseConstant(m1[1]), pow=0) :  ## just a constant term.
+    isnothing(m1[3]) ? (coeff=parseConstant(m1[1]), pow=1) : ## just an x
+    (coeff=parseConstant(m1[1]), pow=parse(Int, m1[3]))
 end
 
-# Operations on Polynomials
-
-
-
-function -(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
-    S = promote_type(T1, T2)
-    c1 = p1.coeffs
-    c2 = p2.coeffs
-    diff_array = zeros(S, max(length(c1), length(c2)))
-    diff_array[1:length(c1)] .+= c1
-    diff_array[1:length(c2)] .-= c2
-
-    # strip any trailing zeros from the diff_array
-    last_nonzero = findlast(!iszero, diff_array)
-    if !isnothing(last_nonzero)
-        diff_array = diff_array[1:last_nonzero]
-    else
-        diff_array = [zero(S)] # Default to [0] if all terms canceled
-    end
-    Polynomial(diff_array)
-end
-
-
-
-# Unary minus (negation)
-
-function -(p::Polynomial{<:Number})
-    Polynomial(-1 * p.coeffs)
-end
-
-# Multiplication 
-
-function *(p1::Polynomial{T1}, p2::Polynomial{T2}) where {T1<:Number,T2<:Number}
-    c1, c2 = p1.coeffs, p2.coeffs
-    prod_array = zeros(promote_type(T1, T2), length(c1)+length(c2)-1)
-    for i in eachindex(c1)
-        for j in eachindex(c2)
-            prod_array[i+j-1] += c1[i] * c2[j]
-        end
-    end
-
-    # Trim trailing zeros if either polynomial was zero
-    last_nonzero = findlast(!iszero, prod_array)
-    clean_array = isnothing(last_nonzero) ? [zero(promote_type(T1, T2))] : prod_array[1:last_nonzero]
-    Polynomial(clean_array)
-end
-end
+end # of module Poly
