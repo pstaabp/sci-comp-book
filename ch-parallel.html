@@ -51,16 +51,16 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.6';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
 <body class="pretext book ignore-math">
 <a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
-<div class="heading ptx-banner-heading"><a href="my-great-book.html"><span class="title">Scientific Computing and Visualization</span> <span class="subtitle">Coding mathematics using Julia</span></a></div>
+<div class="heading ptx-banner-heading"><a href="scientific-computing-julia.html"><span class="title">Scientific Computing and Visualization</span> <span class="subtitle">Coding mathematics using Julia</span></a></div>
 <p class="byline">Peter Staab</p>
 </div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
 <button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
@@ -257,7 +257,8 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-4" class="internal"><span class="codenumber">6.9.2</span> <span class="title">Adding and Removing Elements in the Middle of an Array</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-5" class="internal"><span class="codenumber">6.9.3</span> <span class="title">It Splices, It Dices!! --- okay, it doesn’t dice</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-6" class="internal"><span class="codenumber">6.9.4</span> <span class="title">Filtering Vectors</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-7" class="internal"><span class="codenumber">6.9.5</span> <span class="title">Removing Duplicate Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-partial-applications" class="internal"><span class="codenumber">6.9.5</span> <span class="title">Partial Applications or Currying</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-8" class="internal"><span class="codenumber">6.9.6</span> <span class="title">Removing Duplicate Elements</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-arrays.html#sect-join-split" class="internal"><span class="codenumber">6.10</span> <span class="title">Joining Arrays and Splitting Strings</span></a></div></li>
@@ -769,12 +770,12 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-sec-parsing-polynomial" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -782,14 +783,15 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-file-system.html" class="internal"><span class="codenumber">30</span> <span class="title">Files and the File System</span></a></div>
 <ul id="ptx-toc-group-ch-file-system" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories" class="internal"><span class="codenumber">30.1</span> <span class="title">Directories</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-file-system.html#sect-file-paths" class="internal"><span class="codenumber">30.1</span> <span class="title">File Paths</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-file-system.html#sect-files" class="internal"><span class="codenumber">30.2</span> <span class="title">Working with Files and Directories</span></a></div>
-<ul id="ptx-toc-group-sect-files" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-3" class="internal"><span class="codenumber">30.2.1</span> <span class="title">Creating Files</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-4" class="internal"><span class="codenumber">30.2.2</span> <span class="title">Creating a Directory</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-5" class="internal"><span class="codenumber">30.2.3</span> <span class="title">Renaming Files and Directories</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-6" class="internal"><span class="codenumber">30.2.4</span> <span class="title">Moving Directories</span></a></div></li>
+<div class="toc-title-box"><a href="ch-file-system.html#sect-directories" class="internal"><span class="codenumber">30.2</span> <span class="title">Files and Directories</span></a></div>
+<ul id="ptx-toc-group-sect-directories" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-3" class="internal"><span class="codenumber">30.2.1</span> <span class="title">Reading Files</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-4" class="internal"><span class="codenumber">30.2.2</span> <span class="title">Writing Files</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-5" class="internal"><span class="codenumber">30.2.3</span> <span class="title">Creating a Directory</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-6" class="internal"><span class="codenumber">30.2.4</span> <span class="title">Renaming Files and Directories</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-7" class="internal"><span class="codenumber">30.2.5</span> <span class="title">Moving Directories</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1090,25 +1092,25 @@ eBookConfig.runestone_version = '8.4.6';
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-diffeq.html" class="internal"><span class="codenumber">49</span> <span class="title">Differential Equations</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-differential-equations.html" class="internal"><span class="codenumber">49</span> <span class="title">Differential Equations</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Euler’s Method</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3-3" class="internal"><span class="codenumber">49.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Euler’s Method</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-3-3" class="internal"><span class="codenumber">49.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Runge Kutta methods</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Runge Kutta methods</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Example of a system of differential equations</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-4" class="internal"><span class="codenumber">49.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Example of a system of differential equations</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6-4" class="internal"><span class="codenumber">49.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,15 +1177,19 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
 <ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication and Negation</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-refactoring-polynomial" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing Polynomial Addition and Limitations</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-polynomial-multiplication" class="internal"><span class="codenumber">53.6</span> <span class="title">Polynomial Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-poly-parsing" class="internal"><span class="codenumber">53.9</span> <span class="title">Parsing Strings as Polynomials</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.10</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-13" class="internal"><span class="codenumber">53.11</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-14" class="internal"><span class="codenumber">53.12</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-improvements" class="internal"><span class="codenumber">53.13</span> <span class="title">Polynomial Improvements</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -1325,11 +1331,13 @@ end
 </code></pre></div>
 <div class="para" id="ch-parallel-2-4">which mimics flipping a coin <code class="code-inline tex2jax_ignore">n</code> times. We can simulate flipping 2 billion coins and finding the fraction that is heads by the following:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">@time countHeads(2*10^9)/(2*10^9)
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">@time countHeads(10^10)/(10^10)
 </code></pre></div>
-<div class="para" id="ch-parallel-2-6">which returns <code class="code-inline tex2jax_ignore">2.764867 seconds</code>. <details class="ptx-footnote" aria-live="polite" id="ch-parallel-2-6-2"><summary class="ptx-footnote__number" title="Footnote 32.1"><sup> 1 </sup></summary>
+<div class="para" id="ch-parallel-2-6">which returns 0.5000054494 in <code class="code-inline tex2jax_ignore">7.184619 seconds</code>. <details class="ptx-footnote" aria-live="polite" id="ch-parallel-2-6-2"><summary class="ptx-footnote__number" title="Footnote 32.1"><sup> 1 </sup></summary>
 <div class="ptx-footnote__contents" id="ch-parallel-2-6-2">And remember that since we are using random numbers that if you run this code you will get different results, but the number should be close to the expected value of 0.5.
 </div></details><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ch-parallel-2-7">We are just using <code class="code-inline tex2jax_ignore">@time</code> for this instead of <code class="code-inline tex2jax_ignore">@btime</code> to get a sense of the total time and the difference between running this and code below. We’re not worried right now about the precise time it takes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-2-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="section" id="ch-parallel-3">
 <h2 class="heading hide-type">
@@ -1344,7 +1352,7 @@ end
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">addproc(1)
 </code></pre></div>
-<div class="para" id="ch-parallel-3-2-5">this would then allow julia up to 2 ``processors’’. There are a couple of ways to now run code. The first gives us more control, while the second allows for some easy code writing. Checking with <code class="code-inline tex2jax_ignore">nprocs()</code> now shows that there are 2 cores available.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-3-2-5">this would then allow julia up to 2 “processors”. There are a couple of ways to now run code. The first gives us more control, while the second allows for some easy code writing. Checking with <code class="code-inline tex2jax_ignore">nprocs()</code> now shows that there are 2 cores available.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
 <section class="subsection" id="ch-parallel-3-3">
 <h3 class="heading hide-type">
@@ -1362,28 +1370,26 @@ end
 </code></pre></div>
 <div class="para" id="ch-parallel-3-3-4">Any function that you will need on multiple cores will need to be prefaced with the macro <code class="code-inline tex2jax_ignore">@everywhere</code>. After this, we can now send code to different cores. Enter<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">a = @spawn countHeads(10^9)
-b = @spawn countHeads(10^9)
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">a = @spawn countHeads(5*10^9)
+b = @spawn countHeads(5*10^9)
 </code></pre></div>
 <div class="para" id="ch-parallel-3-3-6">and you should notice that it doesn’t return the number of heads as expected and it goes almost instantaneously. Don’t worry right now about the type of object that is returned.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-parallel-3-3-7">Even though it returns quickly, code is already running and you can see this with your machine’s process manager (Activity Monitor on MacOS). To get the results, we type<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="code-box"><pre class="program clipboardable"><code class="language-none">fetch(a)+fetch(b)
+<div class="code-box"><pre class="program clipboardable"><code class="language-none">(fetch(a)+fetch(b))/10^10
 </code></pre></div>
-<div class="para" id="ch-parallel-3-3-9">and it will return the number of heads flipped. To test the timing, put all three of these in a block:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-3-3-9">and it will return the fraction of heads flipped. To test the timing, put all three of these in a block:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@time let 
-  a= @spawn countHeads(10^9)
-  b= @spawn countHeads(10^9)
-  fetch(a)+fetch(b)
+  a= @spawn countHeads(5*10^9)
+  b= @spawn countHeads(5*10^9)
+  (fetch(a)+fetch(b))/10^10
 end
 </code></pre></div>
-<div class="para" id="ch-parallel-3-3-11">and the results show that it took <code class="code-inline tex2jax_ignore">2.780347 seconds</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-3-3-11">and the results show that it took <code class="code-inline tex2jax_ignore">6.958545 seconds</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-parallel-3-3-12">This is perhaps a bit disappointing in that if we use two cores, then might expect half of the time and as you can see, the time is nearly identical. <details class="ptx-footnote" aria-live="polite" id="ch-parallel-3-3-12-1"><summary class="ptx-footnote__number" title="Footnote 32.2"><sup> 2 </sup></summary>
-<div class="ptx-footnote__contents" id="ch-parallel-3-3-12-1">Recall if you want a more precise timing use <code class="code-inline tex2jax_ignore">@btime</code> from the <code class="code-inline tex2jax_ignore">BenchmarkTools</code> package.
-</div></details> The reason we didn’t get the expected results is that there is overhead for using multiple cores. However, if you use more cores like the exercise below, you’ll probably get better results and for longer processes, it will pay off.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-3-3-12">This is perhaps a bit disappointing in that if we use two cores, then might expect half of the time and as you can see, the time is nearly identical. It’s just slightly faster. The reason we didn’t get the expected results is that there is overhead for using multiple cores. However, if you use more cores like the exercise below, you’ll probably get better results and for longer processes, it will pay off.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-3-3-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="exercise exercise-like" id="ch-parallel-3-3-13"><h4 class="heading">
 <span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">32.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
@@ -1482,14 +1488,14 @@ end
 <div class="para" id="ch-parallel-5-3">One issue with what we did above is that we have to think about spawning to individual processors or cores. That is fairly annoying. Fortunately, another helpful feature of julia is that of a parallel for loop. Try the following code:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@time let
-  nheads = @distributed (+) for i = 1:2*10^10
+  num_heads = @distributed (+) for i = 1:2*10^10
     rand(Bool)
   end
 end
 </code></pre></div>
-<div class="para" id="ch-parallel-5-5">and the results took <code class="code-inline tex2jax_ignore">28.048550 seconds</code>. Note that we are doing 10 times as many coin flips as the beginning of the chapter, so you should see this taking about 10 times longer.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-5-5">and the results took <code class="code-inline tex2jax_ignore">2.560355 seconds</code>. This is clearly smaller that the first two tries at this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-parallel-5-6">Add 3 cores with <code class="code-inline tex2jax_ignore">addprocs(3)</code> and rerun the code above. When running, I got the results in <code class="code-inline tex2jax_ignore">10.477539 seconds</code>. This is about twice as fast. If you were expecting (or hoping) for 4 times as fast, recall that there is overhead for handling parallel code. This machine has 10 cores, so doing <code class="code-inline tex2jax_ignore">addprocs()</code> added another 6 cores and rerunning, I got the results in <code class="code-inline tex2jax_ignore">6.976697 seconds</code> which is about 4 times faster than running without parallel code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-5-6">Add 4 cores with <code class="code-inline tex2jax_ignore">addprocs(4)</code> and rerun the code above. When running, I got the results in <code class="code-inline tex2jax_ignore">1.578364 seconds</code>. This is about twice as fast. This machine has 10 cores, so doing <code class="code-inline tex2jax_ignore">addprocs()</code> added another 6 cores and rerunning, I got the results in <code class="code-inline tex2jax_ignore">1.638624 seconds</code> which is about 4 times faster than running without parallel code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-parallel-5-7">So what is going on with this? The <code class="code-inline tex2jax_ignore">@distributed</code> macro runs a for loop on all available cores, splitting the range across the cores. The <code class="code-inline tex2jax_ignore">(+)</code> says to add the results. Any reducer function (see <a href="ch-functional-programming.html#sect-reduce-vector" class="internal" title="Section 7.2: Reducing an vector">Section 7.2</a> for general <code class="code-inline tex2jax_ignore">reduce</code> function) can be used.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-5-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1527,7 +1533,7 @@ end
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">@time countHands(10_000_000, isFullHouse)
 </code></pre></div>
-<div class="para" id="ch-parallel-6-9">which returns the result in <code class="code-inline tex2jax_ignore">3.735101 seconds</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-6-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="ch-parallel-6-9">which returns the result in <code class="code-inline tex2jax_ignore">1.831467 seconds</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-6-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="ch-parallel-6-10">We now wish to write a distributed version of this in which we will replace the for loop with a distributed for loop. First, the module needs to be loaded for all cores by the core below, but first restart the kernel to avoid errors that occur when rerunning the same code.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-parallel-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>

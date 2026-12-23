@@ -51,16 +51,16 @@ eBookConfig.email = '';
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
 eBookConfig.enableScratchAC = false;
-eBookConfig.runestone_version = '8.4.6';
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
 <body class="pretext book ignore-math">
 <a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
-<div class="heading ptx-banner-heading"><a href="my-great-book.html"><span class="title">Scientific Computing and Visualization</span> <span class="subtitle">Coding mathematics using Julia</span></a></div>
+<div class="heading ptx-banner-heading"><a href="scientific-computing-julia.html"><span class="title">Scientific Computing and Visualization</span> <span class="subtitle">Coding mathematics using Julia</span></a></div>
 <p class="byline">Peter Staab</p>
 </div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
 <button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
@@ -257,7 +257,8 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-4" class="internal"><span class="codenumber">6.9.2</span> <span class="title">Adding and Removing Elements in the Middle of an Array</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-5" class="internal"><span class="codenumber">6.9.3</span> <span class="title">It Splices, It Dices!! --- okay, it doesn’t dice</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-6" class="internal"><span class="codenumber">6.9.4</span> <span class="title">Filtering Vectors</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-7" class="internal"><span class="codenumber">6.9.5</span> <span class="title">Removing Duplicate Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-partial-applications" class="internal"><span class="codenumber">6.9.5</span> <span class="title">Partial Applications or Currying</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-arrays.html#sect-other-array-functions-8" class="internal"><span class="codenumber">6.9.6</span> <span class="title">Removing Duplicate Elements</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-arrays.html#sect-join-split" class="internal"><span class="codenumber">6.10</span> <span class="title">Joining Arrays and Splitting Strings</span></a></div></li>
@@ -769,12 +770,12 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-8" class="internal"><span class="codenumber">29.5</span> <span class="title">Matching and Capture Groups</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-9" class="internal"><span class="codenumber">29.6</span> <span class="title">Replacing substrings with regular expressions.</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
-<ul id="ptx-toc-group-ch-regexp-10" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#ch-regexp-10-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
+<div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial" class="internal"><span class="codenumber">29.7</span> <span class="title">Parsing a Polynomial</span></a></div>
+<ul id="ptx-toc-group-sec-parsing-polynomial" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-3" class="internal"><span class="codenumber">29.7.1</span> <span class="title">Testing the regular expression</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-4" class="internal"><span class="codenumber">29.7.2</span> <span class="title">Linear Functions with decimal coefficients</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-5" class="internal"><span class="codenumber">29.7.3</span> <span class="title">Splitting a Polynomial into terms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-regexp.html#sec-parsing-polynomial-6" class="internal"><span class="codenumber">29.7.4</span> <span class="title">Parsing Polynomial Terms</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -782,14 +783,15 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-chapter">
 <div class="toc-title-box"><a href="ch-file-system.html" class="internal"><span class="codenumber">30</span> <span class="title">Files and the File System</span></a></div>
 <ul id="ptx-toc-group-ch-file-system" class="structural toc-item-list">
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories" class="internal"><span class="codenumber">30.1</span> <span class="title">Directories</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-file-system.html#sect-file-paths" class="internal"><span class="codenumber">30.1</span> <span class="title">File Paths</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-file-system.html#sect-files" class="internal"><span class="codenumber">30.2</span> <span class="title">Working with Files and Directories</span></a></div>
-<ul id="ptx-toc-group-sect-files" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-3" class="internal"><span class="codenumber">30.2.1</span> <span class="title">Creating Files</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-4" class="internal"><span class="codenumber">30.2.2</span> <span class="title">Creating a Directory</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-5" class="internal"><span class="codenumber">30.2.3</span> <span class="title">Renaming Files and Directories</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-files-6" class="internal"><span class="codenumber">30.2.4</span> <span class="title">Moving Directories</span></a></div></li>
+<div class="toc-title-box"><a href="ch-file-system.html#sect-directories" class="internal"><span class="codenumber">30.2</span> <span class="title">Files and Directories</span></a></div>
+<ul id="ptx-toc-group-sect-directories" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-3" class="internal"><span class="codenumber">30.2.1</span> <span class="title">Reading Files</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-4" class="internal"><span class="codenumber">30.2.2</span> <span class="title">Writing Files</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-5" class="internal"><span class="codenumber">30.2.3</span> <span class="title">Creating a Directory</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-6" class="internal"><span class="codenumber">30.2.4</span> <span class="title">Renaming Files and Directories</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-file-system.html#sect-directories-7" class="internal"><span class="codenumber">30.2.5</span> <span class="title">Moving Directories</span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1090,25 +1092,25 @@ eBookConfig.runestone_version = '8.4.6';
 </ul>
 </li>
 <li class="toc-item toc-chapter">
-<div class="toc-title-box"><a href="ch-diffeq.html" class="internal"><span class="codenumber">49</span> <span class="title">Differential Equations</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq" class="structural toc-item-list">
+<div class="toc-title-box"><a href="ch-differential-equations.html" class="internal"><span class="codenumber">49</span> <span class="title">Differential Equations</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations" class="structural toc-item-list">
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Euler’s Method</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-3-3" class="internal"><span class="codenumber">49.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-3" class="internal"><span class="codenumber">49.1</span> <span class="title">Euler’s Method</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-3" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-3-3" class="internal"><span class="codenumber">49.1.1</span> <span class="title">Implementing Euler’s method in Julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Runge Kutta methods</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-4" class="internal"><span class="codenumber">49.2</span> <span class="title">Runge Kutta methods</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-4" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-4-3" class="internal"><span class="codenumber">49.2.1</span> <span class="title">RK4 in julia</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-5" class="internal"><span class="codenumber">49.3</span> <span class="title">Using the <code class="code-inline tex2jax_ignore">DifferentialEquations package</code></span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-5" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-5-3" class="internal"><span class="codenumber">49.3.1</span> <span class="title">A Simple Example</span></a></div></li></ul>
 </li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Example of a system of differential equations</span></a></div>
-<ul id="ptx-toc-group-ch-diffeq-6" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-diffeq.html#ch-diffeq-6-4" class="internal"><span class="codenumber">49.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
+<div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6" class="internal"><span class="codenumber">49.4</span> <span class="title">Example of a system of differential equations</span></a></div>
+<ul id="ptx-toc-group-ch-differential-equations-6" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6-3" class="internal"><span class="codenumber">49.4.1</span> <span class="title">The Lorenz System</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-differential-equations.html#ch-differential-equations-6-4" class="internal"><span class="codenumber">49.4.2</span> <span class="title">Other Aspects of the <code class="code-inline tex2jax_ignore">DifferentialEquations</code></span></a></div></li>
 </ul>
 </li>
 </ul>
@@ -1175,15 +1177,19 @@ eBookConfig.runestone_version = '8.4.6';
 <li class="toc-item toc-section">
 <div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations" class="internal"><span class="codenumber">53.4</span> <span class="title">Polynomial Operations</span></a></div>
 <ul id="ptx-toc-group-sec-polynomial-operations" class="structural toc-item-list">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-3" class="internal"><span class="codenumber">53.4.1</span> <span class="title">Scalar Multiplication and Negation</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ch-polynomial.html#sec-polynomial-operations-4" class="internal"><span class="codenumber">53.4.2</span> <span class="title">Addition and Subtraction of Polynomials</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing the Stringification</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-8" class="internal"><span class="codenumber">53.6</span> <span class="title">Test Driven Development</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Creating tests for string constructors</span></a></div></li>
-<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-11" class="internal"><span class="codenumber">53.9</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-refactoring-polynomial" class="internal"><span class="codenumber">53.5</span> <span class="title">Testing Polynomial Addition and Limitations</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-polynomial-multiplication" class="internal"><span class="codenumber">53.6</span> <span class="title">Polynomial Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-9" class="internal"><span class="codenumber">53.7</span> <span class="title">Test Driven Development</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-10" class="internal"><span class="codenumber">53.8</span> <span class="title">Tests for Addition, Subtraction and Multiplication</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-poly-parsing" class="internal"><span class="codenumber">53.9</span> <span class="title">Parsing Strings as Polynomials</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sect-test-poly-string" class="internal"><span class="codenumber">53.10</span> <span class="title">Testing the Stringification</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-13" class="internal"><span class="codenumber">53.11</span> <span class="title">Creating tests for string constructors</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#ch-polynomial-14" class="internal"><span class="codenumber">53.12</span> <span class="title">Testing polynomial evaluation</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="ch-polynomial.html#sec-poly-improvements" class="internal"><span class="codenumber">53.13</span> <span class="title">Polynomial Improvements</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-chapter">
@@ -1710,61 +1716,61 @@ map(s-&gt; occursin(int_re,s),["1234", "+1234", "-1234"])
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Section 29.6: Replacing substrings with regular expressions."><a tabindex="-1" href="#ch-regexp-9" title="Copy heading and permalink for Section 29.6: Replacing substrings with regular expressions." aria-label="Copy heading and permalink for Section 29.6: Replacing substrings with regular expressions.">🔗</a></div>
 </section>
-<section class="section" id="ch-regexp-10">
+<section class="section" id="sec-parsing-polynomial">
 <h2 class="heading hide-type">
 <span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">29.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Parsing a Polynomial</span>
 </h2>
-<section class="introduction" id="ch-regexp-10-2">
-<div class="para" id="ch-regexp-10-2-1">We now turn to an example of parsing a string to interpret as a polynomial. A goal will be to add a constructor to our <code class="code-inline tex2jax_ignore">Polynomial</code> module that will take a string and if it can be written as a polynomial, to parse it and store it as a polynomial. For example, here are some examples<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<section class="introduction" id="sec-parsing-polynomial-2">
+<div class="para" id="sec-parsing-polynomial-2-1">We now turn to an example of parsing a string to interpret as a polynomial. A goal will be to add a constructor to our <code class="code-inline tex2jax_ignore">Polynomial</code> module that will take a string and if it can be written as a polynomial, to parse it and store it as a polynomial. For example, here are some examples<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-2-2">
+<div class="para logical" id="sec-parsing-polynomial-2-2">
 <pre class="code-display tex2jax_ignore clipboardable">5x-10
 3x^2-7x+11
 -5.6x^11+7.349x^5+x
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-2-3">Although we hope to eventually do general polynomials, let’s start with a linear function, like the top one above. Also for simplicity, we’ll assume that the coefficients are integers and that the variable is <code class="code-inline tex2jax_ignore">x</code>. To start, let’s build a regular expression that will start with an integer (to be captured) followed by an <code class="code-inline tex2jax_ignore">x</code> followed by another integer (to be captured). The following will do this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-2-3">Although we hope to eventually do general polynomials, let’s start with a linear function, like the top one above. Also for simplicity, we’ll assume that the coefficients are integers and that the variable is <code class="code-inline tex2jax_ignore">x</code>. To start, let’s build a regular expression that will start with an integer (to be captured) followed by an <code class="code-inline tex2jax_ignore">x</code> followed by another integer (to be captured). The following will do this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">lin = r"([+-]?\d+)x([+-]\d+)"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-2-5">A few things to note about this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-2-5">A few things to note about this<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-2-6">
-<ul class="disc" id="ch-regexp-10-2-6-1">
-<li id="ch-regexp-10-2-6-1-1">
-<div class="para" id="ch-regexp-10-2-6-1-1-1">Although we typically don’t append a <code class="code-inline tex2jax_ignore">+</code> to a positive integer, but it is a valid way to write one, so so the <code class="code-inline tex2jax_ignore">[+-]</code> handles this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="sec-parsing-polynomial-2-6">
+<ul class="disc" id="sec-parsing-polynomial-2-6-1">
+<li id="sec-parsing-polynomial-2-6-1-1">
+<div class="para" id="sec-parsing-polynomial-2-6-1-1-1">Although we typically don’t append a <code class="code-inline tex2jax_ignore">+</code> to a positive integer, but it is a valid way to write one, so so the <code class="code-inline tex2jax_ignore">[+-]</code> handles this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-2-6-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-2-6-1-2">
-<div class="para" id="ch-regexp-10-2-6-1-2-1">The <code class="code-inline tex2jax_ignore">[+-]</code> doesn’t need to be there (we assume it is positive if missing), so we append a <code class="code-inline tex2jax_ignore">?</code> on this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-2-6-1-2">
+<div class="para" id="sec-parsing-polynomial-2-6-1-2-1">The <code class="code-inline tex2jax_ignore">[+-]</code> doesn’t need to be there (we assume it is positive if missing), so we append a <code class="code-inline tex2jax_ignore">?</code> on this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-2-6-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-2-6-1-3">
-<div class="para" id="ch-regexp-10-2-6-1-3-1">The <code class="code-inline tex2jax_ignore">\d+</code> matches any length sequence of digits, so this is the integer without the sign.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-2-6-1-3">
+<div class="para" id="sec-parsing-polynomial-2-6-1-3-1">The <code class="code-inline tex2jax_ignore">\d+</code> matches any length sequence of digits, so this is the integer without the sign.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-2-6-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-2-6-1-4">
-<div class="para" id="ch-regexp-10-2-6-1-4-1">The sign and the digits are surrounded by <code class="code-inline tex2jax_ignore">()</code>, so this is our first capture group. This will be parsed as our first coefficient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-2-6-1-4">
+<div class="para" id="sec-parsing-polynomial-2-6-1-4-1">The sign and the digits are surrounded by <code class="code-inline tex2jax_ignore">()</code>, so this is our first capture group. This will be parsed as our first coefficient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-2-6-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-2-6-1-5">
-<div class="para" id="ch-regexp-10-2-6-1-5-1">The second capture group is the same as the first except that the sign is not optional.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-2-6-1-5">
+<div class="para" id="sec-parsing-polynomial-2-6-1-5-1">The second capture group is the same as the first except that the sign is not optional.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-2-6-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-2-6-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 </ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></section>
-<section class="subsection" id="ch-regexp-10-3">
+<section class="subsection" id="sec-parsing-polynomial-3">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">29.7.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Testing the regular expression</span>
 </h3>
-<div class="para" id="ch-regexp-10-3-2">Clearly the regular expression should be tested. We will use the tools from the <code class="code-inline tex2jax_ignore">Test</code> package that was explained in <a href="ch-modules.html" class="internal" title="Chapter 26: Creating Modules and using Unit Tests">Chapter 26</a>. To start with we’ll make a <code class="code-inline tex2jax_ignore">testset</code> for linear functions using<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-3-2">Clearly the regular expression should be tested. We will use the tools from the <code class="code-inline tex2jax_ignore">Test</code> package that was explained in <a href="ch-modules.html" class="internal" title="Chapter 26: Creating Modules and using Unit Tests">Chapter 26</a>. To start with we’ll make a <code class="code-inline tex2jax_ignore">testset</code> for linear functions using<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@testset "Linear Functions" begin
   @test match(lin, "5x-10") !== nothing
@@ -1773,13 +1779,13 @@ map(s-&gt; occursin(int_re,s),["1234", "+1234", "-1234"])
   @test match(lin, "-5x+10") !== nothing
 end
 </code></pre></div>
-<div class="para" id="ch-regexp-10-3-4">Right now, we just want to make sure that four strings above match the regular expression for linear relationships. Note that this seems to take care of all linear functions (with integer coefficients) in that either of the coefficients can be positive or negative. Running this you will see that all test pass. However, did we capture all linear relationships? A couple stand out to me after thinking a bit. <code class="code-inline tex2jax_ignore">"5x"</code> itself is a linear function as is <code class="code-inline tex2jax_ignore">5*x+10</code> and if we add these to the tests, they will fail.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-3-4">Right now, we just want to make sure that four strings above match the regular expression for linear relationships. Note that this seems to take care of all linear functions (with integer coefficients) in that either of the coefficients can be positive or negative. Running this you will see that all test pass. However, did we capture all linear relationships? A couple stand out to me after thinking a bit. <code class="code-inline tex2jax_ignore">"5x"</code> itself is a linear function as is <code class="code-inline tex2jax_ignore">5*x+10</code> and if we add these to the tests, they will fail.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-3-5">Since we want to include the <code class="code-inline tex2jax_ignore">*</code> character as optional between the coefficient and the <code class="code-inline tex2jax_ignore">x</code> and also the constant coefficient, we will append a <code class="code-inline tex2jax_ignore">?</code> to each of these as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-3-5">Since we want to include the <code class="code-inline tex2jax_ignore">*</code> character as optional between the coefficient and the <code class="code-inline tex2jax_ignore">x</code> and also the constant coefficient, we will append a <code class="code-inline tex2jax_ignore">?</code> to each of these as<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">lin = r"([+-]?\d+)\*?x([+-]?\d+)?"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-3-7">noting that <code class="code-inline tex2jax_ignore">*</code> is a special character so needs to be escaped as <code class="code-inline tex2jax_ignore">\*</code>. Now the test set:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-3-7">noting that <code class="code-inline tex2jax_ignore">*</code> is a special character so needs to be escaped as <code class="code-inline tex2jax_ignore">\*</code>. Now the test set:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">@testset "Linear Functions" begin
   @test match(lin, "5x-10") !== nothing
@@ -1790,23 +1796,23 @@ end
   @test match(lin, "5*x-10") !== nothing
 end
 </code></pre></div>
-<div class="para" id="ch-regexp-10-3-9">will pass for all the tests.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-3-9">will pass for all the tests.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.1: Testing the regular expression"><a tabindex="-1" href="#ch-regexp-10-3" title="Copy heading and permalink for Subsection 29.7.1: Testing the regular expression" aria-label="Copy heading and permalink for Subsection 29.7.1: Testing the regular expression">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.1: Testing the regular expression"><a tabindex="-1" href="#sec-parsing-polynomial-3" title="Copy heading and permalink for Subsection 29.7.1: Testing the regular expression" aria-label="Copy heading and permalink for Subsection 29.7.1: Testing the regular expression">🔗</a></div>
 </section>
-<section class="subsection" id="ch-regexp-10-4">
+<section class="subsection" id="sec-parsing-polynomial-4">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">29.7.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Linear Functions with decimal coefficients</span>
 </h3>
-<div class="para" id="ch-regexp-10-4-2">As we saw above, we have a regular expression to handle decimal coefficients. This is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-4-2">As we saw above, we have a regular expression to handle decimal coefficients. This is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">dec = r"^([-+]?\d+(\.\d*)?)$"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-4-4">We can update our linear function to include decimals for the coefficients by replacing the integer coefficient regular expression with that of the one above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-4-4">We can update our linear function to include decimals for the coefficients by replacing the integer coefficient regular expression with that of the one above.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">lin_dec = r"([-+]?\d+(\.\d*)?)\*?x([-+]?\d+(\.\d*)?)?"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-4-6">the above set of sets can be updated to use this instead. (Try it!) and also include a new set of tests with decimal coefficients:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-4-6">the above set of sets can be updated to use this instead. (Try it!) and also include a new set of tests with decimal coefficients:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">@testset "Linear Functions with decimal coefficients" begin
   @test match(lin_dec, "5.0x-10.5") !== nothing
@@ -1817,15 +1823,17 @@ end
   @test match(lin_dec, "5.3*x-10.55") !== nothing
 end
 </code></pre></div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.2: Linear Functions with decimal coefficients"><a tabindex="-1" href="#ch-regexp-10-4" title="Copy heading and permalink for Subsection 29.7.2: Linear Functions with decimal coefficients" aria-label="Copy heading and permalink for Subsection 29.7.2: Linear Functions with decimal coefficients">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-4-8">And these will all pass.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-4-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.2: Linear Functions with decimal coefficients"><a tabindex="-1" href="#sec-parsing-polynomial-4" title="Copy heading and permalink for Subsection 29.7.2: Linear Functions with decimal coefficients" aria-label="Copy heading and permalink for Subsection 29.7.2: Linear Functions with decimal coefficients">🔗</a></div>
 </section>
-<section class="subsection" id="ch-regexp-10-5">
+<section class="subsection" id="sec-parsing-polynomial-5">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">29.7.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Splitting a Polynomial into terms</span>
 </h3>
-<div class="para" id="ch-regexp-10-5-2">With the success of parsing a linear function, we could next generate a quadratic polynomial, however, we would like to parse a general polynomial and since a term could have any power (that is, the degree of the polynomial could be any positive integer), this isn’t practical to generate this way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-2">With the success of parsing a linear function, we could next generate a quadratic polynomial, however, we would like to parse a general polynomial and since a term could have any power (that is, the degree of the polynomial could be any positive integer), this isn’t practical to generate this way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-5-3">Instead, we will split up the polynomial into terms. For an example, let’s start with <span class="process-math">\(4x^3-2x^2+6\)</span> which we will write as the string <code class="code-inline tex2jax_ignore">4x^3-2x^2+6</code>. To split the polynomial, there is a <code class="code-inline tex2jax_ignore">split</code> function that we can split on either a <code class="code-inline tex2jax_ignore">+</code> or <code class="code-inline tex2jax_ignore">-</code>, however that sign is not saved. Instead, the following will do what we want:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-3">Instead, we will split up the polynomial into terms. For an example, let’s start with <span class="process-math">\(4x^3-2x^2+6\)</span> which we will write as the string <code class="code-inline tex2jax_ignore">4x^3-2x^2+6</code>. To split the polynomial, there is a <code class="code-inline tex2jax_ignore">split</code> function that we can split on either a <code class="code-inline tex2jax_ignore">+</code> or <code class="code-inline tex2jax_ignore">-</code>, however that sign is not saved. Instead, the following will do what we want:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable line-numbers"><code class="language-none">function splitPoly(p::String)
   local terms = String[]
@@ -1845,140 +1853,140 @@ end
   terms
 end
 </code></pre></div>
-<div class="para" id="ch-regexp-10-5-5">And since this is relatively large, let’s walk through the steps:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-5">And since this is relatively large, let’s walk through the steps:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-5-6">
-<ul class="disc" id="ch-regexp-10-5-6-1">
-<li id="ch-regexp-10-5-6-1-1">
-<div class="para" id="ch-regexp-10-5-6-1-1-1">Line 2: <code class="code-inline tex2jax_ignore">terms</code> stores the terms as an array of strings. This will act like a stack.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para logical" id="sec-parsing-polynomial-5-6">
+<ul class="disc" id="sec-parsing-polynomial-5-6-1">
+<li id="sec-parsing-polynomial-5-6-1-1">
+<div class="para" id="sec-parsing-polynomial-5-6-1-1-1">Line 2: <code class="code-inline tex2jax_ignore">terms</code> stores the terms as an array of strings. This will act like a stack.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-2">
-<div class="para" id="ch-regexp-10-5-6-1-2-1">Line 4: the variable <code class="code-inline tex2jax_ignore">ind1</code> will be the first index of the array substring. Later in the function, we will pull out from the polynomial string between <code class="code-inline tex2jax_ignore">ind1</code> and <code class="code-inline tex2jax_ignore">ind2</code> (or adjusted a bit). If the polynomial string has a sign, then we start the index at 2, otherwise at 1.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-2">
+<div class="para" id="sec-parsing-polynomial-5-6-1-2-1">Line 4: the variable <code class="code-inline tex2jax_ignore">ind1</code> will be the first index of the array substring. Later in the function, we will pull out from the polynomial string between <code class="code-inline tex2jax_ignore">ind1</code> and <code class="code-inline tex2jax_ignore">ind2</code> (or adjusted a bit). If the polynomial string has a sign, then we start the index at 2, otherwise at 1.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-3">
-<div class="para" id="ch-regexp-10-5-6-1-3-1">Line 6: in general, <code class="code-inline tex2jax_ignore">while true</code> is a surefire way to get an infinite loop since there is no stopping condition. However, the <code class="code-inline tex2jax_ignore">if</code> statement starting on line 8 will check if we’re done and break out of the loop.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-3">
+<div class="para" id="sec-parsing-polynomial-5-6-1-3-1">Line 6: in general, <code class="code-inline tex2jax_ignore">while true</code> is a surefire way to get an infinite loop since there is no stopping condition. However, the <code class="code-inline tex2jax_ignore">if</code> statement starting on line 8 will check if we’re done and break out of the loop.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-4">
-<div class="para" id="ch-regexp-10-5-6-1-4-1">Line 7: this determines the second index which will extract the substring from the polynomial string. Note that result of this is a <code class="code-inline tex2jax_ignore">UnitRange</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-4">
+<div class="para" id="sec-parsing-polynomial-5-6-1-4-1">Line 7: this determines the second index which will extract the substring from the polynomial string. Note that result of this is a <code class="code-inline tex2jax_ignore">UnitRange</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-5">
-<div class="para" id="ch-regexp-10-5-6-1-5-1">Line 8: if there is no match for a +/-, the result of <code class="code-inline tex2jax_ignore">ind2</code> is <code class="code-inline tex2jax_ignore">nothing</code><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-5">
+<div class="para" id="sec-parsing-polynomial-5-6-1-5-1">Line 8: if there is no match for a +/-, the result of <code class="code-inline tex2jax_ignore">ind2</code> is <code class="code-inline tex2jax_ignore">nothing</code><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-6">
-<div class="para" id="ch-regexp-10-5-6-1-6-1">Line 10: As the comment says, we are at the end of the string, and push the last terms onto the <code class="code-inline tex2jax_ignore">terms</code> array. When <code class="code-inline tex2jax_ignore">SubString</code> is called with only one index, it takes the end of the string. Also, we covert the <code class="code-inline tex2jax_ignore">SubString</code> to a <code class="code-inline tex2jax_ignore">String</code> with the <code class="code-inline tex2jax_ignore">string</code> command.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-6">
+<div class="para" id="sec-parsing-polynomial-5-6-1-6-1">Line 10: As the comment says, we are at the end of the string, and push the last terms onto the <code class="code-inline tex2jax_ignore">terms</code> array. When <code class="code-inline tex2jax_ignore">SubString</code> is called with only one index, it takes the end of the string. Also, we covert the <code class="code-inline tex2jax_ignore">SubString</code> to a <code class="code-inline tex2jax_ignore">String</code> with the <code class="code-inline tex2jax_ignore">string</code> command.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-6" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-6" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-7">
-<div class="para" id="ch-regexp-10-5-6-1-7-1">Line 14: For a match on a +/-, we push the proper substring onto the <code class="code-inline tex2jax_ignore">terms</code> array. If <code class="code-inline tex2jax_ignore">ind1</code> is 1, we need to adjust the string (beginning of the string). Also, note that since <code class="code-inline tex2jax_ignore">ind2</code> is a <code class="code-inline tex2jax_ignore">UnitRange</code>, we take the first value of the range.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-7">
+<div class="para" id="sec-parsing-polynomial-5-6-1-7-1">Line 14: For a match on a +/-, we push the proper substring onto the <code class="code-inline tex2jax_ignore">terms</code> array. If <code class="code-inline tex2jax_ignore">ind1</code> is 1, we need to adjust the string (beginning of the string). Also, note that since <code class="code-inline tex2jax_ignore">ind2</code> is a <code class="code-inline tex2jax_ignore">UnitRange</code>, we take the first value of the range.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-7-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-7" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-7" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
-<li id="ch-regexp-10-5-6-1-8">
-<div class="para" id="ch-regexp-10-5-6-1-8-1">Line 15: take <code class="code-inline tex2jax_ignore">ind1</code> to be the next character after <code class="code-inline tex2jax_ignore">ind2</code> before repeating the loop.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6-1-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="sec-parsing-polynomial-5-6-1-8">
+<div class="para" id="sec-parsing-polynomial-5-6-1-8-1">Line 15: take <code class="code-inline tex2jax_ignore">ind1</code> to be the next character after <code class="code-inline tex2jax_ignore">ind2</code> before repeating the loop.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-8-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ch-regexp-10-5-6-1-8" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-parsing-polynomial-5-6-1-8" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 </ul>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-5-7">Let’s check with the string <code class="code-inline tex2jax_ignore">4x^3-2x+6</code> that this works. Calling<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-7">Let’s check with the string <code class="code-inline tex2jax_ignore">4x^3-2x+6</code> that this works. Calling<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">splitPoly("4x^3-2+6")
 </code></pre></div>
-<div class="para" id="ch-regexp-10-5-9">returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-9">returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-5-10">
+<div class="para logical" id="sec-parsing-polynomial-5-10">
 <pre class="code-display tex2jax_ignore clipboardable">3-element Vector{String}:
 "4x^3"
 "-2x"
 "+6"
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-5-11">which appears to work well. (Note: later, we will do some testing after converting to <code class="code-inline tex2jax_ignore">Polynomial</code> objects.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-5-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-5-11">which appears to work well. (Note: later, we will do some testing after converting to <code class="code-inline tex2jax_ignore">Polynomial</code> objects.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-5-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.3: Splitting a Polynomial into terms"><a tabindex="-1" href="#ch-regexp-10-5" title="Copy heading and permalink for Subsection 29.7.3: Splitting a Polynomial into terms" aria-label="Copy heading and permalink for Subsection 29.7.3: Splitting a Polynomial into terms">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.3: Splitting a Polynomial into terms"><a tabindex="-1" href="#sec-parsing-polynomial-5" title="Copy heading and permalink for Subsection 29.7.3: Splitting a Polynomial into terms" aria-label="Copy heading and permalink for Subsection 29.7.3: Splitting a Polynomial into terms">🔗</a></div>
 </section>
-<section class="subsection" id="ch-regexp-10-6">
+<section class="subsection" id="sec-parsing-polynomial-6">
 <h3 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">29.7.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Parsing Polynomial Terms</span>
 </h3>
-<div class="para" id="ch-regexp-10-6-2">The next step is to parse the individual terms of the polynomial. For this, we will use a a regular expression to handle this. For first step, let’s assume that the constant out front is an integer. The following will parse these terms:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-2">The next step is to parse the individual terms of the polynomial. For this, we will use a a regular expression to handle this. For first step, let’s assume that the constant out front is an integer. The following will parse these terms:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">poly_re = r"^([+-]?\d+)(x(\^(\d+))?)?$"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-6-4">And let’s test this on the <code class="code-inline tex2jax_ignore">4x^3</code> term with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-4">And let’s test this on the <code class="code-inline tex2jax_ignore">4x^3</code> term with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">m1 = match(poly_re, "4x^3")
 </code></pre></div>
-<div class="para" id="ch-regexp-10-6-6">which returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-6">which returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-6-7">
+<div class="para logical" id="sec-parsing-polynomial-6-7">
 <pre class="code-display tex2jax_ignore clipboardable">RegexMatch("4x^3", 1="4", 2="x^3", 3="^3", 4="3")
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-8">and you should notice that <code class="code-inline tex2jax_ignore">m[1]</code> will be the coefficient and <code class="code-inline tex2jax_ignore">m[4]</code> will be the power. If we test the next term with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-8">and you should notice that <code class="code-inline tex2jax_ignore">m[1]</code> will be the coefficient and <code class="code-inline tex2jax_ignore">m[4]</code> will be the power. If we test the next term with<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">m2 = match(poly_re, "-2x")
 </code></pre></div>
-<div class="para logical" id="ch-regexp-10-6-10">
+<div class="para logical" id="sec-parsing-polynomial-6-10">
 <pre class="code-display tex2jax_ignore clipboardable">
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-11">this returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-11">this returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-6-12">
+<div class="para logical" id="sec-parsing-polynomial-6-12">
 <pre class="code-display tex2jax_ignore clipboardable">RegexMatch("-2x", 1="-2", 2="x", 3=nothing, 4=nothing)
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-13">and you should notice that again <code class="code-inline tex2jax_ignore">m2[1]</code> is the coefficient and since <code class="code-inline tex2jax_ignore">m2[4]</code> is <code class="code-inline tex2jax_ignore">nothing</code> that this is a linear term. And finally,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-13">and you should notice that again <code class="code-inline tex2jax_ignore">m2[1]</code> is the coefficient and since <code class="code-inline tex2jax_ignore">m2[4]</code> is <code class="code-inline tex2jax_ignore">nothing</code> that this is a linear term. And finally,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">m3 = match(poly_re, "+6")
 </code></pre></div>
-<div class="para" id="ch-regexp-10-6-15">returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-15">returns<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-6-16">
+<div class="para logical" id="sec-parsing-polynomial-6-16">
 <pre class="code-display tex2jax_ignore clipboardable">RegexMatch("+6", 1="+6", 2=nothing, 3=nothing, 4=nothing)
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-17">and there is no match for the last 3 capture groups, so this is just a constant term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-17">and there is no match for the last 3 capture groups, so this is just a constant term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-18">Although this looks good, thinking a bit ahead, if we have a polynomial term like <code class="code-inline tex2jax_ignore">-x^2</code>, this will not parse this. Try<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-18">Although this looks good, thinking a bit ahead, if we have a polynomial term like <code class="code-inline tex2jax_ignore">-x^2</code>, this will not parse this. Try<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-18" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">match(poly_re, "-x^2")
 </code></pre></div>
-<div class="para" id="ch-regexp-10-6-20">returns nothing. We will tweak the regular expression above to allow a + or - with no number in front of the <code class="code-inline tex2jax_ignore">x</code> term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-20">returns nothing. We will tweak the regular expression above to allow a + or - with no number in front of the <code class="code-inline tex2jax_ignore">x</code> term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="code-box"><pre class="program clipboardable"><code class="language-none">poly_re = r"^([+-]?)(\d+)?(x(\^(\d+))?)?$"
 </code></pre></div>
-<div class="para" id="ch-regexp-10-6-22">and now rerunning the line above results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-22">and now rerunning the line above results in<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="ch-regexp-10-6-23">
+<div class="para logical" id="sec-parsing-polynomial-6-23">
 <pre class="code-display tex2jax_ignore clipboardable">RegexMatch("-x^2", 1="-", 2=nothing, 3="x^2", 4="^2", 5="2")
 </pre>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-24">which shows that it matches. Note that these are different than the matches above--there are 5 capture groups now. It is noted that the 2nd group matched nothing because there was no numerical coefficient before the <code class="code-inline tex2jax_ignore">x^2</code> term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-24">which shows that it matches. Note that these are different than the matches above--there are 5 capture groups now. It is noted that the 2nd group matched nothing because there was no numerical coefficient before the <code class="code-inline tex2jax_ignore">x^2</code> term.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-24" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="ch-regexp-10-6-25">There is still more to do with this, but will wait until <a href="ch-polynomial.html" class="internal" title="Chapter 53: Creating a Polynomial Module">Chapter 53</a> to finish this off.  Having a module structure will help with the execution of this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ch-regexp-10-6-25" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-parsing-polynomial-6-25">There is still more to do with this, but will wait until <a href="ch-polynomial.html" class="internal" title="Chapter 53: Creating a Polynomial Module">Chapter 53</a> to finish this off. Having a module structure will help with the execution of this.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-parsing-polynomial-6-25" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.4: Parsing Polynomial Terms"><a tabindex="-1" href="#ch-regexp-10-6" title="Copy heading and permalink for Subsection 29.7.4: Parsing Polynomial Terms" aria-label="Copy heading and permalink for Subsection 29.7.4: Parsing Polynomial Terms">🔗</a></div>
-</section><div class="autopermalink" aria-hidden="true" data-description="Section 29.7: Parsing a Polynomial"><a tabindex="-1" href="#ch-regexp-10" title="Copy heading and permalink for Section 29.7: Parsing a Polynomial" aria-label="Copy heading and permalink for Section 29.7: Parsing a Polynomial">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 29.7.4: Parsing Polynomial Terms"><a tabindex="-1" href="#sec-parsing-polynomial-6" title="Copy heading and permalink for Subsection 29.7.4: Parsing Polynomial Terms" aria-label="Copy heading and permalink for Subsection 29.7.4: Parsing Polynomial Terms">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 29.7: Parsing a Polynomial"><a tabindex="-1" href="#sec-parsing-polynomial" title="Copy heading and permalink for Section 29.7: Parsing a Polynomial" aria-label="Copy heading and permalink for Section 29.7: Parsing a Polynomial">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Chapter 29: Regular Expressions"><a tabindex="-1" href="#ch-regexp" title="Copy heading and permalink for Chapter 29: Regular Expressions" aria-label="Copy heading and permalink for Chapter 29: Regular Expressions">🔗</a></div>
 </section>
 </div>
